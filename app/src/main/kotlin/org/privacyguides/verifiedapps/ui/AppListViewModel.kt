@@ -157,6 +157,8 @@ internal fun buildAppListEntries(
     if (packageInfo.packageName == selfPackageName) return@mapNotNull null
 
     val applicationInfo = packageInfo.applicationInfo ?: return@mapNotNull null
+    // Android should always return signing info when asked; one odd package must not crash the scan.
+    if (packageInfo.signingInfo == null) return@mapNotNull null
     val name = packageManager.getApplicationLabel(applicationInfo).toString()
     val hashes = packageInfo.signingHashes()
     val verificationInfo = VerificationInfo(
