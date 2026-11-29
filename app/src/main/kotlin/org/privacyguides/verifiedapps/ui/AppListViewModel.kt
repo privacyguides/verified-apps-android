@@ -83,13 +83,13 @@ class AppListViewModel(application: Application) : AndroidViewModel(application)
 
     /**
      * Re-reads the set of installed packages and rebuilds the list entries. This lets newly
-     * installed (or removed) apps show up without restarting the app. The user list is always
-     * refreshed; the system list is only refreshed when it is being shown.
+     * installed (or removed) apps show up without restarting the app. The user list is refreshed
+     * once it has loaded; the system list only when it is being shown.
      */
     fun refresh(showSystemApps: Boolean) {
         // A list that was never shown loads fresh, with its normal loading indicator, when it is.
         if (!userLoadStarted || _uiState.value.isRefreshing) return
-        // Mark the system list as loaded so its one-shot loader doesn't race the refreshed data.
+        // A shown system list is refreshed here, so its one-shot loader must not run as well.
         if (showSystemApps) systemLoadStarted = true
         viewModelScope.launch {
             _uiState.update { it.copy(isRefreshing = true) }

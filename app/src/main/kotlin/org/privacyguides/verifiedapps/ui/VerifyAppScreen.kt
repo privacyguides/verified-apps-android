@@ -91,7 +91,7 @@ fun VerifyAppScreen(
     packageName: String,
     hashes: Hashes,
     onLaunchedEffectHashEmpty: () -> Unit,
-    /** Null for a database app that is not installed: there is nothing to verify. */
+    /** Null for a database app that is not installed (there is nothing to verify), and while an APK loads. */
     internalDatabaseInfo: InternalDatabaseInfo?,
     apkFailedToParse: Boolean,
     showHasMultipleSigners: Boolean,

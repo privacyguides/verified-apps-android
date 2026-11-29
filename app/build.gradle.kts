@@ -119,8 +119,7 @@ android {
             if (playBuild) {
                 // -> org.privacyguides.verifiedapps.play
                 applicationIdSuffix = ".play"
-                // Distinguish the Play build in Settings/Play listing.
-                // Launcher label unchanged.
+                // Tells the Play build apart in Settings > Apps; the launcher keeps its own label.
                 manifestPlaceholders["appLabel"] = "Verified Apps (Play Version)"
             }
         }
