@@ -25,8 +25,13 @@ class InternalDatabaseLookupTest {
 
     @Test
     fun notFound_whenPackageAbsent() {
-        val result = internalDatabaseInfoFor(verification("com.other", listOf(fingerprint)), byPackage)
+        val result = internalDatabaseInfoFor(
+            verification("com.other", listOf(fingerprint), AppInstallSource.APP_SOURCE_F_DROID),
+            byPackage,
+        )
         assertEquals(InternalDatabaseStatus.NOT_FOUND, result.internalDatabaseStatus)
+        // The verify screen shows the install source for apps that are not in the database too.
+        assertEquals(AppInstallSource.APP_SOURCE_F_DROID, result.installSource)
     }
 
     @Test

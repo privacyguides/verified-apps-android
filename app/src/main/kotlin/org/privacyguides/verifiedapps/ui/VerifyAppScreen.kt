@@ -213,6 +213,19 @@ fun VerifyAppScreen(
                             style = MaterialTheme.typography.bodySmall,
                             fontFamily = FontFamily.Monospace,
                         )
+                        Text(
+                            text = stringResource(
+                                R.string.detected_install_source,
+                                when (val installSource = internalDatabaseInfo.installSource) {
+                                    null -> stringResource(R.string.install_source_unknown)
+                                    AppInstallSource.APP_SOURCE_DEV_WEBSITE ->
+                                        stringResource(R.string.install_source_direct_download)
+                                    else -> installSource
+                                },
+                            ),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
                     if (showHasMultipleSigners && internalDatabaseInfo != null) {
                         Text(
@@ -260,48 +273,6 @@ fun VerifyAppScreen(
                                 text = stringResource(databaseStatus.labelRes()),
                                 style = MaterialTheme.typography.titleLargeEmphasized,
                                 color = databaseStatus.contentColor(),
-                            )
-                        }
-                    }
-                }
-            }
-
-            if (databaseStatus != null && databaseStatus != InternalDatabaseStatus.NOT_FOUND) {
-                val isMatch = databaseStatus == InternalDatabaseStatus.MATCH ||
-                    databaseStatus == InternalDatabaseStatus.MATCH_OTHER_SOURCE
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = MaterialTheme.shapes.large,
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(20.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        Text(
-                            text = stringResource(databaseStatus.infoRes()),
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                        Text(
-                            text = stringResource(
-                                R.string.detected_install_source,
-                                when (val installSource = internalDatabaseInfo?.installSource) {
-                                    null -> stringResource(R.string.install_source_unknown)
-                                    AppInstallSource.APP_SOURCE_DEV_WEBSITE ->
-                                        stringResource(R.string.install_source_direct_download)
-                                    else -> installSource
-                                },
-                            ),
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                        if (isMatch) {
-                            Text(
-                                text = stringResource(R.string.internal_database_sources_explanation),
-                                style = MaterialTheme.typography.bodyMedium,
                             )
                         }
                     }

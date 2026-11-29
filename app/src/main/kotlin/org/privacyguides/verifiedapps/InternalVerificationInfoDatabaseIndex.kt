@@ -36,7 +36,11 @@ internal fun internalDatabaseInfoFor(
     byPackage: Map<String, InternalDatabaseVerificationInfo> = internalVerificationInfoDatabaseByPackage,
 ): InternalDatabaseInfo {
     val matchedInfo = byPackage[verificationInfo.packageName]
-        ?: return InternalDatabaseInfo(InternalDatabaseStatus.NOT_FOUND, listOf(Source.NONE))
+        ?: return InternalDatabaseInfo(
+            InternalDatabaseStatus.NOT_FOUND,
+            listOf(Source.NONE),
+            verificationInfo.installSource,
+        )
 
     val (matching, other) = matchedInfo.hashesList.partition {
         it.matchesSigningFingerprints(verificationInfo.hashes)
