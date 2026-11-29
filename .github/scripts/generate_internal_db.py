@@ -236,21 +236,8 @@ def format_chunk(index: int, entries: list[str]) -> str:
     )
 
 
-def read_doc_comment() -> str:
-    text = KOTLIN_SOURCE_FILE.read_text(encoding="utf-8")
-    match = re.search(
-        r"/\*\*.*?\*/\s*data class InternalDatabaseVerificationInfo",
-        text,
-        re.DOTALL,
-    )
-    if not match:
-        raise RuntimeError("Could not find database documentation comment in Kotlin source.")
-    return match.group(0).removesuffix("data class InternalDatabaseVerificationInfo").rstrip()
-
-
 def generate_kotlin(privacyguides_data: list) -> str:
     display_to_enum = build_display_to_enum(privacyguides_data)
-    doc_comment = read_doc_comment()
 
     entries: list[str] = []
     for app in sorted(privacyguides_data, key=lambda item: item.get("package", "").lower()):
@@ -279,7 +266,7 @@ def generate_kotlin(privacyguides_data: list) -> str:
             "",
             source_enum,
             "",
-            doc_comment,
+            "/** One app's entry: one [Hashes] per signing configuration, each listing every source that serves it. */",
             "data class InternalDatabaseVerificationInfo(",
             "    val packageName: String,",
             "    val hashesList: List<Hashes>",
