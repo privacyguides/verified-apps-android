@@ -272,7 +272,7 @@ def generate_kotlin(privacyguides_data: list) -> str:
             " */",
             "val internalVerificationInfoDatabase = listOf(",
             chunk_refs,
-            ").flatten().toSet()",
+            ").flatten()",
             "",
             chunk_objects,
             "",
