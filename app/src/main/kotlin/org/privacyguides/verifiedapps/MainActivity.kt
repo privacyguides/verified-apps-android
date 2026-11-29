@@ -6,6 +6,7 @@ package org.privacyguides.verifiedapps
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.viewModels
@@ -36,24 +37,27 @@ class MainActivity : ComponentActivity() {
     private var latestIntent by mutableStateOf<Intent?>(null)
     private val verifyAppViewModel: VerifyAppViewModel by viewModels()
 
-    private fun loadApk(intent: Intent) {
-        val uri = intent.apkUri() ?: return
+    private fun loadApk(uri: Uri?) {
+        uri ?: return
         verifyAppViewModel.setApkVerificationInfoAndInternalDatabaseStatusFromUri(contentResolver, uri, packageManager)
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        loadApk(intent)
+        loadApk(intent.apkUri())
         latestIntent = intent
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        // Load only into a fresh view model: a rotation keeps the loaded state,
-        // and after process death the URI grant usually still holds.
-        if (verifyAppViewModel.uiState.value == VerifyAppUiState()) loadApk(intent)
+        when {
+            savedInstanceState == null -> loadApk(intent.apkUri())
+            // Process death: the launch intent may be an older APK, so reload the one on screen, if any.
+            // A rotation keeps the view model, and with it the loaded state.
+            verifyAppViewModel.uiState.value == VerifyAppUiState() -> loadApk(verifyAppViewModel.shownApkUri)
+        }
 
         setContent {
             val preferencesViewModel: PreferencesViewModel = viewModel(

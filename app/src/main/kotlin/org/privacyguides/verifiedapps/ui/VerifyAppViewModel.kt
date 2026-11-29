@@ -12,6 +12,7 @@ import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import org.privacyguides.verifiedapps.Source
 import org.privacyguides.verifiedapps.data.Hashes
@@ -36,12 +37,18 @@ import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
 import java.util.UUID
 
-class VerifyAppViewModel(application: Application) : AndroidViewModel(application) {
+class VerifyAppViewModel(
+    application: Application,
+    private val savedState: SavedStateHandle,
+) : AndroidViewModel(application) {
 
     private val _uiState = MutableStateFlow(VerifyAppUiState())
     val uiState: StateFlow<VerifyAppUiState> = _uiState.asStateFlow()
 
     private var apkLoad: Job? = null
+
+    /** The APK whose result is on screen, kept across process death so it can be loaded again. */
+    val shownApkUri: Uri? get() = savedState[SHOWN_APK_URI]
 
     fun setAppVerificationInfo(
         name: String,
@@ -51,6 +58,7 @@ class VerifyAppViewModel(application: Application) : AndroidViewModel(applicatio
         isSystemApp: Boolean = false,
     ) {
         apkLoad?.cancel()
+        savedState[SHOWN_APK_URI] = null
         _uiState.update {
             it.copy(
                 name = name,
@@ -102,6 +110,7 @@ class VerifyAppViewModel(application: Application) : AndroidViewModel(applicatio
         packageManager: PackageManager,
     ) {
         apkLoad?.cancel()
+        savedState[SHOWN_APK_URI] = uri
         // No part of the previous app may show while this one loads.
         _uiState.value = VerifyAppUiState(isApkFile = true, internalDatabaseInfo = null)
         apkLoad = viewModelScope.launch {
@@ -174,6 +183,8 @@ class VerifyAppViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 }
+
+private const val SHOWN_APK_URI = "shownApkUri"
 
 /** Format a digest as upper-case, colon-separated hex (the fingerprint form people compare). */
 internal fun ByteArray.toUpperColonHex(): String =
