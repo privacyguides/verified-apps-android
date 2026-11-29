@@ -159,6 +159,10 @@ android {
             }
         }
     }
+    // The credits screen reads the Apache and CC BY texts from here.
+    sourceSets.getByName("main") {
+        assets.srcDir("$rootDir/LICENSES")
+    }
     // Omit the Google-only dependency metadata block from both APK and bundle.
     dependenciesInfo {
         includeInApk = false
