@@ -4,6 +4,7 @@
 package org.privacyguides.verifiedapps
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 import org.privacyguides.verifiedapps.data.Hashes
 import org.privacyguides.verifiedapps.data.InternalDatabaseStatus
@@ -132,5 +133,24 @@ class InternalDatabaseLookupTest {
             InternalDatabaseStatus.NOMATCH,
             statusFor("DD:EE:FF", AppInstallSource.APP_SOURCE_F_DROID, twoEntries),
         )
+    }
+
+    @Test
+    fun submissionIssueUrl_resolvesTrackers() {
+        assertEquals(
+            "https://github.com/privacyguides/verified-apps/issues/123",
+            submissionIssueUrl("GH-123"),
+        )
+        assertEquals(
+            "https://codeberg.org/privacyguides/verified-apps/issues/45",
+            submissionIssueUrl("CB-45"),
+        )
+    }
+
+    @Test
+    fun submissionIssueUrl_rejectsAnythingElse() {
+        for (issue in listOf("", "GH-", "GL-1", "gh-1", "GH-12a", "GH-1/../x", "GH--1", " GH-1")) {
+            assertNull(issue, submissionIssueUrl(issue))
+        }
     }
 }

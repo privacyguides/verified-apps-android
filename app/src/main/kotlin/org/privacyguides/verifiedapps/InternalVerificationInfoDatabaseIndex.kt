@@ -63,3 +63,13 @@ internal fun internalDatabaseInfoFor(
     }
     return InternalDatabaseInfo(status, sources, otherSources, verificationInfo.installSource)
 }
+
+/** Link to the submission issue a database `Hashes.issues` reference ("GH-123", "CB-45") names, or null. */
+internal fun submissionIssueUrl(issue: String): String? {
+    val match = Regex("(GH|CB)-([0-9]+)").matchEntire(issue) ?: return null
+    val (tracker, number) = match.destructured
+    return when (tracker) {
+        "GH" -> "https://github.com/privacyguides/verified-apps/issues/$number"
+        else -> "https://codeberg.org/privacyguides/verified-apps/issues/$number"
+    }
+}
