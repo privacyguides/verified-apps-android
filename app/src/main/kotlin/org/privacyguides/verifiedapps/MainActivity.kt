@@ -24,6 +24,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.viewmodel.compose.viewModel
+import org.privacyguides.verifiedapps.data.VerifyAppUiState
 import org.privacyguides.verifiedapps.preferences.PreferencesViewModel
 import org.privacyguides.verifiedapps.ui.VerifyAppViewModel
 import org.privacyguides.verifiedapps.ui.theme.AppVerifierTheme
@@ -36,9 +37,8 @@ class MainActivity : ComponentActivity() {
     private val verifyAppViewModel: VerifyAppViewModel by viewModels()
 
     private fun loadApk(intent: Intent) {
-        intent.apkUri()?.let {
-            verifyAppViewModel.setApkVerificationInfoAndInternalDatabaseStatusFromUri(contentResolver, it, packageManager)
-        }
+        val uri = intent.apkUri() ?: return
+        verifyAppViewModel.setApkVerificationInfoAndInternalDatabaseStatusFromUri(contentResolver, uri, packageManager)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -51,8 +51,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        // A recreated activity keeps the screen it had; loading again would replace it.
-        if (savedInstanceState == null) loadApk(intent)
+        // Load only into a fresh view model: a rotation keeps the loaded state,
+        // and after process death the URI grant usually still holds.
+        if (verifyAppViewModel.uiState.value == VerifyAppUiState()) loadApk(intent)
 
         setContent {
             val preferencesViewModel: PreferencesViewModel = viewModel(
