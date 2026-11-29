@@ -178,8 +178,12 @@ internal fun PackageInfo.isDebugSigned(): Boolean {
     }
 }
 
-/** [subject] in RFC 2253 form, as `X500Principal.getName()` returns it. */
-internal fun isDebugCertificateSubject(subject: String): Boolean = subject == "CN=Android Debug,O=Android,C=US"
+/**
+ * [subject] in RFC 2253 form, as `X500Principal.getName()` returns it. Current Android build tools
+ * encode the debug subject country-first; keytool-made debug keystores have it the other way round.
+ */
+internal fun isDebugCertificateSubject(subject: String): Boolean =
+    subject == "C=US,O=Android,CN=Android Debug" || subject == "CN=Android Debug,O=Android,C=US"
 
 private fun PackageManager.isInstalledSystemPackage(packageName: String): Boolean =
     getInstalledPackages(PackageManager.MATCH_SYSTEM_ONLY)

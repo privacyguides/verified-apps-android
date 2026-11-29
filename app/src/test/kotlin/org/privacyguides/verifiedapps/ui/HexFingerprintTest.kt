@@ -23,7 +23,10 @@ class HexFingerprintTest {
 
     @Test
     fun detectsDebugCertificateSubject() {
+        // What X500Principal.getName() returns for a debug keystore made by current Android build tools.
+        assertTrue(isDebugCertificateSubject("C=US,O=Android,CN=Android Debug"))
         assertTrue(isDebugCertificateSubject("CN=Android Debug,O=Android,C=US"))
+        assertFalse(isDebugCertificateSubject("C=US,O=Android,CN=Android Debugger"))
         assertFalse(isDebugCertificateSubject("CN=Android Debugger,O=Android,C=US"))
         assertFalse(isDebugCertificateSubject("CN=Example,OU=CN=Android Debug,O=Android,C=US"))
         assertFalse(isDebugCertificateSubject("CN=Example Release,O=Example,C=US"))
