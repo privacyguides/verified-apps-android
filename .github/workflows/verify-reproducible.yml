@@ -46,16 +46,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-        run: |
-          echo "Recent releases:"
-          curl -sL \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            "https://api.github.com/repos/$REPO/releases?per_page=5" \
-            | python3 -c "
-          import sys, json
-          for r in json.load(sys.stdin):
-            print(f'  {r[\"tag_name\"]}')
-          "
+        run: gh release list --repo "$REPO" --limit 5
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
