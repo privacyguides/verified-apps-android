@@ -7,6 +7,7 @@ package org.privacyguides.verifiedapps
 import org.privacyguides.verifiedapps.data.InternalDatabaseInfo
 import org.privacyguides.verifiedapps.data.InternalDatabaseStatus
 import org.privacyguides.verifiedapps.data.VerificationInfo
+import org.privacyguides.verifiedapps.github.AppInstallSource
 
 /**
  * Package-name index over [internalVerificationInfoDatabase] for O(1) lookups.
@@ -41,19 +42,24 @@ internal fun internalDatabaseInfoFor(
         it.matchesSigningFingerprints(verificationInfo.hashes)
     }
     val otherSources = other.flatMap { it.sources }.distinct()
-    return if (matching.isNotEmpty()) {
-        InternalDatabaseInfo(
-            InternalDatabaseStatus.MATCH,
-            matching.flatMap { it.sources }.distinct(),
-            otherSources,
-            verificationInfo.installSource,
-        )
-    } else {
-        InternalDatabaseInfo(
-            InternalDatabaseStatus.NOMATCH,
-            listOf(Source.NONE),
-            otherSources,
-            verificationInfo.installSource,
-        )
+    val installSources = AppInstallSource.databaseSources(verificationInfo.installSource)
+    if (matching.isEmpty()) {
+        val status = if (otherSources.any { it in installSources }) {
+            InternalDatabaseStatus.NOMATCH
+        } else {
+            InternalDatabaseStatus.NOMATCH_OTHER_SOURCE
+        }
+        return InternalDatabaseInfo(status, listOf(Source.NONE), otherSources, verificationInfo.installSource)
     }
+    val sources = matching.flatMap { it.sources }.distinct()
+    val status = if (installSources.isEmpty() ||
+        sources.any {
+            it in installSources || it == Source.HTTPS_VERIFIED_DOMAIN || it == Source.DNS_VERIFIED_DOMAIN
+        }
+    ) {
+        InternalDatabaseStatus.MATCH
+    } else {
+        InternalDatabaseStatus.MATCH_OTHER_SOURCE
+    }
+    return InternalDatabaseInfo(status, sources, otherSources, verificationInfo.installSource)
 }

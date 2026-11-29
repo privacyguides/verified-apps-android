@@ -258,7 +258,9 @@ fun VerifyAppScreen(
                 }
             }
 
-            if (databaseStatus == InternalDatabaseStatus.MATCH) {
+            if (databaseStatus == InternalDatabaseStatus.MATCH ||
+                databaseStatus == InternalDatabaseStatus.MATCH_OTHER_SOURCE
+            ) {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = MaterialTheme.shapes.large,
@@ -314,6 +316,7 @@ fun VerifyAppScreen(
             } else {
                 databaseStatus == InternalDatabaseStatus.NOT_FOUND ||
                     databaseStatus == InternalDatabaseStatus.NOMATCH ||
+                    databaseStatus == InternalDatabaseStatus.NOMATCH_OTHER_SOURCE ||
                     alwaysShowGitHubSubmit
             }
             if (showGitHubSubmit) {
@@ -339,13 +342,17 @@ fun VerifyAppScreen(
                                     style = MaterialTheme.typography.bodyMedium,
                                 )
                             }
-                            InternalDatabaseStatus.NOMATCH -> {
+                            InternalDatabaseStatus.NOMATCH,
+                            InternalDatabaseStatus.NOMATCH_OTHER_SOURCE,
+                            -> {
                                 Text(
                                     text = stringResource(R.string.nomatch_github_submit_message),
                                     style = MaterialTheme.typography.bodyMedium,
                                 )
                             }
-                            InternalDatabaseStatus.MATCH -> Unit
+                            InternalDatabaseStatus.MATCH,
+                            InternalDatabaseStatus.MATCH_OTHER_SOURCE,
+                            -> Unit
                         }
                         Button(
                             modifier = Modifier.fillMaxWidth(),

@@ -59,11 +59,13 @@ fun AppListEntry.matchesSearch(query: String): Boolean {
 
 fun AppListEntry.matchesStatusFilter(filter: AppListFilter): Boolean = when (filter) {
     AppListFilter.VERIFIED ->
-        internalDatabaseInfo.internalDatabaseStatus == InternalDatabaseStatus.MATCH
+        internalDatabaseInfo.internalDatabaseStatus == InternalDatabaseStatus.MATCH ||
+            internalDatabaseInfo.internalDatabaseStatus == InternalDatabaseStatus.MATCH_OTHER_SOURCE
     AppListFilter.NOT_IN_DATABASE ->
         internalDatabaseInfo.internalDatabaseStatus == InternalDatabaseStatus.NOT_FOUND
     AppListFilter.MISMATCH ->
-        internalDatabaseInfo.internalDatabaseStatus == InternalDatabaseStatus.NOMATCH
+        internalDatabaseInfo.internalDatabaseStatus == InternalDatabaseStatus.NOMATCH ||
+            internalDatabaseInfo.internalDatabaseStatus == InternalDatabaseStatus.NOMATCH_OTHER_SOURCE
 }
 
 fun AppListEntry.matchesStatusFilters(mask: Int): Boolean =
@@ -86,6 +88,8 @@ fun compareAppListEntries(a: AppListEntry, b: AppListEntry, sort: AppListSort): 
 
 private fun statusSortOrder(status: InternalDatabaseStatus): Int = when (status) {
     InternalDatabaseStatus.MATCH -> 0
-    InternalDatabaseStatus.NOT_FOUND -> 1
-    InternalDatabaseStatus.NOMATCH -> 2
+    InternalDatabaseStatus.MATCH_OTHER_SOURCE -> 1
+    InternalDatabaseStatus.NOT_FOUND -> 2
+    InternalDatabaseStatus.NOMATCH_OTHER_SOURCE -> 3
+    InternalDatabaseStatus.NOMATCH -> 4
 }

@@ -21,3 +21,7 @@ val SurfaceContainerDark = Color(0xFF1A211F)
 
 /** Used when building static [androidx.compose.material3.ColorScheme] (e.g. error). */
 val MismatchRed = Color(0xFFC62828)
+
+// Material 3 has no warning role. The light-theme shade keeps 3:1 contrast on light surfaces.
+val WarningYellow = Color(0xFFB58100)
+val WarningYellowDark = Color(0xFFFFC107)

@@ -31,7 +31,11 @@ data class InternalDatabaseInfo(
 enum class InternalDatabaseStatus {
     NOT_FOUND,
     MATCH,
+    /** Matches an entry, but none from the source the app was installed from. */
+    MATCH_OTHER_SOURCE,
     NOMATCH,
+    /** Matches no entry, and no entry is from the source the app was installed from. */
+    NOMATCH_OTHER_SOURCE,
 }
 
 data class Hashes(

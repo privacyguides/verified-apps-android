@@ -8,6 +8,7 @@ import org.junit.Test
 import org.privacyguides.verifiedapps.data.Hashes
 import org.privacyguides.verifiedapps.data.InternalDatabaseStatus
 import org.privacyguides.verifiedapps.data.VerificationInfo
+import org.privacyguides.verifiedapps.github.AppInstallSource
 
 class InternalDatabaseLookupTest {
 
@@ -18,8 +19,8 @@ class InternalDatabaseLookupTest {
     )
     private val byPackage = mapOf(entry.packageName to entry)
 
-    private fun verification(packageName: String, fingerprints: List<String>) =
-        VerificationInfo(packageName, Hashes(listOf(Source.NONE), fingerprints, false))
+    private fun verification(packageName: String, fingerprints: List<String>, installSource: String? = null) =
+        VerificationInfo(packageName, Hashes(listOf(Source.NONE), fingerprints, false), installSource)
 
     @Test
     fun notFound_whenPackageAbsent() {
@@ -35,9 +36,9 @@ class InternalDatabaseLookupTest {
     }
 
     @Test
-    fun noMatch_whenPackagePresentButFingerprintDiffers() {
+    fun noMatchOtherSource_whenFingerprintDiffersAndInstallSourceUnknown() {
         val result = internalDatabaseInfoFor(verification("com.example.app", listOf("DD:EE:FF")), byPackage)
-        assertEquals(InternalDatabaseStatus.NOMATCH, result.internalDatabaseStatus)
+        assertEquals(InternalDatabaseStatus.NOMATCH_OTHER_SOURCE, result.internalDatabaseStatus)
     }
 
     private val twoEntries = InternalDatabaseVerificationInfo(
@@ -65,7 +66,71 @@ class InternalDatabaseLookupTest {
             verification("com.example.two", listOf("DD:EE:FF")),
             mapOf(twoEntries.packageName to twoEntries),
         )
-        assertEquals(InternalDatabaseStatus.NOMATCH, result.internalDatabaseStatus)
+        assertEquals(InternalDatabaseStatus.NOMATCH_OTHER_SOURCE, result.internalDatabaseStatus)
         assertEquals(listOf(Source.GITHUB, Source.GOOGLE_PLAY_STORE, Source.FDROID), result.otherSources)
+    }
+
+    private fun statusFor(
+        fingerprint: String,
+        installSource: String?,
+        info: InternalDatabaseVerificationInfo = entry,
+    ) =
+        internalDatabaseInfoFor(
+            verification(info.packageName, listOf(fingerprint), installSource),
+            mapOf(info.packageName to info),
+        ).internalDatabaseStatus
+
+    @Test
+    fun match_whenInstallSourceUnknown() {
+        assertEquals(InternalDatabaseStatus.MATCH, statusFor(fingerprint, null))
+        assertEquals(InternalDatabaseStatus.MATCH, statusFor(fingerprint, AppInstallSource.APP_SOURCE_OTHER))
+    }
+
+    @Test
+    fun match_whenMatchingEntryIsFromInstallSource() {
+        assertEquals(InternalDatabaseStatus.MATCH, statusFor(fingerprint, AppInstallSource.APP_SOURCE_DEV_WEBSITE))
+    }
+
+    @Test
+    fun match_whenMatchingEntryIsVerifiedDomain() {
+        val verifiedDomain = InternalDatabaseVerificationInfo(
+            "com.example.domain",
+            listOf(
+                Hashes(listOf(Source.GOOGLE_PLAY_STORE, Source.HTTPS_VERIFIED_DOMAIN), listOf(fingerprint), false),
+            ),
+        )
+        assertEquals(
+            InternalDatabaseStatus.MATCH,
+            statusFor(fingerprint, AppInstallSource.APP_SOURCE_F_DROID, verifiedDomain),
+        )
+    }
+
+    @Test
+    fun matchOtherSource_whenMatchingEntryIsNotFromInstallSource() {
+        assertEquals(
+            InternalDatabaseStatus.MATCH_OTHER_SOURCE,
+            statusFor(fingerprint, AppInstallSource.APP_SOURCE_GOOGLE_PLAY),
+        )
+    }
+
+    @Test
+    fun noMatch_whenEntryFromInstallSourceDiffers() {
+        assertEquals(InternalDatabaseStatus.NOMATCH, statusFor("DD:EE:FF", AppInstallSource.APP_SOURCE_GITHUB))
+    }
+
+    @Test
+    fun noMatchOtherSource_whenNoEntryIsFromInstallSource() {
+        assertEquals(
+            InternalDatabaseStatus.NOMATCH_OTHER_SOURCE,
+            statusFor("DD:EE:FF", AppInstallSource.APP_SOURCE_GOOGLE_PLAY),
+        )
+    }
+
+    @Test
+    fun noMatch_whenOnlyOtherEntryIsFromInstallSource() {
+        assertEquals(
+            InternalDatabaseStatus.NOMATCH,
+            statusFor("DD:EE:FF", AppInstallSource.APP_SOURCE_F_DROID, twoEntries),
+        )
     }
 }
