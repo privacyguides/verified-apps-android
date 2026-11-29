@@ -21,13 +21,13 @@ import org.privacyguides.verifiedapps.data.VerifyAppUiState
 import org.privacyguides.verifiedapps.github.AppInstallSource
 import org.privacyguides.verifiedapps.internalDatabaseInfoFor
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.io.File
-import java.io.IOException
 import java.security.MessageDigest
 import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
@@ -152,7 +152,9 @@ class VerifyAppViewModel(application: Application) : AndroidViewModel(applicatio
                     isSystemApp = packageManager.isInstalledSystemPackage(packageName),
                 )
                 setAppIcon(packageManager.getApplicationIcon(applicationInfo))
-            } catch (_: IOException) {
+            } catch (@Suppress("TooGenericExceptionCaught") _: Exception) {
+                // The URI comes from another app: a missing grant or its provider can throw anything.
+                ensureActive()
                 setApkFailedToParse(true)
             } finally {
                 tempFile.delete()
