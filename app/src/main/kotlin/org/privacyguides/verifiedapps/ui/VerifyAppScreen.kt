@@ -239,6 +239,17 @@ fun VerifyAppScreen(
                 }
             }
 
+            val showGitHubSubmit = when {
+                // A debug key says nothing about who built the app, so it is not worth submitting.
+                databaseStatus == null || databaseStatus == InternalDatabaseStatus.DEBUG_SIGNED -> false
+                isSystemApp -> alwaysShowGitHubSubmit
+                else -> alwaysShowGitHubSubmit ||
+                    databaseStatus == InternalDatabaseStatus.NOT_FOUND ||
+                    databaseStatus == InternalDatabaseStatus.NOMATCH ||
+                    databaseStatus == InternalDatabaseStatus.NOMATCH_OTHER_SOURCE ||
+                    databaseStatus == InternalDatabaseStatus.KEY_NEWER ||
+                    databaseStatus == InternalDatabaseStatus.KEY_OLDER
+            }
             if (databaseStatus != null) Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = MaterialTheme.shapes.large,
@@ -282,6 +293,56 @@ fun VerifyAppScreen(
                             modifier = Modifier.fillMaxWidth(),
                             style = MaterialTheme.typography.bodyMedium,
                         )
+                    }
+                    if (showGitHubSubmit) {
+                        if (databaseStatus == InternalDatabaseStatus.NOT_FOUND) {
+                            Text(
+                                text = stringResource(R.string.not_found_submit_message),
+                                modifier = Modifier.fillMaxWidth(),
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                        }
+                        Button(
+                            modifier = Modifier.fillMaxWidth(),
+                            onClick = {
+                                val issueUri = GitHubAppSubmission.newIssueUri(
+                                    packageManager = context.packageManager,
+                                    packageName = packageName,
+                                    appLabel = name,
+                                    hashes = hashes,
+                                )
+                                if (isGitHubAppInstalled(context.packageManager)) {
+                                    pendingGitHubSubmissionUri = issueUri
+                                } else {
+                                    openSubmissionUri(context, issueUri, R.string.github_submission_no_browser)
+                                }
+                            },
+                        ) {
+                            Text(stringResource(R.string.submit_on_github))
+                        }
+                        if (showCodebergSubmit) {
+                            Button(
+                                modifier = Modifier.fillMaxWidth(),
+                                onClick = {
+                                    val verificationData = GitHubAppSubmission.buildVerificationInfo(packageName, hashes)
+                                    coroutineScope.launch {
+                                        copyVerificationInfoToClipboard(
+                                            context = context,
+                                            clipboard = clipboard,
+                                            verificationData = verificationData,
+                                        )
+                                    }
+                                    val issueUri = CodebergAppSubmission.newIssueUri(
+                                        packageName = packageName,
+                                        appLabel = name,
+                                        hashes = hashes,
+                                    )
+                                    openSubmissionUri(context, issueUri, R.string.codeberg_submission_no_browser)
+                                },
+                            ) {
+                                Text(stringResource(R.string.submit_to_codeberg))
+                            }
+                        }
                     }
                 }
             }
@@ -377,83 +438,6 @@ fun VerifyAppScreen(
                         }
                     }
                 }
-
-            val showGitHubSubmit = if (databaseStatus == null) {
-                false
-            } else if (isSystemApp) {
-                alwaysShowGitHubSubmit
-            } else {
-                databaseStatus == InternalDatabaseStatus.NOT_FOUND ||
-                    databaseStatus == InternalDatabaseStatus.NOMATCH ||
-                    databaseStatus == InternalDatabaseStatus.NOMATCH_OTHER_SOURCE ||
-                    databaseStatus == InternalDatabaseStatus.KEY_NEWER ||
-                    alwaysShowGitHubSubmit
-            }
-            if (showGitHubSubmit) {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = MaterialTheme.shapes.large,
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(20.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        val verificationData =
-                            GitHubAppSubmission.buildVerificationInfo(packageName, hashes)
-                        if (databaseStatus == InternalDatabaseStatus.NOT_FOUND) {
-                            Text(
-                                text = stringResource(R.string.not_found_submit_message),
-                                style = MaterialTheme.typography.bodyMedium,
-                            )
-                        }
-                        Button(
-                            modifier = Modifier.fillMaxWidth(),
-                            onClick = {
-                                val issueUri = GitHubAppSubmission.newIssueUri(
-                                    packageManager = context.packageManager,
-                                    packageName = packageName,
-                                    appLabel = name,
-                                    hashes = hashes,
-                                )
-                                if (isGitHubAppInstalled(context.packageManager)) {
-                                    pendingGitHubSubmissionUri = issueUri
-                                } else {
-                                    openSubmissionUri(context, issueUri, R.string.github_submission_no_browser)
-                                }
-                            },
-                        ) {
-                            Text(stringResource(R.string.submit_on_github))
-                        }
-                        if (showCodebergSubmit) {
-                            Button(
-                                modifier = Modifier.fillMaxWidth(),
-                                onClick = {
-                                    coroutineScope.launch {
-                                        copyVerificationInfoToClipboard(
-                                            context = context,
-                                            clipboard = clipboard,
-                                            verificationData = verificationData,
-                                        )
-                                    }
-                                    val issueUri = CodebergAppSubmission.newIssueUri(
-                                        packageName = packageName,
-                                        appLabel = name,
-                                        hashes = hashes,
-                                    )
-                                    openSubmissionUri(context, issueUri, R.string.codeberg_submission_no_browser)
-                                },
-                            ) {
-                                Text(stringResource(R.string.submit_to_codeberg))
-                            }
-                        }
-                    }
-                }
-            }
 
             if (showSharingTools && internalDatabaseInfo != null) {
                 val verificationData = GitHubAppSubmission.buildVerificationInfo(packageName, hashes)
