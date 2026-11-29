@@ -32,15 +32,6 @@ fun InternalDatabaseStatus.labelRes(): Int = when (this) {
     InternalDatabaseStatus.NOT_FOUND -> R.string.app_list_status_unknown
 }
 
-@StringRes
-fun InternalDatabaseStatus.infoRes(): Int = when (this) {
-    InternalDatabaseStatus.NOT_FOUND -> R.string.internal_database_status_not_found_info
-    InternalDatabaseStatus.MATCH -> R.string.internal_database_status_match_info
-    InternalDatabaseStatus.MATCH_OTHER_SOURCE -> R.string.internal_database_status_match_other_source_info
-    InternalDatabaseStatus.NOMATCH -> R.string.internal_database_status_nomatch_info
-    InternalDatabaseStatus.NOMATCH_OTHER_SOURCE -> R.string.internal_database_status_nomatch_other_source_info
-}
-
 fun InternalDatabaseStatus.statusIcon(): ImageVector = when (this) {
     InternalDatabaseStatus.MATCH -> Icons.Default.CheckCircle
     InternalDatabaseStatus.MATCH_OTHER_SOURCE -> Icons.Default.Info
