@@ -23,8 +23,6 @@ data class VerifyAppUiState(
 data class InternalDatabaseInfo(
     val internalDatabaseStatus: InternalDatabaseStatus,
     val sources: List<Source>,
-    /** Sources of this package's entries whose fingerprints differ from the app's. */
-    val otherSources: List<Source> = emptyList(),
     val installSource: String? = null,
 )
 

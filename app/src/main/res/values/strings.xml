@@ -76,8 +76,10 @@ SPDX-License-Identifier: ISC AND MIT
     <string name="internal_database_status_nomatch_other_source_info">This app may be non-genuine. This app was found in the internal database, but its fingerprint does not match any entry. However, no entry we have is known to be from the source this app came from, meaning it may also be a legitimate build signed with a different key.</string>
     <string name="apk_failed_to_parse_title">APK failed to parse</string>
     <string name="apk_failed_to_parse_message">Make sure you provided a valid APK file.</string>
-    <string name="internal_database_sources_label">The matched database entry for this app is from the following sources:</string>
-    <string name="internal_database_other_sources_label">Database entries for this app that do not match its fingerprint are from the following sources:</string>
+    <string name="database_entry_matches">Matches this app</string>
+    <string name="database_entry_does_not_match">Does not match this app</string>
+    <string name="submission_on_github">Submission on GitHub</string>
+    <string name="submission_on_codeberg">Submission on Codeberg</string>
     <string name="detected_install_source">Detected install source: %1$s</string>
     <string name="install_source_direct_download">Direct download (APK file)</string>
     <string name="install_source_unknown">Unknown</string>

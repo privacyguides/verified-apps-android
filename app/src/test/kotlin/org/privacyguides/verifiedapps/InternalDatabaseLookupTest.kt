@@ -50,27 +50,6 @@ class InternalDatabaseLookupTest {
         ),
     )
 
-    @Test
-    fun match_reportsOtherEntrySources() {
-        val result = internalDatabaseInfoFor(
-            verification("com.example.two", listOf(fingerprint)),
-            mapOf(twoEntries.packageName to twoEntries),
-        )
-        assertEquals(InternalDatabaseStatus.MATCH, result.internalDatabaseStatus)
-        assertEquals(listOf(Source.GITHUB), result.sources)
-        assertEquals(listOf(Source.GOOGLE_PLAY_STORE, Source.FDROID), result.otherSources)
-    }
-
-    @Test
-    fun noMatch_reportsAllEntrySources() {
-        val result = internalDatabaseInfoFor(
-            verification("com.example.two", listOf("DD:EE:FF")),
-            mapOf(twoEntries.packageName to twoEntries),
-        )
-        assertEquals(InternalDatabaseStatus.NOMATCH_OTHER_SOURCE, result.internalDatabaseStatus)
-        assertEquals(listOf(Source.GITHUB, Source.GOOGLE_PLAY_STORE, Source.FDROID), result.otherSources)
-    }
-
     private fun statusFor(
         fingerprint: String,
         installSource: String?,

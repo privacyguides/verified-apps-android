@@ -77,6 +77,8 @@ import org.privacyguides.verifiedapps.data.InternalDatabaseStatus
 import org.privacyguides.verifiedapps.codeberg.CodebergAppSubmission
 import org.privacyguides.verifiedapps.github.AppInstallSource
 import org.privacyguides.verifiedapps.github.GitHubAppSubmission
+import org.privacyguides.verifiedapps.internalVerificationInfoDatabaseByPackage
+import org.privacyguides.verifiedapps.submissionIssueUrl
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -291,42 +293,6 @@ fun VerifyAppScreen(
                             ),
                             style = MaterialTheme.typography.bodyMedium,
                         )
-                        listOfNotNull(
-                            (R.string.internal_database_sources_label to internalDatabaseInfo.sources)
-                                .takeIf { isMatch },
-                            (R.string.internal_database_other_sources_label to internalDatabaseInfo.otherSources)
-                                .takeIf { internalDatabaseInfo.otherSources.isNotEmpty() },
-                        ).forEach { (labelRes, sources) ->
-                            Text(
-                                text = stringResource(labelRes),
-                                style = MaterialTheme.typography.bodyMedium,
-                            )
-                            Column {
-                                sources.forEach { source ->
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Text(
-                                            text = source.displayName,
-                                            style = MaterialTheme.typography.titleMedium,
-                                        )
-                                        // A badge on a non-matching source would read as a verification.
-                                        if (labelRes == R.string.internal_database_sources_label &&
-                                            (
-                                                source == Source.HTTPS_VERIFIED_DOMAIN ||
-                                                    source == Source.DNS_VERIFIED_DOMAIN
-                                                )
-                                        ) {
-                                            Spacer(Modifier.width(4.dp))
-                                            Icon(
-                                                imageVector = Icons.Default.Verified,
-                                                contentDescription = null,
-                                                tint = MaterialTheme.colorScheme.primary,
-                                                modifier = Modifier.size(20.dp),
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                        }
                         if (isMatch) {
                             Text(
                                 text = stringResource(R.string.internal_database_sources_explanation),
@@ -336,6 +302,94 @@ fun VerifyAppScreen(
                     }
                 }
             }
+
+            internalVerificationInfoDatabaseByPackage[packageName]?.hashesList
+                ?.sortedByDescending { it.matchesSigningFingerprints(hashes) }
+                ?.forEach { entry ->
+                    val entryMatches = entry.matchesSigningFingerprints(hashes)
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = MaterialTheme.shapes.large,
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                        ),
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(20.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            Text(
+                                text = stringResource(
+                                    if (entryMatches) {
+                                        R.string.database_entry_matches
+                                    } else {
+                                        R.string.database_entry_does_not_match
+                                    },
+                                ),
+                                style = MaterialTheme.typography.titleMedium,
+                                color = if (entryMatches) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                },
+                            )
+                            Text(
+                                text = entry.hashes.joinToString("\n"),
+                                style = MaterialTheme.typography.bodySmall,
+                                fontFamily = FontFamily.Monospace,
+                            )
+                            entry.sources.indices
+                                .groupBy { entry.issues.getOrElse(it) { "" } }
+                                .forEach { (issue, indices) ->
+                                    Column {
+                                        indices.map { entry.sources[it] }.distinct().forEach { source ->
+                                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                                Text(
+                                                    text = source.displayName,
+                                                    style = MaterialTheme.typography.titleMedium,
+                                                )
+                                                // A badge on a non-matching entry would read as a verification.
+                                                if (entryMatches &&
+                                                    (
+                                                        source == Source.HTTPS_VERIFIED_DOMAIN ||
+                                                            source == Source.DNS_VERIFIED_DOMAIN
+                                                        )
+                                                ) {
+                                                    Spacer(Modifier.width(4.dp))
+                                                    Icon(
+                                                        imageVector = Icons.Default.Verified,
+                                                        contentDescription = null,
+                                                        tint = MaterialTheme.colorScheme.primary,
+                                                        modifier = Modifier.size(20.dp),
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
+                                    submissionIssueUrl(issue)?.let { url ->
+                                        OutlinedButton(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            onClick = {
+                                                openSubmissionUri(context, Uri.parse(url), R.string.link_no_browser)
+                                            },
+                                        ) {
+                                            Text(
+                                                stringResource(
+                                                    if (issue.startsWith("GH-")) {
+                                                        R.string.submission_on_github
+                                                    } else {
+                                                        R.string.submission_on_codeberg
+                                                    },
+                                                ),
+                                            )
+                                        }
+                                    }
+                                }
+                        }
+                    }
+                }
 
             val showGitHubSubmit = if (isSystemApp) {
                 alwaysShowGitHubSubmit

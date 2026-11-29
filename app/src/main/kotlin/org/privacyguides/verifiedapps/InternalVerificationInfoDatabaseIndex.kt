@@ -49,7 +49,7 @@ internal fun internalDatabaseInfoFor(
         } else {
             InternalDatabaseStatus.NOMATCH_OTHER_SOURCE
         }
-        return InternalDatabaseInfo(status, listOf(Source.NONE), otherSources, verificationInfo.installSource)
+        return InternalDatabaseInfo(status, listOf(Source.NONE), verificationInfo.installSource)
     }
     val sources = matching.flatMap { it.sources }.distinct()
     val status = if (installSources.isEmpty() ||
@@ -61,7 +61,7 @@ internal fun internalDatabaseInfoFor(
     } else {
         InternalDatabaseStatus.MATCH_OTHER_SOURCE
     }
-    return InternalDatabaseInfo(status, sources, otherSources, verificationInfo.installSource)
+    return InternalDatabaseInfo(status, sources, verificationInfo.installSource)
 }
 
 /** Link to the submission issue a database `Hashes.issues` reference ("GH-123", "CB-45") names, or null. */
