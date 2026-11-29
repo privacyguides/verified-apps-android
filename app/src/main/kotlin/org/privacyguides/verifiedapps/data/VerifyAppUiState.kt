@@ -56,13 +56,9 @@ data class Hashes(
     /**
      * Whether [other] describes the same signing configuration as this entry.
      * Fingerprint lists are compared as sets so order does not matter (e.g. certificate history).
+     * [hasMultipleSigners] is not compared: the database does not record it.
      */
-    fun matchesSigningFingerprints(other: Hashes): Boolean {
-        if (hasMultipleSigners != other.hasMultipleSigners) {
-            return false
-        }
-        return hashes.toSet() == other.hashes.toSet()
-    }
+    fun matchesSigningFingerprints(other: Hashes): Boolean = hashes.toSet() == other.hashes.toSet()
 
     /** Whether this single-signer history is a proper, non-empty part of [other]'s, as after a key rotation. */
     fun isProperSubsetOf(other: Hashes): Boolean {
