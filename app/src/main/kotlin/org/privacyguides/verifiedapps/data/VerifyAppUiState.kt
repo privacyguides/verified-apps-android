@@ -15,6 +15,8 @@ data class VerifyAppUiState(
     val icon: Drawable? = null,
     val apkFailedToParse: Boolean = false,
     val isSystemApp: Boolean = false,
+    /** An APK file's result cannot go stale; an installed app's can. */
+    val isApkFile: Boolean = false,
     /** Null for a database app that is not installed, and while an APK loads. */
     val internalDatabaseInfo: InternalDatabaseInfo? = InternalDatabaseInfo(
         InternalDatabaseStatus.NOT_FOUND,

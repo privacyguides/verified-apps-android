@@ -58,6 +58,7 @@ class VerifyAppViewModel(application: Application) : AndroidViewModel(applicatio
                 hashes = hashes,
                 internalDatabaseInfo = internalDatabaseInfo,
                 isSystemApp = isSystemApp,
+                isApkFile = false,
                 // Clear any stale parse failure from a previous verification; this
                 // ViewModel is activity-scoped and reused across verifications.
                 apkFailedToParse = false,
@@ -100,7 +101,7 @@ class VerifyAppViewModel(application: Application) : AndroidViewModel(applicatio
     ) {
         apkLoad?.cancel()
         // No part of the previous app may show while this one loads.
-        _uiState.value = VerifyAppUiState(internalDatabaseInfo = null)
+        _uiState.value = VerifyAppUiState(isApkFile = true, internalDatabaseInfo = null)
         apkLoad = viewModelScope.launch {
             // Written on the main thread, so a newer request's cancel cannot land between the check and the write.
             _uiState.value = try {
@@ -110,7 +111,7 @@ class VerifyAppViewModel(application: Application) : AndroidViewModel(applicatio
                 // The URI comes from another app: a missing grant or its provider can throw anything.
                 ensureActive()
                 null
-            } ?: VerifyAppUiState(internalDatabaseInfo = null, apkFailedToParse = true)
+            } ?: VerifyAppUiState(apkFailedToParse = true, isApkFile = true, internalDatabaseInfo = null)
         }
     }
 
@@ -155,6 +156,7 @@ class VerifyAppViewModel(application: Application) : AndroidViewModel(applicatio
                 hashes = hashes,
                 icon = packageManager.getApplicationIcon(applicationInfo),
                 isSystemApp = packageManager.isInstalledSystemPackage(packageName),
+                isApkFile = true,
                 internalDatabaseInfo = getInternalDatabaseInfoFromVerificationInfo(
                     // An APK file is a direct download wherever it is opened from.
                     VerificationInfo(

@@ -83,7 +83,6 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -114,10 +113,10 @@ fun AppListScreen(
     getHashesFromPackageInfo: (packageInfo: PackageInfo) -> Hashes,
     getInternalDatabaseInfoFromVerificationInfo: (verification: VerificationInfo) -> InternalDatabaseInfo,
     showSystemApps: Boolean,
+    appListViewModel: AppListViewModel,
 ) {
     val context = LocalContext.current
     val packageManager: PackageManager = context.packageManager
-    val appListViewModel: AppListViewModel = viewModel()
     val appListUiState by appListViewModel.uiState.collectAsState()
 
     val coroutineScope = rememberCoroutineScope()

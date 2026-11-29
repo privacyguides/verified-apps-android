@@ -45,6 +45,7 @@ fun MainTabsScreen(
     getHashesFromPackageInfo: (packageInfo: PackageInfo) -> Hashes,
     getInternalDatabaseInfoFromVerificationInfo: (verification: VerificationInfo) -> InternalDatabaseInfo,
     showSystemApps: Boolean,
+    appListViewModel: AppListViewModel,
     onOpenApkFile: () -> Unit,
     preferencesViewModel: PreferencesViewModel,
     onOpenAppListClicked: () -> Unit,
@@ -77,6 +78,7 @@ fun MainTabsScreen(
                 getHashesFromPackageInfo = getHashesFromPackageInfo,
                 getInternalDatabaseInfoFromVerificationInfo = getInternalDatabaseInfoFromVerificationInfo,
                 showSystemApps = showSystemApps,
+                appListViewModel = appListViewModel,
             )
             MainPagerPage.OpenApk -> OpenApkScreen(onOpenApkFile = onOpenApkFile)
             MainPagerPage.Settings -> SettingsScreen(preferencesViewModel = preferencesViewModel)

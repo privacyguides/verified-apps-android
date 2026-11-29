@@ -103,9 +103,9 @@ class AppListViewModel(application: Application) : AndroidViewModel(application)
         getHashesFromPackageInfo: (PackageInfo) -> Hashes,
         getInternalDatabaseInfoFromVerificationInfo: (VerificationInfo) -> InternalDatabaseInfo,
     ) {
-        if (_uiState.value.isRefreshing) return
-        // Mark both lists as loaded so the one-shot loaders don't race the refreshed data.
-        userLoadStarted = true
+        // A list that was never shown loads fresh, with its normal loading indicator, when it is.
+        if (!userLoadStarted || _uiState.value.isRefreshing) return
+        // Mark the system list as loaded so its one-shot loader doesn't race the refreshed data.
         if (showSystemApps) systemLoadStarted = true
         viewModelScope.launch {
             _uiState.update { it.copy(isRefreshing = true) }

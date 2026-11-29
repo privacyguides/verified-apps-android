@@ -40,6 +40,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -48,6 +49,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.core.content.IntentCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NamedNavArgument
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDeepLink
@@ -62,6 +66,7 @@ import org.privacyguides.verifiedapps.data.Hashes
 import org.privacyguides.verifiedapps.data.InternalDatabaseInfo
 import org.privacyguides.verifiedapps.preferences.PreferencesViewModel
 import org.privacyguides.verifiedapps.ui.AppListSort
+import org.privacyguides.verifiedapps.ui.AppListViewModel
 import org.privacyguides.verifiedapps.ui.defaultStatusFilterMask
 import org.privacyguides.verifiedapps.ui.BottomNavPage
 import org.privacyguides.verifiedapps.ui.CreditsScreen
@@ -112,6 +117,25 @@ fun AppVerifierApp(
     }
 
     val showSystemApps = preferencesUiState.value.showSystemApps
+
+    val appListViewModel: AppListViewModel = viewModel()
+    // Plain remember: after a rotation the new composition starts false, so only a real return rescans.
+    var stopped by remember { mutableStateOf(false) }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { stopped = true }
+    LifecycleEventEffect(Lifecycle.Event.ON_START) {
+        if (!stopped) return@LifecycleEventEffect
+        stopped = false
+        appListViewModel.refresh(
+            showSystemApps = showSystemApps,
+            selfPackageName = context.packageName,
+            getHashesFromPackageInfo = verifyAppViewModel::getHashesFromPackageInfo,
+            getInternalDatabaseInfoFromVerificationInfo = verifyAppViewModel::getInternalDatabaseInfoFromVerificationInfo,
+        )
+        // The app may have been updated or removed meanwhile.
+        if (currentRoute == AppVerifierScreens.VerifyApp.name && !verifyAppUiState.value.isApkFile) {
+            navController.popBackStack(AppVerifierScreens.MainTabs.name, inclusive = false)
+        }
+    }
 
     val pagerState = rememberPagerState(
         initialPage = 0,
@@ -248,6 +272,7 @@ fun AppVerifierApp(
                         verifyAppViewModel.getInternalDatabaseInfoFromVerificationInfo(it)
                     },
                     showSystemApps = showSystemApps,
+                    appListViewModel = appListViewModel,
                     onOpenApkFile = {
                         openApkFileLauncher.launch(
                             arrayOf("application/vnd.android.package-archive"),
