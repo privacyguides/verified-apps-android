@@ -3,6 +3,7 @@
 
 package org.privacyguides.verifiedapps.github
 
+import android.annotation.SuppressLint
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.os.Build
@@ -99,6 +100,7 @@ object AppInstallSource {
         }
 
     /** Installing package, initiating package and package source; all unknown if not installed. */
+    @SuppressLint("InlinedApi") // PACKAGE_SOURCE_* are compile-time constants, valid on every API level
     private fun readInstallInfo(
         packageManager: PackageManager,
         packageName: String,
