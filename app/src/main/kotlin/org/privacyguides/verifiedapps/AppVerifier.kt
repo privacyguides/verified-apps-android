@@ -292,13 +292,23 @@ fun AppVerifierApp(
                 )
             }
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.VerifyApp) {
+                // Opened by Share or "Open with", this screen is the whole back stack: go to the tabs instead.
+                val navigateUpOrToTabs: () -> Unit = {
+                    if (navController.previousBackStackEntry != null) {
+                        navController.navigateUp()
+                    } else {
+                        navController.navigate(AppVerifierScreens.MainTabs.name) {
+                            popUpTo(AppVerifierScreens.VerifyApp.name) { inclusive = true }
+                        }
+                    }
+                }
                 VerifyAppScreen(
-                    onNavigateUp = { navController.navigateUp() },
+                    onNavigateUp = navigateUpOrToTabs,
                     verifyAppUiState.value.icon,
                     verifyAppUiState.value.name,
                     verifyAppUiState.value.packageName,
                     verifyAppUiState.value.hashes,
-                    { navController.navigateUp() },
+                    navigateUpOrToTabs,
                     verifyAppUiState.value.internalDatabaseInfo,
                     verifyAppUiState.value.apkFailedToParse,
                     preferencesUiState.value.showHasMultipleSigners,
