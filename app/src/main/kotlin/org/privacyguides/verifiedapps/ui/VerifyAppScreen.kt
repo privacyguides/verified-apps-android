@@ -315,6 +315,7 @@ fun VerifyAppScreen(
                                     packageName = packageName,
                                     appLabel = name,
                                     hashes = hashes,
+                                    installSource = internalDatabaseInfo?.installSource,
                                 )
                                 if (isGitHubAppInstalled(context.packageManager)) {
                                     pendingGitHubSubmissionUri = issueUri

@@ -27,10 +27,12 @@ object GitHubAppSubmission {
         packageName: String,
         appLabel: String,
         hashes: Hashes,
+        /** The source the status was computed for; an APK file's is not the installed app's. */
+        installSource: String?,
     ): Uri {
         val verificationInfo = buildVerificationInfo(packageName, hashes)
         val title = buildTitle(appLabel, packageName)
-        val appSource = AppInstallSource.detectAppSource(packageManager, packageName)
+        val appSource = installSource ?: AppInstallSource.detectAppSource(packageManager, packageName)
 
         return Uri.parse(NEW_ISSUE_URI).buildUpon()
             .appendQueryParameter("template", TEMPLATE)
