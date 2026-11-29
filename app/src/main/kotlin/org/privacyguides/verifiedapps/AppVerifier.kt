@@ -39,6 +39,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -104,8 +105,9 @@ fun AppVerifierApp(
 
     // MainActivity starts the load, so the screen never composes with the previous app's state.
     // A launch intent is already the start destination, and a recreated activity keeps its back stack.
-    LaunchedEffect(newIntent) {
-        if (newIntent?.apkUri() != null) {
+    // The NavHost composes inside the Scaffold, after the first effects run: wait for its back stack.
+    LaunchedEffect(newIntent, backStackEntry != null) {
+        if (newIntent?.apkUri() != null && backStackEntry != null) {
             navController.navigate(AppVerifierScreens.VerifyApp.name) {
                 launchSingleTop = true
             }
@@ -121,13 +123,19 @@ fun AppVerifierApp(
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
         if (activity?.isChangingConfigurations != true) stopped = true
     }
+    var detailRefreshDue by remember { mutableStateOf(false) }
     LifecycleEventEffect(Lifecycle.Event.ON_START) {
         if (!stopped) return@LifecycleEventEffect
         stopped = false
-        // Live values: after a recreation this runs in the first composition, before the route state is set.
         appListViewModel.refresh(preferencesViewModel.uiState.value.showSystemApps)
+        detailRefreshDue = true
+    }
+    // After a recreation, ON_START arrives before the NavHost (inside the Scaffold) has a back stack.
+    LaunchedEffect(detailRefreshDue, backStackEntry != null) {
+        if (!detailRefreshDue || backStackEntry == null) return@LaunchedEffect
+        detailRefreshDue = false
         // The app may have been updated or removed meanwhile.
-        if (navController.currentDestination?.route == AppVerifierScreens.VerifyApp.name &&
+        if (currentRoute == AppVerifierScreens.VerifyApp.name &&
             !verifyAppViewModel.uiState.value.isApkFile &&
             !verifyAppViewModel.refreshInstalledApp()
         ) {
