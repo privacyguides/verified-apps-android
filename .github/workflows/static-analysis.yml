@@ -75,9 +75,15 @@ jobs:
   sops-decrypt-check:
     name: SOPS decrypt check
     runs-on: ubuntu-latest
-    env:
-      SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
     steps:
+      # The secrets context can't be used in a step `if:`. Fork PRs get no
+      # secrets, so the decrypt check then shows as skipped.
+      - name: Check for the CI age key
+        id: key
+        env:
+          HAS_KEY: ${{ secrets.SOPS_AGE_KEY != '' }}
+        run: echo "present=$HAS_KEY" >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Shell tracing could echo decrypted secrets before masking; forbid it.
@@ -94,9 +100,10 @@ jobs:
       - name: Install sops
         run: bash scripts/ci/install-sops.sh
 
-      # Fork PRs get no secrets, so the check shows as skipped there.
       - name: Verify every secrets file decrypts with the CI key
-        if: env.SOPS_AGE_KEY != ''
+        if: steps.key.outputs.present == 'true'
+        env:
+          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
         run: |
           status=0
           for f in secrets/*.yaml; do
