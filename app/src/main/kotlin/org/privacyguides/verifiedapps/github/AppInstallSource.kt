@@ -46,9 +46,12 @@ object AppInstallSource {
         // Obtainium downloads release APKs directly; its F-Droid build must not hit "fdroid" below
         "dev.imranr.obtainium" to APP_SOURCE_DEV_WEBSITE,
         "dev.imranr.obtainium.fdroid" to APP_SOURCE_DEV_WEBSITE,
-        // The system installer is the installer of record for APK files opened by hand
-        "com.google.android.packageinstaller" to APP_SOURCE_DEV_WEBSITE,
-        "com.android.packageinstaller" to APP_SOURCE_DEV_WEBSITE,
+    )
+
+    /** The installer of record for APK files opened by hand; as initiator it says nothing. */
+    private val SYSTEM_PACKAGE_INSTALLERS = setOf(
+        "com.google.android.packageinstaller",
+        "com.android.packageinstaller",
     )
 
     private val INITIATING_BROWSER_INSTALLERS = setOf(
@@ -83,7 +86,8 @@ object AppInstallSource {
 
     internal fun knownAppSource(installing: String?, initiating: String?, packageSource: Int): String? =
         mapInstaller(installing) ?: mapInstaller(initiating) ?: when {
-            initiating in INITIATING_BROWSER_INSTALLERS ||
+            installing in SYSTEM_PACKAGE_INSTALLERS ||
+                initiating in INITIATING_BROWSER_INSTALLERS ||
                 packageSource == PackageInstaller.PACKAGE_SOURCE_LOCAL_FILE ||
                 packageSource == PackageInstaller.PACKAGE_SOURCE_DOWNLOADED_FILE -> APP_SOURCE_DEV_WEBSITE
             else -> null

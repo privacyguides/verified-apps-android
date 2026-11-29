@@ -56,14 +56,6 @@ class AppInstallSourceTest {
             AppInstallSource.APP_SOURCE_DEV_WEBSITE,
             AppInstallSource.mapInstaller("dev.imranr.obtainium.fdroid"),
         )
-        assertEquals(
-            AppInstallSource.APP_SOURCE_DEV_WEBSITE,
-            AppInstallSource.mapInstaller("com.google.android.packageinstaller"),
-        )
-        assertEquals(
-            AppInstallSource.APP_SOURCE_DEV_WEBSITE,
-            AppInstallSource.mapInstaller("com.android.packageinstaller"),
-        )
     }
 
     @Test
@@ -88,6 +80,25 @@ class AppInstallSourceTest {
             AppInstallSource.knownAppSource("com.unknown.store", null, PackageInstaller.PACKAGE_SOURCE_STORE),
         )
         assertNull(AppInstallSource.knownAppSource(null, null, PackageInstaller.PACKAGE_SOURCE_UNSPECIFIED))
+    }
+
+    @Test
+    fun knownAppSourceCountsSystemInstallerOnlyAsInstallerOfRecord() {
+        assertNull(
+            AppInstallSource.knownAppSource(
+                "com.unknown.store",
+                "com.google.android.packageinstaller",
+                PackageInstaller.PACKAGE_SOURCE_UNSPECIFIED,
+            ),
+        )
+        assertEquals(
+            AppInstallSource.APP_SOURCE_DEV_WEBSITE,
+            AppInstallSource.knownAppSource(
+                "com.google.android.packageinstaller",
+                "com.google.android.packageinstaller",
+                PackageInstaller.PACKAGE_SOURCE_UNSPECIFIED,
+            ),
+        )
     }
 
     @Test
