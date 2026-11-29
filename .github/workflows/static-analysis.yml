@@ -139,3 +139,22 @@ jobs:
 
       - name: Run database generator tests
         run: python -m unittest discover -s .github/scripts -p 'test_*.py' -v
+
+  play-changelogs:
+    name: Play changelog length
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Google Play rejects release notes over 500 characters at upload time.
+      - name: Check Play changelogs are at most 500 characters
+        run: |
+          status=0
+          for f in fastlane/metadata/android/*/changelogs/*.txt; do
+            n=$(LC_ALL=C.UTF-8 wc -m < "$f")
+            if [ "$n" -gt 500 ]; then
+              echo "::error file=$f::$f has $n characters; Google Play allows 500."
+              status=1
+            fi
+          done
+          exit "$status"
