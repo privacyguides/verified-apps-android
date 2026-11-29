@@ -38,7 +38,7 @@ enum class InternalDatabaseStatus {
     NOMATCH,
     /** Matches no entry, and no entry is from the source the app was installed from. */
     NOMATCH_OTHER_SOURCE,
-    /** Signed with the Android SDK debug certificate; wins over any database result. */
+    /** Not in the database, and signed with the Android SDK debug certificate. */
     DEBUG_SIGNED,
     /** Matches no entry, but an entry's history is part of the app's: the app rotated to a newer key. */
     KEY_NEWER,

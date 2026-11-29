@@ -120,17 +120,17 @@ class InternalDatabaseLookupTest {
     }
 
     @Test
-    fun debugSigned_winsForAbsentMatchingAndMismatchingPackages() {
-        for ((packageName, fingerprints) in listOf(
-            "com.other" to listOf(fingerprint),
-            entry.packageName to listOf(fingerprint),
-            entry.packageName to listOf("DD:EE:FF"),
+    fun debugSigned_onlyForAbsentPackages() {
+        for ((packageName, fingerprints, status) in listOf(
+            Triple("com.other", listOf(fingerprint), InternalDatabaseStatus.DEBUG_SIGNED),
+            Triple(entry.packageName, listOf(fingerprint), InternalDatabaseStatus.MATCH),
+            Triple(entry.packageName, listOf("DD:EE:FF"), InternalDatabaseStatus.NOMATCH),
         )) {
             val result = internalDatabaseInfoFor(
                 verification(packageName, fingerprints, AppInstallSource.APP_SOURCE_GITHUB).copy(debugSigned = true),
                 byPackage,
             )
-            assertEquals(InternalDatabaseStatus.DEBUG_SIGNED, result.internalDatabaseStatus)
+            assertEquals(status, result.internalDatabaseStatus)
             assertEquals(AppInstallSource.APP_SOURCE_GITHUB, result.installSource)
         }
     }
