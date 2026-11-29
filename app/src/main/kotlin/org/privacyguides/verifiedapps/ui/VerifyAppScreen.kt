@@ -242,13 +242,14 @@ fun VerifyAppScreen(
             val showGitHubSubmit = when {
                 // A debug key says nothing about who built the app, so it is not worth submitting.
                 databaseStatus == null || databaseStatus == InternalDatabaseStatus.DEBUG_SIGNED -> false
-                isSystemApp -> alwaysShowGitHubSubmit
-                else -> alwaysShowGitHubSubmit ||
-                    databaseStatus == InternalDatabaseStatus.NOT_FOUND ||
-                    databaseStatus == InternalDatabaseStatus.NOMATCH ||
-                    databaseStatus == InternalDatabaseStatus.NOMATCH_OTHER_SOURCE ||
-                    databaseStatus == InternalDatabaseStatus.KEY_NEWER ||
-                    databaseStatus == InternalDatabaseStatus.KEY_OLDER
+                alwaysShowGitHubSubmit -> true
+                databaseStatus in listOf(
+                    InternalDatabaseStatus.NOMATCH,
+                    InternalDatabaseStatus.NOMATCH_OTHER_SOURCE,
+                    InternalDatabaseStatus.KEY_NEWER,
+                    InternalDatabaseStatus.KEY_OLDER,
+                ) -> true
+                else -> !isSystemApp && databaseStatus == InternalDatabaseStatus.NOT_FOUND
             }
             if (databaseStatus != null) Card(
                 modifier = Modifier.fillMaxWidth(),
