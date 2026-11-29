@@ -90,7 +90,7 @@ jobs:
 
           # --- Read the GitHub release (source of truth) ----------------------------
           release_json=$(gh release view "$RELEASE_TAG" --repo "$GH_REPO" \
-            --json tagName,name,body,isDraft,isPrerelease)
+            --json tagName,name,body,isDraft,isPrerelease,assets)
 
           if [[ "$(jq -r '.isDraft' <<<"$release_json")" == "true" ]]; then
             echo "GitHub release $RELEASE_TAG is a draft; drafts stay GitHub-only. Skipping."
@@ -149,8 +149,11 @@ jobs:
 
           # --- Download GitHub assets (uploaded files only, no source archives) ------
           mkdir -p release-assets
-          gh release download "$RELEASE_TAG" --repo "$GH_REPO" --dir release-assets --clobber \
-            || echo "No downloadable assets on the GitHub release; nothing to upload."
+          if [[ "$(jq '.assets | length' <<<"$release_json")" -gt 0 ]]; then
+            gh release download "$RELEASE_TAG" --repo "$GH_REPO" --dir release-assets --clobber
+          else
+            echo "No assets on the GitHub release; nothing to upload."
+          fi
 
           # --- Upload assets not already attached (create-only) ---------------------
           http=$(api "${base}/releases/${release_id}/assets")
