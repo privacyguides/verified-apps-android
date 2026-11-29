@@ -37,6 +37,10 @@ enum class InternalDatabaseStatus {
     NOMATCH_OTHER_SOURCE,
     /** Signed with the Android SDK debug certificate; wins over any database result. */
     DEBUG_SIGNED,
+    /** Matches no entry, but an entry's history is part of the app's: the app rotated to a newer key. */
+    KEY_NEWER,
+    /** Matches no entry, but the app's history is part of an entry's: the app still has an older key. */
+    KEY_OLDER,
 }
 
 data class Hashes(
@@ -55,6 +59,16 @@ data class Hashes(
             return false
         }
         return hashes.toSet() == other.hashes.toSet()
+    }
+
+    /** Whether this single-signer history is a proper, non-empty part of [other]'s, as after a key rotation. */
+    fun isProperSubsetOf(other: Hashes): Boolean {
+        if (hasMultipleSigners || other.hasMultipleSigners) {
+            return false
+        }
+        val mine = hashes.toSet()
+        val theirs = other.hashes.toSet()
+        return mine.isNotEmpty() && mine != theirs && theirs.containsAll(mine)
     }
 }
 

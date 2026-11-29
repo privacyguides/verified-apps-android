@@ -55,10 +55,12 @@ internal fun internalDatabaseInfoFor(
     val otherSources = other.flatMap { it.sources }.distinct()
     val installSources = AppInstallSource.databaseSources(verificationInfo.installSource)
     if (matching.isEmpty()) {
-        val status = if (otherSources.any { it in installSources }) {
-            InternalDatabaseStatus.NOMATCH
-        } else {
-            InternalDatabaseStatus.NOMATCH_OTHER_SOURCE
+        val appHashes = verificationInfo.hashes
+        val status = when {
+            other.any { appHashes.isProperSubsetOf(it) } -> InternalDatabaseStatus.KEY_OLDER
+            other.any { it.isProperSubsetOf(appHashes) } -> InternalDatabaseStatus.KEY_NEWER
+            otherSources.any { it in installSources } -> InternalDatabaseStatus.NOMATCH
+            else -> InternalDatabaseStatus.NOMATCH_OTHER_SOURCE
         }
         return InternalDatabaseInfo(status, listOf(Source.NONE), verificationInfo.installSource)
     }

@@ -283,6 +283,8 @@ fun VerifyAppScreen(
                 ?.sortedByDescending { it.matchesSigningFingerprints(hashes) }
                 ?.forEach { entry ->
                     val entryMatches = internalDatabaseInfo != null && entry.matchesSigningFingerprints(hashes)
+                    val entryPartlyMatches = internalDatabaseInfo != null &&
+                        (entry.isProperSubsetOf(hashes) || hashes.isProperSubsetOf(entry))
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         shape = MaterialTheme.shapes.large,
@@ -300,6 +302,8 @@ fun VerifyAppScreen(
                                 text = stringResource(
                                     if (entryMatches) {
                                         R.string.database_entry_matches
+                                    } else if (entryPartlyMatches) {
+                                        R.string.database_entry_partial_match
                                     } else {
                                         R.string.database_entry_does_not_match
                                     },
@@ -375,6 +379,7 @@ fun VerifyAppScreen(
                 databaseStatus == InternalDatabaseStatus.NOT_FOUND ||
                     databaseStatus == InternalDatabaseStatus.NOMATCH ||
                     databaseStatus == InternalDatabaseStatus.NOMATCH_OTHER_SOURCE ||
+                    databaseStatus == InternalDatabaseStatus.KEY_NEWER ||
                     alwaysShowGitHubSubmit
             }
             if (showGitHubSubmit) {
@@ -402,6 +407,7 @@ fun VerifyAppScreen(
                             }
                             InternalDatabaseStatus.NOMATCH,
                             InternalDatabaseStatus.NOMATCH_OTHER_SOURCE,
+                            InternalDatabaseStatus.KEY_NEWER,
                             -> {
                                 Text(
                                     text = stringResource(R.string.nomatch_github_submit_message),
@@ -411,6 +417,7 @@ fun VerifyAppScreen(
                             InternalDatabaseStatus.MATCH,
                             InternalDatabaseStatus.MATCH_OTHER_SOURCE,
                             InternalDatabaseStatus.DEBUG_SIGNED,
+                            InternalDatabaseStatus.KEY_OLDER,
                             null,
                             -> Unit
                         }

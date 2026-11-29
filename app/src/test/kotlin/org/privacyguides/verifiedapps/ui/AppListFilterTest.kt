@@ -58,4 +58,24 @@ class AppListFilterTest {
         assertFalse(installed.matchesStatusFilter(AppListFilter.NOT_INSTALLED))
         assertTrue(compareAppListEntries(installed, notInstalled, AppListSort.STATUS) < 0)
     }
+
+    @Test
+    fun keyRotationStatuses_areMismatchesSortedAroundSourceMismatch() {
+        val hashes = Hashes(emptyList(), emptyList(), false)
+        fun entry(status: InternalDatabaseStatus) =
+            AppListEntry("a", "a", hashes, InternalDatabaseInfo(status, listOf(Source.NONE)))
+        val ordered = listOf(
+            InternalDatabaseStatus.NOT_FOUND,
+            InternalDatabaseStatus.KEY_NEWER,
+            InternalDatabaseStatus.NOMATCH_OTHER_SOURCE,
+            InternalDatabaseStatus.KEY_OLDER,
+            InternalDatabaseStatus.DEBUG_SIGNED,
+        ).map(::entry)
+        assertEquals(ordered, ordered.reversed().sortedWith { a, b -> compareAppListEntries(a, b, AppListSort.STATUS) })
+        for (status in listOf(InternalDatabaseStatus.KEY_NEWER, InternalDatabaseStatus.KEY_OLDER)) {
+            AppListFilter.entries.forEach { filter ->
+                assertEquals(filter == AppListFilter.MISMATCH, entry(status).matchesStatusFilter(filter))
+            }
+        }
+    }
 }

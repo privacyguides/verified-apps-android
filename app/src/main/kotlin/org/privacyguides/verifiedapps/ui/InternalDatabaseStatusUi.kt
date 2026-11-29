@@ -8,6 +8,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.PublishedWithChanges
 import androidx.compose.material.icons.filled.Report
 import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material.icons.filled.Warning
@@ -36,6 +37,8 @@ fun InternalDatabaseStatus.labelRes(): Int = when (this) {
     InternalDatabaseStatus.NOMATCH_OTHER_SOURCE -> R.string.app_list_status_source_not_in_database
     InternalDatabaseStatus.NOT_FOUND -> R.string.app_list_status_unknown
     InternalDatabaseStatus.DEBUG_SIGNED -> R.string.app_list_status_debug_signed
+    InternalDatabaseStatus.KEY_NEWER -> R.string.app_list_status_key_newer
+    InternalDatabaseStatus.KEY_OLDER -> R.string.app_list_status_key_older
 }
 
 @Composable
@@ -46,6 +49,9 @@ fun InternalDatabaseStatus.statusIcon(): ImageVector = when (this) {
     InternalDatabaseStatus.NOMATCH_OTHER_SOURCE -> Icons.Default.Warning
     InternalDatabaseStatus.NOT_FOUND -> Icons.AutoMirrored.Filled.HelpOutline
     InternalDatabaseStatus.DEBUG_SIGNED -> ImageVector.vectorResource(R.drawable.ic_settings_alert)
+    InternalDatabaseStatus.KEY_NEWER,
+    InternalDatabaseStatus.KEY_OLDER,
+    -> Icons.Default.PublishedWithChanges
 }
 
 @Composable
@@ -64,7 +70,11 @@ fun InternalDatabaseStatus.contentColor(): Color = when (this) {
     InternalDatabaseStatus.MATCH_OTHER_SOURCE,
     -> if (isSystemInDarkTheme()) TealDarkPrimary else TealPrimary
     InternalDatabaseStatus.NOMATCH -> MaterialTheme.colorScheme.error
-    InternalDatabaseStatus.NOMATCH_OTHER_SOURCE -> if (isSystemInDarkTheme()) WarningYellowDark else WarningYellow
+    InternalDatabaseStatus.NOMATCH_OTHER_SOURCE,
+    InternalDatabaseStatus.KEY_NEWER,
+    -> if (isSystemInDarkTheme()) WarningYellowDark else WarningYellow
     InternalDatabaseStatus.NOT_FOUND -> MaterialTheme.colorScheme.outline
-    InternalDatabaseStatus.DEBUG_SIGNED -> if (isSystemInDarkTheme()) WarningOrangeDark else WarningOrange
+    InternalDatabaseStatus.DEBUG_SIGNED,
+    InternalDatabaseStatus.KEY_OLDER,
+    -> if (isSystemInDarkTheme()) WarningOrangeDark else WarningOrange
 }

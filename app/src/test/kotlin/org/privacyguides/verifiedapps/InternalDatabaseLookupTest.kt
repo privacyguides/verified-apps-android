@@ -135,6 +135,66 @@ class InternalDatabaseLookupTest {
         }
     }
 
+    private val rotated = InternalDatabaseVerificationInfo(
+        "com.example.rotated",
+        listOf(Hashes(listOf(Source.GITHUB), listOf("E2:F3", "E3:91"), false)),
+    )
+
+    private fun rotationStatus(
+        fingerprints: List<String>,
+        info: InternalDatabaseVerificationInfo = rotated,
+        hasMultipleSigners: Boolean = false,
+    ) = internalDatabaseInfoFor(
+        VerificationInfo(info.packageName, Hashes(listOf(Source.NONE), fingerprints, hasMultipleSigners)),
+        mapOf(info.packageName to info),
+    ).internalDatabaseStatus
+
+    @Test
+    fun keyNewer_whenEntryIsPartOfAppHistory() {
+        val older = rotated.copy(hashesList = listOf(Hashes(listOf(Source.GITHUB), listOf("E2:F3"), false)))
+        assertEquals(InternalDatabaseStatus.KEY_NEWER, rotationStatus(listOf("E2:F3", "E3:91"), older))
+    }
+
+    @Test
+    fun keyOlder_whenAppHistoryIsPartOfEntry() {
+        assertEquals(InternalDatabaseStatus.KEY_OLDER, rotationStatus(listOf("E2:F3")))
+    }
+
+    @Test
+    fun exactMatch_beatsRotation() {
+        val both = rotated.copy(
+            hashesList = rotated.hashesList + Hashes(listOf(Source.GITHUB), listOf("E2:F3"), false),
+        )
+        assertEquals(InternalDatabaseStatus.MATCH, rotationStatus(listOf("E2:F3"), both))
+    }
+
+    @Test
+    fun keyOlder_beatsKeyNewer() {
+        // The app's history contains the first entry and is contained in the second.
+        val both = rotated.copy(
+            hashesList = listOf(
+                Hashes(listOf(Source.GITHUB), listOf("E2:F3"), false),
+                Hashes(listOf(Source.GITHUB), listOf("E2:F3", "AA:00", "E3:91"), false),
+            ),
+        )
+        assertEquals(InternalDatabaseStatus.KEY_OLDER, rotationStatus(listOf("E2:F3", "AA:00"), both))
+    }
+
+    @Test
+    fun noRotation_whenEitherSideHasMultipleSigners() {
+        assertEquals(
+            InternalDatabaseStatus.NOMATCH_OTHER_SOURCE,
+            rotationStatus(listOf("E2:F3"), hasMultipleSigners = true),
+        )
+        val multiEntry = rotated.copy(hashesList = listOf(Hashes(listOf(Source.GITHUB), listOf("E2:F3", "E3:91"), true)))
+        assertEquals(InternalDatabaseStatus.NOMATCH_OTHER_SOURCE, rotationStatus(listOf("E2:F3"), multiEntry))
+    }
+
+    @Test
+    fun unrelatedFingerprint_isStillMismatch() {
+        assertEquals(InternalDatabaseStatus.NOMATCH_OTHER_SOURCE, rotationStatus(listOf("DD:EE:FF")))
+    }
+
     @Test
     fun submissionIssueUrl_resolvesTrackers() {
         assertEquals(

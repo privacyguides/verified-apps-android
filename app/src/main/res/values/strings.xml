@@ -76,10 +76,13 @@ SPDX-License-Identifier: ISC AND MIT
     <string name="app_list_status_verified_other_source">Verified from another source</string>
     <string name="app_list_status_source_not_in_database">Install source not in database</string>
     <string name="app_list_status_debug_signed">Signed with a debug certificate</string>
+    <string name="app_list_status_key_newer">Newer key than in database</string>
+    <string name="app_list_status_key_older">Older key than in database</string>
     <string name="apk_failed_to_parse_title">APK failed to parse</string>
     <string name="apk_failed_to_parse_message">Make sure you provided a valid APK file.</string>
     <string name="database_entry_matches">Matches this app</string>
     <string name="database_entry_does_not_match">Does not match this app</string>
+    <string name="database_entry_partial_match">Partly matches this app</string>
     <string name="submission_on_github">Submission on GitHub</string>
     <string name="submission_on_codeberg">Submission on Codeberg</string>
     <string name="detected_install_source">Detected install source: %1$s</string>
