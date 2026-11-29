@@ -83,6 +83,33 @@ class AppInstallSourceTest {
     }
 
     @Test
+    fun knownAppSourceIgnoresSubstringGuesses() {
+        assertEquals(
+            AppInstallSource.APP_SOURCE_GOOGLE_PLAY,
+            AppInstallSource.mapInstaller("com.example.aurora.installer"),
+        )
+        assertEquals(AppInstallSource.APP_SOURCE_F_DROID, AppInstallSource.mapInstaller("org.fdroid.basic.fork"))
+        assertNull(
+            AppInstallSource.knownAppSource(
+                "com.example.aurora.installer",
+                null,
+                PackageInstaller.PACKAGE_SOURCE_UNSPECIFIED,
+            ),
+        )
+        assertNull(
+            AppInstallSource.knownAppSource("org.fdroid.basic.fork", null, PackageInstaller.PACKAGE_SOURCE_UNSPECIFIED),
+        )
+        assertEquals(
+            AppInstallSource.APP_SOURCE_F_DROID,
+            AppInstallSource.knownAppSource(
+                "com.machiav3lli.fdroid",
+                null,
+                PackageInstaller.PACKAGE_SOURCE_UNSPECIFIED,
+            ),
+        )
+    }
+
+    @Test
     fun knownAppSourceCountsSystemInstallerOnlyAsInstallerOfRecord() {
         assertNull(
             AppInstallSource.knownAppSource(

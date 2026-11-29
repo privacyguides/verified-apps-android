@@ -12,7 +12,9 @@ import org.privacyguides.verifiedapps.Source
  * Maps Android install metadata to [app-submission.yml] `appSource` dropdown values.
  *
  * Detection is best-effort: the installer-of-record can be missing, spoofed, or reported as the
- * system package installer (common for F-Droid). Unmapped installers fall back to [APP_SOURCE_OTHER].
+ * system package installer (common for F-Droid). [detectKnownAppSource] only trusts exact
+ * [INSTALLER_TO_APP_SOURCE] entries; [detectAppSource] also guesses from installer name substrings
+ * and falls back to [APP_SOURCE_OTHER].
  */
 object AppInstallSource {
 
@@ -35,15 +37,16 @@ object AppInstallSource {
         // F-Droid
         "org.fdroid.fdroid" to APP_SOURCE_F_DROID,
         "org.fdroid.basic" to APP_SOURCE_F_DROID,
-        // F-Droid clients; Aurora Droid would otherwise hit the "aurora" fallback below
+        // F-Droid clients; in the form, Aurora Droid would otherwise hit the "aurora" fallback
         "com.aurora.adroid" to APP_SOURCE_F_DROID,
         "com.looker.droidify" to APP_SOURCE_F_DROID,
+        "com.machiav3lli.fdroid" to APP_SOURCE_F_DROID,
         // Accrescent
         "app.accrescent.client" to APP_SOURCE_ACCRESCENT,
         // Git hosting / release clients (when they remain installer of record)
         "com.github.android" to APP_SOURCE_GITHUB,
         "com.gitlab.android" to APP_SOURCE_GITLAB,
-        // Obtainium downloads release APKs directly; its F-Droid build must not hit "fdroid" below
+        // Obtainium downloads release APKs directly; in the form, its F-Droid build must not hit "fdroid"
         "dev.imranr.obtainium" to APP_SOURCE_DEV_WEBSITE,
         "dev.imranr.obtainium.fdroid" to APP_SOURCE_DEV_WEBSITE,
     )
@@ -67,7 +70,9 @@ object AppInstallSource {
     /** The source shown in the submission form: the known source, else a best guess. */
     fun detectAppSource(packageManager: PackageManager, packageName: String): String {
         val (installing, initiating, packageSource) = readInstallInfo(packageManager, packageName)
-        return knownAppSource(installing, initiating, packageSource)
+        return mapInstaller(installing)
+            ?: mapInstaller(initiating)
+            ?: knownAppSource(installing, initiating, packageSource)
             ?: if (packageSource == PackageInstaller.PACKAGE_SOURCE_STORE) {
                 APP_SOURCE_GOOGLE_PLAY
             } else {
@@ -85,7 +90,7 @@ object AppInstallSource {
     }
 
     internal fun knownAppSource(installing: String?, initiating: String?, packageSource: Int): String? =
-        mapInstaller(installing) ?: mapInstaller(initiating) ?: when {
+        INSTALLER_TO_APP_SOURCE[installing] ?: INSTALLER_TO_APP_SOURCE[initiating] ?: when {
             installing in SYSTEM_PACKAGE_INSTALLERS ||
                 initiating in INITIATING_BROWSER_INSTALLERS ||
                 packageSource == PackageInstaller.PACKAGE_SOURCE_LOCAL_FILE ||
