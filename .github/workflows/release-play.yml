@@ -116,12 +116,10 @@ jobs:
           SOURCE_DATE_EPOCH=$(git log -1 --format=%ct) \
             ./gradlew :app:bundleRelease -PplayBuild=true --no-daemon
 
-      - name: Package Play App Bundle
-        id: aab
+      - name: Verify Play App Bundle signer
         env:
-          TAG: ${{ steps.tag.outputs.tag }}
+          AAB: app/build/outputs/bundle/release/app-release.aab
         run: |
-          AAB="app/build/outputs/bundle/release/app-release.aab"
           if [ ! -f "$AAB" ]; then
             echo "::error::No App Bundle found at $AAB"
             exit 1
@@ -143,8 +141,14 @@ jobs:
             echo "::error::Bundle signer ${ACTUAL} does not match the pinned upload certificate ${PLAY_UPLOAD_CERT_SHA256}."
             exit 1
           fi
+
+      - name: Package Play App Bundle
+        id: aab
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
           AAB_ASSET="VerifiedApps-${TAG}-play.aab"
-          cp "$AAB" "$AAB_ASSET"
+          cp app/build/outputs/bundle/release/app-release.aab "$AAB_ASSET"
           echo "name=${AAB_ASSET}" >> "$GITHUB_OUTPUT"
 
       - name: Remove decrypted Play secrets
