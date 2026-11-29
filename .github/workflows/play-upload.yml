@@ -115,8 +115,7 @@ jobs:
           echo "code=${CODE}" >> "$GITHUB_OUTPUT"
           echo "versionCode ${CODE}"
 
-      # Same track/status as release-play.yml defaults: draft on the beta
-      # track, so a human still confirms rollout.
+      # A draft on the beta track, so a human still confirms rollout.
       - name: Upload App Bundle to Google Play
         if: steps.asset.outputs.skip != 'true'
         env:

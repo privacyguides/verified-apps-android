@@ -256,13 +256,12 @@ jobs:
   # Play variant; soft-skips when Play isn't configured. Scoped secrets, not
   # `inherit`: the Play workflow only needs the SOPS key. Runs in parallel
   # with build (it builds its own bundle from the tag); the release job
-  # gates on both. Build only — the upload to Play happens in
-  # play-upload.yml, after the GitHub release is published.
+  # gates on both. The upload to Play happens in play-upload.yml, after the
+  # GitHub release is published.
   play:
     uses: ./.github/workflows/release-play.yml
     with:
       tag: ${{ github.ref_name }}
-      upload: false
     secrets:
       SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
 
