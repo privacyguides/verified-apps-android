@@ -23,7 +23,9 @@ class HexFingerprintTest {
 
     @Test
     fun detectsDebugCertificateSubject() {
-        assertTrue(isDebugCertificateSubject("C=US,O=Android,CN=Android Debug"))
+        assertTrue(isDebugCertificateSubject("CN=Android Debug,O=Android,C=US"))
+        assertFalse(isDebugCertificateSubject("CN=Android Debugger,O=Android,C=US"))
+        assertFalse(isDebugCertificateSubject("CN=Example,OU=CN=Android Debug,O=Android,C=US"))
         assertFalse(isDebugCertificateSubject("CN=Example Release,O=Example,C=US"))
     }
 

@@ -29,6 +29,7 @@ import kotlinx.coroutines.launch
 import java.io.File
 import java.io.IOException
 import java.security.MessageDigest
+import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
 import java.util.UUID
@@ -168,13 +169,17 @@ internal fun ByteArray.toUpperColonHex(): String =
 internal fun PackageInfo.isDebugSigned(): Boolean {
     val factory = CertificateFactory.getInstance("X.509")
     return signingInfo?.apkContentsSigners.orEmpty().any { signature ->
-        val certificate = factory.generateCertificate(signature.toByteArray().inputStream()) as X509Certificate
-        isDebugCertificateSubject(certificate.subjectX500Principal.name)
+        try {
+            val certificate = factory.generateCertificate(signature.toByteArray().inputStream()) as X509Certificate
+            isDebugCertificateSubject(certificate.subjectX500Principal.name)
+        } catch (_: CertificateException) {
+            false
+        }
     }
 }
 
-/** The debug keystore's subject is `CN=Android Debug,O=Android,C=US`. */
-internal fun isDebugCertificateSubject(subject: String): Boolean = "CN=Android Debug" in subject
+/** [subject] in RFC 2253 form, as `X500Principal.getName()` returns it. */
+internal fun isDebugCertificateSubject(subject: String): Boolean = subject == "CN=Android Debug,O=Android,C=US"
 
 private fun PackageManager.isInstalledSystemPackage(packageName: String): Boolean =
     getInstalledPackages(PackageManager.MATCH_SYSTEM_ONLY)
