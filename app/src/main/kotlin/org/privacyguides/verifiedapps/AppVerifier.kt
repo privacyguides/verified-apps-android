@@ -130,9 +130,9 @@ fun AppVerifierApp(
         appListViewModel.refresh(preferencesViewModel.uiState.value.showSystemApps)
         detailRefreshDue = true
     }
-    // After a recreation, ON_START arrives before the NavHost (inside the Scaffold) has a back stack.
-    LaunchedEffect(detailRefreshDue, backStackEntry != null) {
-        if (!detailRefreshDue || backStackEntry == null) return@LaunchedEffect
+    // After a recreation, ON_START and the first composition come before the restored entry has a route.
+    LaunchedEffect(detailRefreshDue, currentRoute != null) {
+        if (!detailRefreshDue || currentRoute == null) return@LaunchedEffect
         detailRefreshDue = false
         // The app may have been updated or removed meanwhile.
         if (currentRoute == AppVerifierScreens.VerifyApp.name &&
