@@ -67,6 +67,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import kotlinx.coroutines.launch
 import org.privacyguides.verifiedapps.R
@@ -376,7 +377,7 @@ fun VerifyAppScreen(
                                         OutlinedButton(
                                             modifier = Modifier.fillMaxWidth(),
                                             onClick = {
-                                                openSubmissionUri(context, Uri.parse(url), R.string.link_no_browser)
+                                                openSubmissionUri(context, url.toUri(), R.string.link_no_browser)
                                             },
                                         ) {
                                             Text(
