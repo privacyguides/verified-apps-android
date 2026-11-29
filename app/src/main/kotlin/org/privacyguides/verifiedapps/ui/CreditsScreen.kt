@@ -579,11 +579,6 @@ private val creditEntries = listOf(
         license = APACHE2LICENSE,
     ),
     CreditEntry(
-        name = "Lifecycle ViewModel Ktx",
-        packageName = "androidx.lifecycle:lifecycle-viewmodel-ktx",
-        license = APACHE2LICENSE,
-    ),
-    CreditEntry(
         name = "Kotlin Coroutines Android",
         packageName = "org.jetbrains.kotlinx:kotlinx-coroutines-android",
         license = APACHE2LICENSE,
@@ -621,11 +616,6 @@ private val creditEntries = listOf(
     CreditEntry(
         name = "Material Symbols",
         packageName = "androidx.compose.material:material-icons-extended",
-        license = APACHE2LICENSE,
-    ),
-    CreditEntry(
-        name = "Compose UI Preview Tooling",
-        packageName = "androidx.compose.ui:ui-tooling-preview",
         license = APACHE2LICENSE,
     ),
 )
