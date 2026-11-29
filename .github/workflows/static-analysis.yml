@@ -75,6 +75,8 @@ jobs:
   sops-decrypt-check:
     name: SOPS decrypt check
     runs-on: ubuntu-latest
+    env:
+      SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -92,14 +94,10 @@ jobs:
       - name: Install sops
         run: bash scripts/ci/install-sops.sh
 
+      # Fork PRs get no secrets, so the check shows as skipped there.
       - name: Verify every secrets file decrypts with the CI key
-        env:
-          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
+        if: env.SOPS_AGE_KEY != ''
         run: |
-          if [ -z "$SOPS_AGE_KEY" ]; then
-            echo "::notice::SOPS_AGE_KEY not available (fork PR?); skipping decrypt check."
-            exit 0
-          fi
           status=0
           for f in secrets/*.yaml; do
             if sops decrypt "$f" > /dev/null 2>&1; then
