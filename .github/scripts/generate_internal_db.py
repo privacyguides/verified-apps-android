@@ -5,7 +5,6 @@
 """Replace InternalVerificationInfoDatabase.kt from privacyguides/verified-apps data.yml."""
 
 import argparse
-import codecs
 import re
 import sys
 import textwrap
