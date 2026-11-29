@@ -46,16 +46,22 @@ jobs:
       - name: Install sops
         run: bash scripts/ci/install-sops.sh
 
-      - name: Load Play secrets
-        env:
-          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
-        run: bash scripts/ci/sops-env.sh secrets/google-play.yaml PLAY_SERVICE_ACCOUNT_JSON
-
       - name: Set up Ruby & fastlane
         uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
         with:
           ruby-version: "3.3"
           bundler-cache: true
+
+      # Straight to a file, so the key is never in the environment of other steps.
+      - name: Decrypt Play service account
+        id: secrets
+        env:
+          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
+        run: |
+          umask 077
+          JSON_PATH="${{ runner.temp }}/play-service-account.json"
+          sops decrypt --extract '["PLAY_SERVICE_ACCOUNT_JSON"]' secrets/google-play.yaml > "$JSON_PATH"
+          echo "json=${JSON_PATH}" >> "$GITHUB_OUTPUT"
 
       - name: Download Play App Bundle from release
         env:
@@ -64,14 +70,6 @@ jobs:
           REPO: ${{ github.repository }}
           AAB: ${{ steps.tag.outputs.aab }}
         run: gh release download "$TAG" --repo "$REPO" --pattern "$AAB" --dir .
-
-      - name: Prepare Play service account
-        id: secrets
-        run: |
-          umask 077
-          JSON_PATH="${{ runner.temp }}/play-service-account.json"
-          printf '%s' "$PLAY_SERVICE_ACCOUNT_JSON" > "$JSON_PATH"
-          echo "json=${JSON_PATH}" >> "$GITHUB_OUTPUT"
 
       # Lets the upload lane treat an already-uploaded versionCode as success,
       # so re-running a tag after a partial failure isn't rejected by Play.
