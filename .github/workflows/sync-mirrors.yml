@@ -9,7 +9,6 @@ permissions:
 on:
   push:
   delete:
-  create:
   workflow_call:
 
 # Ensures that only one mirror task will run at a time.
