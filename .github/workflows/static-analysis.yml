@@ -124,6 +124,17 @@ jobs:
       - name: Run unit tests
         run: ./gradlew :app:testDebugUnitTest
 
+      - name: Run Android lint
+        run: ./gradlew :app:lintDebug
+
+      # Unsigned without the release keystore; this checks that R8 and the
+      # release config build before a tag does.
+      - name: Build release APK
+        run: ./gradlew :app:assembleRelease
+
+      - name: Build Play release APK
+        run: ./gradlew :app:assembleRelease -PplayBuild=true
+
   python-tests:
     name: Python script tests
     runs-on: ubuntu-latest
