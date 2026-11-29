@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Jonah Aragon
 # SPDX-License-Identifier: MIT
 
-# Disable pure style/naming rules.
+# Disable the comments, naming and style rule sets.
 
 build:
   maxIssues: 0
@@ -17,8 +17,8 @@ style:
 
 complexity:
   active: true
-  # Composable functions are legitimately long, deeply nested, and take many
-  # parameters; these size/complexity rules are pure noise on Compose UI code.
+  # Composable functions are often long, deeply nested and take many parameters,
+  # so these size and complexity rules only add noise on Compose UI code.
   LongParameterList:
     active: false
   LongMethod:
