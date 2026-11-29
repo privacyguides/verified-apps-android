@@ -65,7 +65,6 @@ import org.privacyguides.verifiedapps.ui.AppListViewModel
 import org.privacyguides.verifiedapps.ui.defaultStatusFilterMask
 import org.privacyguides.verifiedapps.ui.BottomNavPage
 import org.privacyguides.verifiedapps.ui.CreditsScreen
-import org.privacyguides.verifiedapps.ui.MainPagerLayout
 import org.privacyguides.verifiedapps.ui.LicenseScreen
 import org.privacyguides.verifiedapps.ui.MainTabsScreen
 import org.privacyguides.verifiedapps.ui.PrivacyPolicyScreen
@@ -129,7 +128,7 @@ fun AppVerifierApp(
 
     val pagerState = rememberPagerState(
         initialPage = 0,
-        pageCount = { MainPagerLayout.pages.size },
+        pageCount = { BottomNavPage.entries.size },
     )
 
     val openApkFileLauncher =
@@ -149,7 +148,7 @@ fun AppVerifierApp(
     var appListSortOrdinal by rememberSaveable { mutableIntStateOf(AppListSort.NAME_ASC.ordinal) }
     var appListStatusFilterMask by rememberSaveable { mutableIntStateOf(defaultStatusFilterMask()) }
 
-    val onAppListTab = pagerState.currentPage == MainPagerLayout.pagerIndexFor(BottomNavPage.AppList)
+    val onAppListTab = pagerState.currentPage == BottomNavPage.AppList.ordinal
     val hideBottomBarForSearch =
         currentRoute == AppVerifierScreens.MainTabs.name && onAppListTab && appListSearchActive
     val showMainTabsBottomBar =
@@ -160,7 +159,7 @@ fun AppVerifierApp(
             if (currentRoute != AppVerifierScreens.MainTabs.name) {
                 navController.popBackStack(AppVerifierScreens.MainTabs.name, inclusive = false)
             }
-            pagerState.animateScrollToPage(MainPagerLayout.pagerIndexFor(page))
+            pagerState.animateScrollToPage(page.ordinal)
         }
     }
 
@@ -171,7 +170,7 @@ fun AppVerifierApp(
             if (currentRoute == AppVerifierScreens.MainTabs.name && !hideBottomBarForSearch) {
                 NavigationBar {
                     NavigationBarItem(
-                        selected = pagerState.currentPage == MainPagerLayout.pagerIndexFor(BottomNavPage.About),
+                        selected = pagerState.currentPage == BottomNavPage.About.ordinal,
                         onClick = { navigateToTab(BottomNavPage.About) },
                         icon = {
                             Icon(
@@ -182,7 +181,7 @@ fun AppVerifierApp(
                         label = { Text(stringResource(R.string.about)) },
                     )
                     NavigationBarItem(
-                        selected = pagerState.currentPage == MainPagerLayout.pagerIndexFor(BottomNavPage.AppList),
+                        selected = pagerState.currentPage == BottomNavPage.AppList.ordinal,
                         onClick = { navigateToTab(BottomNavPage.AppList) },
                         icon = {
                             Icon(
@@ -193,7 +192,7 @@ fun AppVerifierApp(
                         label = { Text(stringResource(R.string.app_list)) },
                     )
                     NavigationBarItem(
-                        selected = pagerState.currentPage == MainPagerLayout.pagerIndexFor(BottomNavPage.OpenApk),
+                        selected = pagerState.currentPage == BottomNavPage.OpenApk.ordinal,
                         onClick = { navigateToTab(BottomNavPage.OpenApk) },
                         icon = {
                             Icon(
@@ -204,7 +203,7 @@ fun AppVerifierApp(
                         label = { Text(stringResource(R.string.nav_open_apk)) },
                     )
                     NavigationBarItem(
-                        selected = pagerState.currentPage == MainPagerLayout.pagerIndexFor(BottomNavPage.Settings),
+                        selected = pagerState.currentPage == BottomNavPage.Settings.ordinal,
                         onClick = { navigateToTab(BottomNavPage.Settings) },
                         icon = {
                             Icon(

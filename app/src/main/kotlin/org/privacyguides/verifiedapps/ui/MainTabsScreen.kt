@@ -14,6 +14,7 @@ import org.privacyguides.verifiedapps.data.Hashes
 import org.privacyguides.verifiedapps.data.InternalDatabaseInfo
 import org.privacyguides.verifiedapps.preferences.PreferencesViewModel
 
+/** The main tabs, in pager and bottom bar order. */
 enum class BottomNavPage {
     About,
     AppList,
@@ -54,14 +55,14 @@ fun MainTabsScreen(
         modifier = Modifier.fillMaxSize(),
         beyondViewportPageCount = 1,
     ) { page ->
-        when (MainPagerLayout.pages[page]) {
-            MainPagerPage.About -> AboutScreen(
+        when (BottomNavPage.entries[page]) {
+            BottomNavPage.About -> AboutScreen(
                 onOpenAppListClicked = onOpenAppListClicked,
                 onLicenseIconButtonClicked = onLicenseIconButtonClicked,
                 onPrivacyPolicyIconButtonClicked = onPrivacyPolicyIconButtonClicked,
                 onCreditsIconButtonClicked = onCreditsIconButtonClicked,
             )
-            MainPagerPage.AppList -> AppListScreen(
+            BottomNavPage.AppList -> AppListScreen(
                 searchQuery = searchQuery,
                 sortOrdinal = sortOrdinal,
                 onSortOrdinalChange = onSortOrdinalChange,
@@ -74,8 +75,8 @@ fun MainTabsScreen(
                 showSystemApps = showSystemApps,
                 appListViewModel = appListViewModel,
             )
-            MainPagerPage.OpenApk -> OpenApkScreen(onOpenApkFile = onOpenApkFile)
-            MainPagerPage.Settings -> SettingsScreen(preferencesViewModel = preferencesViewModel)
+            BottomNavPage.OpenApk -> OpenApkScreen(onOpenApkFile = onOpenApkFile)
+            BottomNavPage.Settings -> SettingsScreen(preferencesViewModel = preferencesViewModel)
         }
     }
 }
