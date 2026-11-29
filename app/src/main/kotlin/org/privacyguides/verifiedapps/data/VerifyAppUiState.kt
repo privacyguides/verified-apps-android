@@ -14,7 +14,8 @@ data class VerifyAppUiState(
     val icon: Drawable? = null,
     val apkFailedToParse: Boolean = false,
     val isSystemApp: Boolean = false,
-    val internalDatabaseInfo: InternalDatabaseInfo = InternalDatabaseInfo(
+    /** Null for a database app that is not installed. */
+    val internalDatabaseInfo: InternalDatabaseInfo? = InternalDatabaseInfo(
         InternalDatabaseStatus.NOT_FOUND,
         listOf(Source.NONE),
     ),

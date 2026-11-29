@@ -40,7 +40,7 @@ class VerifyAppViewModel(application: Application) : AndroidViewModel(applicatio
         name: String,
         packageName: String,
         hashes: Hashes,
-        internalDatabaseInfo: InternalDatabaseInfo,
+        internalDatabaseInfo: InternalDatabaseInfo?,
         isSystemApp: Boolean = false,
     ) {
         _uiState.update {
@@ -57,7 +57,7 @@ class VerifyAppViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
-    fun setAppIcon(icon: Drawable) {
+    fun setAppIcon(icon: Drawable?) {
         _uiState.update { it.copy(icon = icon) }
     }
 
