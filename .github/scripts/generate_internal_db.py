@@ -38,7 +38,7 @@ SOURCE_MAP = {
     "Verified Apps": "VERIFIED_APPS",
 }
 
-SUPPORTED_SCHEMA_VERSIONS = {2, 3, 4}
+SCHEMA_VERSION = 4
 
 # Validate package names and fingerprints against strict character sets.
 PACKAGE_RE = re.compile(r"[A-Za-z0-9_.]+")
@@ -310,12 +310,10 @@ def generate_kotlin(privacyguides_data: list) -> str:
 
 def check_schema(raw) -> None:
     schema = raw.get("schema") if isinstance(raw, dict) else None
-    if schema is not None and schema not in SUPPORTED_SCHEMA_VERSIONS:
-        print(
-            f"warning: unexpected schema version {schema}, "
-            f"expected one of {sorted(SUPPORTED_SCHEMA_VERSIONS)}",
-            file=sys.stderr,
-        )
+    if schema != SCHEMA_VERSION:
+        raise ValueError(f"Expected data.yml schema {SCHEMA_VERSION}, got {schema!r}")
+    if not isinstance(raw.get("packages"), list):
+        raise ValueError("Expected data.yml to have a packages list")
 
 
 def main() -> None:
@@ -330,10 +328,9 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    privacyguides_data = load_yaml_file(Path(args.data_yml))
-    check_schema(privacyguides_data)
-    if isinstance(privacyguides_data, dict):
-        privacyguides_data = privacyguides_data.get("packages", [])
+    raw = load_yaml_file(Path(args.data_yml))
+    check_schema(raw)
+    privacyguides_data = raw["packages"]
 
     kotlin_text = generate_kotlin(privacyguides_data)
     KOTLIN_SOURCE_FILE.write_text(kotlin_text, encoding="utf-8", newline="\n")

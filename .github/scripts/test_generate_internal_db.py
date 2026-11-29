@@ -48,6 +48,22 @@ class ValidationTests(unittest.TestCase):
                 )
 
 
+class SchemaTests(unittest.TestCase):
+    def test_accepts_schema_4_with_packages(self):
+        gen.check_schema({"schema": 4, "packages": []})  # does not raise
+
+    def test_rejects_other_shapes(self):
+        for raw in [
+            [],
+            {"packages": []},
+            {"schema": 5, "packages": []},
+            {"schema": 4},
+            {"schema": 4, "packages": None},
+        ]:
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                gen.check_schema(raw)
+
+
 class SourceEnumTests(unittest.TestCase):
     def test_source_named_none_does_not_reuse_none(self):
         display_to_enum = gen.build_display_to_enum(
