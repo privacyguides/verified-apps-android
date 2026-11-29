@@ -68,6 +68,26 @@ jobs:
           fi
           echo "Version ${GRADLE_VERSION} matches tag ${TAG}."
 
+      # The release is immutable and Play rejects notes over 500 characters, so
+      # a bad changelog must stop the tag here, not at the Play upload.
+      - name: Check Play changelog for this version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          IFS=. read -r YY MM PATCH <<<"$TAG"
+          CODE=$((10#$YY * 1000000 + 10#$MM * 10000 + 10#$PATCH))
+          FILE="fastlane/metadata/android/en-US/changelogs/${CODE}.txt"
+          if [ ! -f "$FILE" ]; then
+            echo "::error::Missing ${FILE}. Google Play needs release notes for versionCode ${CODE}."
+            exit 1
+          fi
+          LENGTH=$(LC_ALL=C.UTF-8 wc -m < "$FILE")
+          if [ "$LENGTH" -gt 500 ]; then
+            echo "::error file=${FILE}::${FILE} has ${LENGTH} characters; Google Play allows 500."
+            exit 1
+          fi
+          echo "${FILE} has ${LENGTH} characters."
+
       - name: Prepare release keystore
         run: |
           if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
