@@ -106,6 +106,16 @@ private val creditEntries = listOf(
         licenseAsset = "Apache-2.0.txt",
     ),
     CreditEntry(
+        name = "Lifecycle ViewModel Compose",
+        packageName = "androidx.lifecycle:lifecycle-viewmodel-compose",
+        licenseAsset = "Apache-2.0.txt",
+    ),
+    CreditEntry(
+        name = "Lifecycle Runtime Compose",
+        packageName = "androidx.lifecycle:lifecycle-runtime-compose",
+        licenseAsset = "Apache-2.0.txt",
+    ),
+    CreditEntry(
         name = "Android Preferences DataStore",
         packageName = "androidx.datastore:datastore-preferences",
         licenseAsset = "Apache-2.0.txt",
