@@ -107,26 +107,10 @@ jobs:
         env:
           TAG: ${{ github.ref_name }}
         run: |
-          UNSIGNED="app/build/outputs/apk/release/app-release-unsigned.apk"
-          SIGNED="app/build/outputs/apk/release/app-release.apk"
-          IDSIG_SRC="app/build/outputs/apk/release/app-release.apk.idsig"
-          if [ -f "$SIGNED" ]; then
-            APK="$SIGNED"
-          elif [ -f "$UNSIGNED" ]; then
-            echo "::error::Release APK is unsigned. Check the values in secrets/android-signing.yaml and the signing config."
-            exit 1
-          else
-            echo "::error::No release APK found under app/build/outputs/apk/release/"
-            exit 1
-          fi
-          if [ ! -f "$IDSIG_SRC" ]; then
-            echo "::error::APK Signature Scheme v4 sidecar (.idsig) not found. Ensure enableV4Signing = true in the release signing config."
-            exit 1
-          fi
           APK_ASSET="VerifiedApps-${TAG}.apk"
           IDSIG_ASSET="VerifiedApps-${TAG}.apk.idsig"
-          cp "$APK" "$APK_ASSET"
-          cp "$IDSIG_SRC" "$IDSIG_ASSET"
+          cp app/build/outputs/apk/release/app-release.apk "$APK_ASSET"
+          cp app/build/outputs/apk/release/app-release.apk.idsig "$IDSIG_ASSET"
           echo "path=${APK_ASSET}" >> "$GITHUB_OUTPUT"
           echo "idsig=${IDSIG_ASSET}" >> "$GITHUB_OUTPUT"
 
