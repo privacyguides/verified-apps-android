@@ -36,6 +36,8 @@ SOURCE_MAP = {
     "Direct APK Link": "DIRECT_APK_LINK",
     "AppVerifier": "APPVERIFIER",
     "Verified Apps": "VERIFIED_APPS",
+    "HTTPS Verified Domain": "HTTPS_VERIFIED_DOMAIN",
+    "DNS Verified Domain": "DNS_VERIFIED_DOMAIN",
 }
 
 SCHEMA_VERSION = 4

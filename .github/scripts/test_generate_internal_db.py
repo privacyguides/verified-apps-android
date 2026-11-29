@@ -90,6 +90,11 @@ class SourceEnumTests(unittest.TestCase):
         )
         self.assertEqual(display_to_enum["None"], "NONE_1")
 
+    def test_always_emits_the_verified_domain_constants(self):
+        source_enum = gen.format_source_enum(gen.build_display_to_enum([]))
+        self.assertIn('HTTPS_VERIFIED_DOMAIN("HTTPS Verified Domain")', source_enum)
+        self.assertIn('DNS_VERIFIED_DOMAIN("DNS Verified Domain")', source_enum)
+
 
 class FormatEntryTests(unittest.TestCase):
     DISPLAY_TO_ENUM = {"GitHub": "GITHUB"}
