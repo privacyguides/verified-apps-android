@@ -134,11 +134,59 @@ val internalVerificationInfoDatabase = listOf(
     DatabaseChunk18.entries,
     DatabaseChunk19.entries,
     DatabaseChunk20.entries,
-    DatabaseChunk21.entries
+    DatabaseChunk21.entries,
+    DatabaseChunk22.entries,
+    DatabaseChunk23.entries
 ).flatten().toSet()
 
 private object DatabaseChunk0 {
     val entries = listOf(
+        InternalDatabaseVerificationInfo(
+            "ac.mdiq.Podcini.A",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "CD:13:28:FB:5C:2C:CF:50:CB:99:E3:FF:07:6E:B5:FE:88:29:8F:E2:83:66:98:9D:CF:9D:98:99:D5:EB:69:40"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "ac.mdiq.podcini.X",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "CD:13:28:FB:5C:2C:CF:50:CB:99:E3:FF:07:6E:B5:FE:88:29:8F:E2:83:66:98:9D:CF:9D:98:99:D5:EB:69:40"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "ac.stresa.uturn",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "CD:13:28:FB:5C:2C:CF:50:CB:99:E3:FF:07:6E:B5:FE:88:29:8F:E2:83:66:98:9D:CF:9D:98:99:D5:EB:69:40"
+                    ),
+                    false
+                )
+            )
+        ),
         InternalDatabaseVerificationInfo(
             "ai.ai1min.application",
             listOf(
@@ -700,6 +748,21 @@ private object DatabaseChunk0 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "app.iremote",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "4A:ED:2F:69:1D:F6:4A:7B:0F:EA:25:A6:B8:C8:01:83:C6:DC:52:0E:04:9D:AC:01:78:DE:FA:1D:64:72:22:8F"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "app.jointribe",
             listOf(
                 Hashes(
@@ -708,6 +771,36 @@ private object DatabaseChunk0 {
                     ),
                     listOf(
                         "6E:94:7F:96:CE:9D:42:48:D8:93:88:61:18:26:C8:67:9D:12:8B:35:3E:A3:FC:A0:83:A3:7C:8E:AF:51:A4:E9"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "app.lawnchair",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "74:7C:36:45:B3:57:25:8B:2E:23:E8:51:E5:3C:96:74:7F:E0:AD:D0:07:E5:BA:2C:D9:7E:8C:85:57:2E:4D:C5"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "app.lawnchair.lawnicons",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "74:7C:36:45:B3:57:25:8B:2E:23:E8:51:E5:3C:96:74:7F:E0:AD:D0:07:E5:BA:2C:D9:7E:8C:85:57:2E:4D:C5"
                     ),
                     false
                 )
@@ -795,6 +888,21 @@ private object DatabaseChunk0 {
                     ),
                     listOf(
                         "09:AC:15:30:90:E9:9A:04:F3:6A:B5:C4:D3:96:8F:F9:DA:25:59:12:83:F1:E4:23:49:89:ED:AC:36:A4:7C:82"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "app.mcevoy.syncrecordapp",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "C2:60:10:4D:6E:4B:B2:F1:4E:2E:76:B7:E1:4D:14:E5:F8:4D:CD:66:E3:B1:16:27:34:DF:DF:10:53:B7:6C:87"
                     ),
                     false
                 )
@@ -1025,6 +1133,21 @@ private object DatabaseChunk0 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "app.rapidsplit",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "B2:84:A1:A8:BC:FB:B0:ED:2E:B5:87:8F:72:A3:93:DD:3B:E9:85:FC:00:9A:35:0B:5A:86:8E:11:BA:9A:09:33"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "app.revanced.manager.flutter",
             listOf(
                 Hashes(
@@ -1163,6 +1286,21 @@ private object DatabaseChunk0 {
                     ),
                     listOf(
                         "8B:4D:5C:F6:9E:AF:14:7C:D9:A8:68:C7:40:D3:7D:5F:E1:47:1A:2F:62:C6:7D:53:60:38:BC:DB:D9:BC:7A:DE"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "app.zimly.backup",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "FA:1B:72:00:CE:4A:A3:4D:41:AC:35:E4:47:4F:36:99:A4:A2:FB:C7:C6:20:19:49:5D:4B:2B:34:29:C9:4B:E7"
                     ),
                     false
                 )
@@ -1486,7 +1624,12 @@ private object DatabaseChunk0 {
                     false
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk1 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "au.com.nab.mobile",
             listOf(
@@ -1613,12 +1756,7 @@ private object DatabaseChunk0 {
                     false
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk1 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "au.gov.homeaffairs.aia",
             listOf(
@@ -1684,6 +1822,38 @@ private object DatabaseChunk1 {
                     ),
                     listOf(
                         "54:1F:AD:2A:B1:6C:1F:D8:D4:64:B2:8E:E7:03:18:49:EA:13:33:A8:E8:E3:01:6C:D4:60:FE:22:CB:DE:2B:61"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "be.robinj.distrohopper",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID,
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "6D:80:55:B5:08:C9:42:6B:5F:9D:0F:F4:83:BE:C3:C1:60:C0:A2:A8:75:3D:FE:E7:20:CE:BE:A3:64:BB:D9:97"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "biz.binarysolutions.healthybatterycharging",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "EA:F4:52:66:86:4C:7F:DB:07:EB:33:BB:8C:4A:1C:87:25:9F:7E:E2:8F:7D:30:89:10:03:36:AD:26:52:93:C6"
                     ),
                     false
                 )
@@ -1811,6 +1981,21 @@ private object DatabaseChunk1 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "ca.cmetcalfe.locationshare",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "AF:BE:44:48:05:EF:95:59:8D:56:8B:A9:D2:4F:93:89:10:9F:8B:29:32:27:A7:A3:8A:9F:BE:60:F0:C3:DB:A1"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "ca.ilianokokoro.umihi.music",
             listOf(
                 Hashes(
@@ -1862,6 +2047,21 @@ private object DatabaseChunk1 {
                     ),
                     listOf(
                         "DF:6C:0E:8D:CD:F5:0E:E1:55:25:71:58:23:DB:AC:51:CB:7E:A9:66:AA:5B:62:52:AE:25:65:37:D1:B1:49:46"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "cat.naval.atalaya",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "22:2A:9B:48:CD:6F:71:F7:CB:39:AA:05:55:BF:A0:C2:D8:B2:48:3D:A3:C0:12:AF:05:89:1F:D4:11:DE:35:2C"
                     ),
                     false
                 )
@@ -1926,6 +2126,22 @@ private object DatabaseChunk1 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "ch.martinstoeckli.silentnotes",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID,
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "C5:AE:2E:60:1E:53:70:23:C3:50:2F:76:A4:E7:56:7B:4D:B3:E5:35:F0:D3:C6:B0:15:82:5A:91:01:3A:28:DC"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "ch.nilsgrob.android.bluemoon",
             listOf(
                 Hashes(
@@ -1935,6 +2151,22 @@ private object DatabaseChunk1 {
                     ),
                     listOf(
                         "97:AE:14:99:40:80:6C:A0:D6:37:6A:5B:6F:05:A4:F1:15:A2:23:63:06:27:3A:28:38:7C:B9:D3:C7:51:44:2F"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "ch.pocketpc.nearbyglasses",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "3E:F5:9D:2B:F9:3C:75:64:21:5B:7C:01:6A:D1:DC:28:96:4E:CB:D3:09:5D:FA:56:61:17:4F:B0:01:04:EB:A4"
                     ),
                     false
                 )
@@ -2554,6 +2786,21 @@ private object DatabaseChunk1 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.activitytrace",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "E9:A8:AA:01:71:43:0A:2C:E7:DD:4D:0D:5B:14:E8:88:0F:F5:D3:43:60:30:CA:7A:D8:35:C1:80:A4:49:DE:0D"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.actureunlock",
             listOf(
                 Hashes(
@@ -2576,6 +2823,21 @@ private object DatabaseChunk1 {
                     ),
                     listOf(
                         "71:84:EC:EA:2F:16:A4:1A:C1:1F:E5:E7:DD:8F:4A:8E:91:1F:F0:7E:2E:08:88:73:B9:85:24:F9:8D:72:D0:51"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.adeeteya.font_gallery",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "08:DE:22:C9:2A:23:1A:11:B3:60:EB:56:A2:BD:7B:ED:9A:8B:D2:D6:03:AE:CB:65:6E:6E:54:79:87:F3:4D:FA"
                     ),
                     false
                 )
@@ -2863,7 +3125,12 @@ private object DatabaseChunk1 {
                     false
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk2 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.airfrance.android.dinamoprd",
             listOf(
@@ -2937,6 +3204,21 @@ private object DatabaseChunk1 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.aj.wa.contact.adder",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "C7:C3:60:9B:15:74:27:FD:95:68:30:F0:07:5E:0F:2C:96:6C:03:73:C3:05:EE:A9:89:9C:A8:D1:48:21:43:7E"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.ajaxsystems",
             listOf(
                 Hashes(
@@ -2951,6 +3233,21 @@ private object DatabaseChunk1 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.aka.alarm",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "22:CA:24:9C:6F:8A:BF:31:90:C9:E8:AA:B2:10:8C:E4:EC:6C:07:36:6C:1B:06:77:97:B4:4F:4A:3C:0D:D5:38"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.akslabs.circletosearch",
             listOf(
                 Hashes(
@@ -2959,6 +3256,21 @@ private object DatabaseChunk1 {
                     ),
                     listOf(
                         "F0:A7:83:EB:E9:ED:90:38:74:E9:9C:E3:5F:7D:10:89:7F:99:09:A0:E3:82:68:83:BD:D8:37:55:70:4E:D5:B5"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.akylas.cardwallet",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "0D:10:AA:10:E0:3A:7E:76:97:22:BE:43:88:BE:63:BD:15:7A:7B:7B:F1:96:FB:3C:EB:AB:87:37:F9:6C:A8:71"
                     ),
                     false
                 )
@@ -3116,12 +3428,7 @@ private object DatabaseChunk1 {
                     false
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk2 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.amaze.filemanager",
             listOf(
@@ -3265,10 +3572,42 @@ private object DatabaseChunk2 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.ammar.wallflow.plus",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "15:46:A9:C1:FF:A4:48:25:04:FA:41:C8:B4:D6:6E:BA:A3:87:B9:6B:D8:7C:EA:2A:14:81:33:87:6E:D8:7D:D4"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.amnesica.clearclipboard",
             listOf(
                 Hashes(
                     listOf(
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "8E:3B:3B:FB:83:08:FA:4C:D1:4B:9A:32:DE:B3:1E:0B:15:10:6D:25:EB:62:58:B6:E2:5C:96:3B:EB:F8:B3:EE"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.amnesica.kryptey",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID,
                         Source.FDROID_IZZYONDROID
                     ),
@@ -3401,6 +3740,36 @@ private object DatabaseChunk2 {
                     listOf(
                         "7C:E8:3C:1B:71:F3:D5:72:FE:D0:4C:8D:40:C5:CB:10:FF:75:E6:D8:7D:9D:F6:FB:D5:3F:04:68:C2:90:50:53",
                         "F0:FD:6C:5B:41:0F:25:CB:25:C3:B5:33:46:C8:97:2F:AE:30:F8:EE:74:11:DF:91:04:80:AD:6B:2D:60:DB:83"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.android.xrayfa",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "F6:2D:34:8B:1E:A0:1B:9B:28:63:26:A6:DB:58:80:7D:F2:31:5B:3A:04:FC:71:29:1A:3B:97:C9:CC:90:73:81"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.androidcrypt",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "5A:B7:10:5F:F6:90:E5:07:BE:6D:86:5C:1F:7F:22:2A:32:1D:6B:61:89:E9:39:7F:B3:04:D8:84:2A:26:80:26"
                     ),
                     false
                 )
@@ -3794,6 +4163,22 @@ private object DatabaseChunk2 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.armanmaurya.internetradio",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "CE:A0:D7:86:39:36:FD:A4:48:46:D3:70:1F:47:07:6E:E5:B0:C7:FE:F3:37:71:2D:17:85:A9:87:95:FB:BA:95"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.arslan.shizuwall",
             listOf(
                 Hashes(
@@ -3882,6 +4267,21 @@ private object DatabaseChunk2 {
                     ),
                     listOf(
                         "4D:77:F5:57:45:74:9B:04:FC:BE:9A:60:E1:A2:ED:CA:5D:D0:CF:BB:D7:2B:B5:8C:E0:DD:15:6C:B1:B8:14:C9"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.ashkanrafiee.librecontactsbackup",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "E9:0D:87:8E:33:AB:6F:41:DD:84:1B:42:09:31:1E:C3:FA:81:6A:EE:A7:CA:75:68:73:54:E2:84:01:41:5E:55"
                     ),
                     false
                 )
@@ -4188,6 +4588,21 @@ private object DatabaseChunk2 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.autopi",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "4C:F7:6D:A7:C5:37:60:6E:D1:6B:F4:46:55:34:A4:9A:81:7C:CB:CF:5C:B2:FC:F2:A0:26:6C:22:0B:8A:F8:0A"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.autowashco.autowash",
             listOf(
                 Hashes(
@@ -4228,7 +4643,12 @@ private object DatabaseChunk2 {
                     false
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk3 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.axlebolt.standoff2",
             listOf(
@@ -4623,12 +5043,7 @@ private object DatabaseChunk2 {
                     false
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk3 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.bestbuy.android",
             listOf(
@@ -4832,6 +5247,22 @@ private object DatabaseChunk3 {
                     ),
                     listOf(
                         "E6:76:1C:85:FE:63:1F:F8:B9:04:41:9D:D5:C3:F1:A0:2D:8D:8D:2F:8A:D2:D9:7E:F7:6C:54:26:9A:DC:07:36"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.bnyro.clock",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "B3:BC:73:B1:17:DF:5D:FE:38:13:0C:6C:2B:94:68:52:AE:70:88:55:7F:E8:E4:33:F0:D9:98:3A:6B:55:CC:95"
                     ),
                     false
                 )
@@ -5636,6 +6067,21 @@ private object DatabaseChunk3 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.chenyifaer.fafarunner",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "C7:70:B9:72:29:E8:FE:D0:99:DA:09:16:4F:CD:0E:54:37:A6:2D:60:4A:DD:A9:1C:F4:A2:3F:16:ED:E5:37:24"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.cheogram.android",
             listOf(
                 Hashes(
@@ -5681,6 +6127,26 @@ private object DatabaseChunk3 {
                     ),
                     listOf(
                         "F2:96:A4:7A:C1:44:15:C8:6D:B2:61:A0:0A:D6:DE:7F:97:3F:42:84:D3:6C:50:45:5F:C8:14:20:18:56:6B:91"
+                    ),
+                    false
+                )
+            )
+        )
+    )
+}
+
+private object DatabaseChunk4 {
+    val entries = listOf(
+        InternalDatabaseVerificationInfo(
+            "com.chiller3.basicsync",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "08:F8:26:7B:BD:88:27:EA:AF:C6:F4:32:94:E5:FB:13:E8:E3:6E:0B:B2:AF:26:48:D4:E7:B9:06:CA:E7:13:FA"
                     ),
                     false
                 )
@@ -5886,6 +6352,20 @@ private object DatabaseChunk3 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.cliffracertech.soundaura",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "58:EC:AE:E6:83:4C:C6:EE:AD:62:AE:10:B0:21:CF:DA:6D:FE:47:BE:FF:1E:C8:60:72:CC:47:32:8C:D9:B9:20"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.clivebryant.camflip",
             listOf(
                 Hashes(
@@ -5946,6 +6426,21 @@ private object DatabaseChunk3 {
                     ),
                     listOf(
                         "D7:B6:2E:97:1F:CE:13:67:8E:83:AE:54:83:37:42:7A:2B:8A:77:96:85:34:50:6F:F0:23:BA:C3:D7:3B:2D:B0"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.codesail.market_monk",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "01:1E:E1:A6:E4:E5:EC:D6:75:F6:7F:BF:3D:78:AD:82:61:4A:7A:7A:3F:24:ED:71:CC:9C:41:71:54:A0:F0:FD"
                     ),
                     false
                 )
@@ -6025,6 +6520,21 @@ private object DatabaseChunk3 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.colourswift.safehaven",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "9C:67:F4:22:48:88:F6:0E:09:3C:F7:EA:B9:B1:94:E6:D4:CD:73:BB:11:31:36:38:C4:7B:17:F0:D5:F3:4E:C4"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.comdirect.phototan",
             listOf(
                 Hashes(
@@ -6081,6 +6591,21 @@ private object DatabaseChunk3 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.concealnetwork.concealmobile",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "90:DC:C6:23:57:30:8C:EE:4D:D6:2D:24:B1:50:15:42:72:BA:B6:C5:0B:30:56:CA:4F:06:C9:BB:C3:4A:A7:4B"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.condenast.wired",
             listOf(
                 Hashes(
@@ -6107,12 +6632,7 @@ private object DatabaseChunk3 {
                     false
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk4 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.contactoffice.mailfence",
             listOf(
@@ -6359,6 +6879,22 @@ private object DatabaseChunk4 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.daniebeler.pfpixelix",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "6A:23:D7:A3:47:02:AD:D1:C0:69:FA:F3:81:B6:0F:20:49:E2:38:53:7C:E7:6C:6D:CC:89:B7:C6:36:F5:92:28"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.darkempire78.opencalculator",
             listOf(
                 Hashes(
@@ -6377,6 +6913,21 @@ private object DatabaseChunk4 {
                     ),
                     listOf(
                         "8C:66:55:88:44:7D:26:AE:B1:50:E7:F3:FD:C8:41:7C:0F:44:BF:E3:0B:C1:65:DA:FD:4C:61:76:05:5D:C5:4D"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.darusc.mousedroid",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "50:CD:CD:3E:18:A3:55:0E:AB:E5:28:64:C2:FA:E9:07:9D:4C:28:24:56:D4:A2:FF:ED:50:CA:A5:8C:5D:4A:22"
                     ),
                     false
                 )
@@ -6526,6 +7077,21 @@ private object DatabaseChunk4 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.defang.launcher",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "7F:3C:FF:B2:D5:84:FF:DB:19:D6:66:7B:33:51:29:C4:46:6D:8D:08:84:AA:96:6C:AC:F0:16:BB:2B:51:23:B0"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.defend3dapp",
             listOf(
                 Hashes(
@@ -6534,6 +7100,36 @@ private object DatabaseChunk4 {
                     ),
                     listOf(
                         "28:AF:3A:50:E0:83:74:18:95:92:49:1A:8E:EF:63:59:B4:B5:8E:E7:BC:A5:BF:08:C7:3E:7B:F2:4B:48:18:DA"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.defname.localshare",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "27:C0:A6:21:96:70:8E:C7:0B:3C:9B:76:99:D4:21:A0:6F:24:CF:6A:A1:FA:37:01:68:72:A6:3F:52:93:D6:03"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.deliacheminot.mona",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "BC:40:9D:AC:FB:EC:35:69:9B:8C:E9:37:51:DA:85:92:34:19:A2:A1:E7:1B:3C:50:09:B6:79:AE:FD:FA:56:F9"
                     ),
                     false
                 )
@@ -6614,6 +7210,21 @@ private object DatabaseChunk4 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.dergoogler.mmrl",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "10:2C:25:79:A1:77:57:90:73:DF:C6:9B:DF:88:9A:D0:4D:E9:E7:C5:37:26:A9:9D:65:87:3E:C1:22:18:38:60"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.desmos.scientific",
             listOf(
                 Hashes(
@@ -6632,6 +7243,22 @@ private object DatabaseChunk4 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "EA:71:95:CF:CE:63:8A:E6:B1:A8:00:2D:DC:0D:48:63:36:60:95:EA:5B:8D:95:C1:CD:5E:25:DB:0F:E2:E7:C3"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.dessalines.thumbkey",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID,
                         Source.FDROID_IZZYONDROID
                     ),
@@ -6665,6 +7292,21 @@ private object DatabaseChunk4 {
                     ),
                     listOf(
                         "B4:EF:58:DB:C0:76:3C:0B:F3:EE:D7:B1:5C:96:11:AE:A8:03:1E:97:36:0E:B9:85:D5:2E:DA:CC:2C:63:77:5E"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.dhangofa.networktoggle",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "B5:53:09:BA:4B:15:82:03:BA:43:0E:34:AD:E4:66:18:F3:87:64:2A:BD:34:6E:F6:B4:16:D3:E7:53:B1:56:11"
                     ),
                     false
                 )
@@ -6764,6 +7406,35 @@ private object DatabaseChunk4 {
                     ),
                     listOf(
                         "5D:05:DB:A0:59:56:18:C0:39:D9:60:BA:75:DA:3E:10:78:51:DC:3D:2F:AE:E4:C8:C0:C6:20:94:17:51:E5:F7"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.dking.crocapp",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "73:AA:29:BF:43:61:23:E6:76:52:33:D1:1F:05:ED:82:D8:EE:72:D4:D3:F8:D9:A0:0E:D6:A2:70:BE:9A:29:6A"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.dobby.vpn",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK
+                    ),
+                    listOf(
+                        "C3:F0:41:4A:74:01:20:60:D7:C6:AA:3A:3D:9D:AC:0A:A1:3C:1B:D2:3B:75:12:EE:FD:86:0F:B8:65:E6:79:33"
                     ),
                     false
                 )
@@ -6959,7 +7630,12 @@ private object DatabaseChunk4 {
                     false
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk5 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.driot.bookplayerpure",
             listOf(
@@ -7365,6 +8041,51 @@ private object DatabaseChunk4 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.eliasbuenosdias.geogas",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "1D:D1:C0:AC:17:D1:90:6D:8F:77:02:49:81:BC:5C:D8:19:2F:76:41:C9:B8:8C:9C:1C:24:55:ED:30:B5:94:2B"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.elishaazaria.sayboard",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "E3:80:35:CE:AB:EF:2A:77:21:E0:7F:DF:0E:C6:FA:3F:19:14:DA:56:69:D6:6A:11:02:0E:DC:AE:4E:41:4A:3E"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.emanuelef.remote_capture",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "CA:59:62:2B:E5:FE:D9:9A:07:2A:4B:03:E9:A1:AA:05:AC:26:35:4D:3F:FB:1A:2C:72:08:CD:D7:55:46:34:56"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.emirates.ek.android",
             listOf(
                 Hashes(
@@ -7373,6 +8094,20 @@ private object DatabaseChunk4 {
                     ),
                     listOf(
                         "04:E4:8B:97:C2:75:7E:BE:EE:D9:4D:8A:1C:5E:F3:F0:05:E5:43:7E:1E:76:5C:5F:7B:61:11:4E:D4:60:11:BE"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.enclavd.app",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "3D:E5:4B:88:8E:22:10:98:05:9A:AA:E5:69:F1:7D:EA:FA:CD:2A:E9:32:88:C5:EA:73:A0:00:12:63:BB:17:05"
                     ),
                     false
                 )
@@ -7415,6 +8150,21 @@ private object DatabaseChunk4 {
                     ),
                     listOf(
                         "67:69:9A:6B:3D:31:5D:EE:51:53:6A:67:B4:F1:C6:E7:E2:17:5F:98:4B:09:6B:C2:97:6E:51:2D:22:94:08:71"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.erfangholami.solidshare",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "69:15:B7:42:F4:02:2B:0E:1A:0A:05:C0:C5:BA:C9:63:9A:26:0E:F1:23:95:3A:4F:DB:03:94:BA:C0:6F:F4:D6"
                     ),
                     false
                 )
@@ -7602,12 +8352,7 @@ private object DatabaseChunk4 {
                     false
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk5 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.expressvpn.keys",
             listOf(
@@ -7718,6 +8463,22 @@ private object DatabaseChunk5 {
                     listOf(
                         "81:B0:48:87:E8:EB:8A:20:9F:2E:5E:40:42:AD:CF:69:6B:F7:51:E9:9A:BD:BD:A1:32:B6:61:67:FD:CA:94:31",
                         "C5:6F:50:A8:26:02:9D:BD:89:3A:52:71:03:A2:24:CA:1C:A2:07:4E:D7:9D:EE:E7:6F:AE:18:E1:D6:E6:C7:68"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.fadcam",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "99:9E:27:D8:EE:66:A6:73:19:DB:68:27:E0:F8:54:9C:37:62:46:01:B8:6F:01:08:C6:97:04:13:27:9E:F1:D4"
                     ),
                     false
                 )
@@ -7855,6 +8616,21 @@ private object DatabaseChunk5 {
                     ),
                     listOf(
                         "E3:28:EA:94:6E:19:41:C5:8B:0E:F0:63:15:A8:64:5C:10:20:DD:90:30:C9:6F:EF:9F:81:52:77:F4:C6:0A:B6"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.fibelatti.photowidget",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "3A:36:30:F5:EB:47:82:43:49:46:9F:11:53:D7:2E:02:3A:15:29:39:50:60:44:A2:DB:EF:63:76:08:76:E4:5B"
                     ),
                     false
                 )
@@ -8331,6 +9107,21 @@ private object DatabaseChunk5 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.foss.aihub",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "71:F8:52:08:4C:89:1C:76:91:FC:BE:3D:0A:C0:D3:A4:1D:C9:42:3F:80:EA:48:A8:91:99:2C:BF:D9:BC:9F:5B"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.fotoshi.app",
             listOf(
                 Hashes(
@@ -8343,7 +9134,12 @@ private object DatabaseChunk5 {
                     false
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk6 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.fox.foxapp.two",
             listOf(
@@ -8708,6 +9504,20 @@ private object DatabaseChunk5 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.geecee.escapelauncher",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "6E:E9:90:67:5A:50:4F:1A:87:58:FE:29:73:AF:9F:B3:31:1D:EA:C4:4F:9A:7F:E1:89:E4:06:33:08:EB:C6:CF"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.geeksville.mesh",
             listOf(
                 Hashes(
@@ -8905,6 +9715,21 @@ private object DatabaseChunk5 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.github.digitallyrefined.androidipcamera",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "11:11:BE:81:C8:61:E1:99:C6:48:5D:36:7C:37:68:0C:4B:77:8F:BA:30:19:80:D2:F0:F9:A2:80:0F:77:F7:0A"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.github.dyhkwong.sagernet",
             listOf(
                 Hashes(
@@ -8913,6 +9738,36 @@ private object DatabaseChunk5 {
                     ),
                     listOf(
                         "E9:FE:39:E1:CE:25:4C:50:C2:F9:47:0A:75:7B:37:8C:0B:7C:C5:36:11:98:67:F7:69:14:05:B5:92:E6:99:4B"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.github.frimtec.android.pikettassist",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "2D:B0:F3:4F:37:5D:76:83:E7:2F:EA:3D:DB:F0:56:1C:79:B5:E6:B9:B0:A3:15:C1:0D:6F:1D:59:79:BE:00:DC"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.github.ghmxr.apkextractor",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "6A:F1:91:C7:AE:CC:78:39:A2:F8:95:BD:57:44:C4:9F:8E:39:D4:E1:52:71:5E:E4:74:52:63:FE:08:D5:39:21"
                     ),
                     false
                 )
@@ -9040,6 +9895,21 @@ private object DatabaseChunk5 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.github.livingwithhippos.unchained",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "E6:1E:B9:C3:C9:4D:58:EE:FA:D8:FA:75:C9:E5:31:4C:85:B8:F3:82:8E:A5:F5:FC:DA:5E:26:9F:69:41:18:BA"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.github.metacubex.clash.meta",
             listOf(
                 Hashes(
@@ -9096,6 +9966,20 @@ private object DatabaseChunk5 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.github.msx80.turnsofwar",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "3D:9A:62:97:4A:5C:5E:BD:18:2D:28:D0:D2:E3:EC:73:0A:BA:8D:21:7D:58:C1:94:81:AD:3D:72:48:0F:3C:65"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.github.muellerma.coffee",
             listOf(
                 Hashes(
@@ -9133,12 +10017,7 @@ private object DatabaseChunk5 {
                     false
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk6 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.github.nicorac.bcrgui",
             listOf(
@@ -9210,6 +10089,36 @@ private object DatabaseChunk6 {
                     ),
                     listOf(
                         "D6:95:66:1B:70:FA:90:67:6A:76:3B:D1:A8:9E:FE:7E:77:3C:50:22:A1:E2:5B:3B:C2:1A:39:DB:A3:95:C5:57"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.github.warren_bank.mock_location",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "7C:2A:9C:3E:54:CF:F3:CB:E6:F9:F7:29:3A:EE:C4:65:40:3B:23:50:E0:3F:F8:5C:D0:DD:32:A2:3D:00:1C:EE"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.github.warren_bank.mock_location.service.microg_nlp_backend",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "7C:2A:9C:3E:54:CF:F3:CB:E6:F9:F7:29:3A:EE:C4:65:40:3B:23:50:E0:3F:F8:5C:D0:DD:32:A2:3D:00:1C:EE"
                     ),
                     false
                 )
@@ -9836,7 +10745,12 @@ private object DatabaseChunk6 {
                     false
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk7 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.google.android.apps.wearables.maestro.companion",
             listOf(
@@ -10622,6 +11536,21 @@ private object DatabaseChunk6 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.gurkenwerfer.calyx",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "3C:FC:0F:59:06:3D:D9:E8:CC:56:FC:FA:C6:30:2E:E0:1C:80:4D:E5:C2:27:01:F4:50:75:91:29:24:69:D5:51"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.gwitko.conduit",
             listOf(
                 Hashes(
@@ -10678,6 +11607,22 @@ private object DatabaseChunk6 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.hardbacknutter.sshd",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "DF:97:1C:E7:D5:8D:3C:DF:37:7C:32:E0:E2:F5:3D:65:99:BD:7F:13:0A:50:C0:52:9C:45:58:3D:DC:12:A0:08"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.hassaneltantawy.hisnelmoslem",
             listOf(
                 Hashes(
@@ -10720,6 +11665,35 @@ private object DatabaseChunk6 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.health.openscale",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "FA:DF:EB:A2:EC:FF:3C:70:18:1A:7E:10:8F:99:2C:AC:D4:EB:7D:B1:44:B0:3A:88:67:E1:E5:F0:32:47:8D:BE"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.health.openscale.sync",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "4C:A8:8C:DD:20:B4:02:EA:ED:FA:9D:1E:CD:F9:A1:CC:3E:07:66:F8:EC:93:35:EA:28:34:F9:39:87:E8:3F:81"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.healthyminds",
             listOf(
                 Hashes(
@@ -10746,12 +11720,7 @@ private object DatabaseChunk6 {
                     false
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk7 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.helddertierwelt.mentalmath",
             listOf(
@@ -10805,6 +11774,21 @@ private object DatabaseChunk7 {
                     ),
                     listOf(
                         "4D:71:A3:CF:ED:90:22:4A:A1:FA:FE:3C:E1:0C:60:67:7B:FD:28:DE:E5:9D:D5:38:75:DB:84:D0:7A:03:DF:C3"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.hjiangsu.thunder",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "61:92:D8:DD:87:05:13:3B:AE:A6:55:E2:48:83:D6:AF:61:86:06:82:D3:2B:3D:C9:0B:8C:2E:A3:0B:02:B5:96"
                     ),
                     false
                 )
@@ -10988,6 +11972,38 @@ private object DatabaseChunk7 {
                     ),
                     listOf(
                         "4D:D6:8E:44:4D:82:CC:A6:AD:E4:C9:0E:96:6E:F2:D3:CA:A3:F0:4F:52:46:65:F5:75:EB:95:4F:5F:5F:00:04"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.iiordanov.freeaRDP",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID,
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "8D:A4:6E:51:38:4B:C9:94:FC:6A:DE:6A:CA:E2:A5:0A:4C:A9:E4:51:AA:D7:A7:77:C7:1B:A1:B2:F8:D7:C9:FE"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.iiordanov.freebVNC",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID,
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "8D:A4:6E:51:38:4B:C9:94:FC:6A:DE:6A:CA:E2:A5:0A:4C:A9:E4:51:AA:D7:A7:77:C7:1B:A1:B2:F8:D7:C9:FE"
                     ),
                     false
                 )
@@ -11239,7 +12255,12 @@ private object DatabaseChunk7 {
                     false
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk8 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.iotsolution.aidot",
             listOf(
@@ -11306,6 +12327,37 @@ private object DatabaseChunk7 {
                     listOf(
                         "4D:BF:93:A4:B5:E7:DC:59:D2:16:60:9D:7F:22:8E:AD:88:15:86:08:68:52:AD:4B:42:21:40:DD:18:90:5C:B0",
                         "82:FA:C9:72:33:B2:18:83:81:D8:6F:7A:8A:38:D6:AE:0B:B2:0A:90:B6:34:52:DF:16:BE:3F:43:80:78:80:84"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.iyox.wormhole",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "B7:0F:08:59:F9:BB:DE:82:0C:B3:DF:38:1F:C1:3B:65:BF:03:D8:A2:17:17:51:A7:5E:C1:59:48:19:42:42:4C"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.iyps",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "07:0C:5F:1B:5E:60:44:EF:A6:1C:AA:AE:1C:C8:FE:FF:38:14:D3:F5:46:10:20:05:A2:AA:BB:2B:43:2F:2A:C5"
                     ),
                     false
                 )
@@ -11447,6 +12499,21 @@ private object DatabaseChunk7 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.je.dejpeg",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "8F:30:C8:AC:0C:AB:1B:DA:35:6E:7F:E6:E0:75:71:14:D2:E7:09:BF:0E:94:D3:06:6C:F0:A2:48:EA:18:69:4F"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.jemcik.jemrec",
             listOf(
                 Hashes(
@@ -11534,6 +12601,21 @@ private object DatabaseChunk7 {
                     ),
                     listOf(
                         "6E:60:C8:16:4F:7F:32:2B:93:B4:7D:1E:F2:86:AF:F9:B8:D1:64:24:DB:5E:18:B8:69:95:D3:76:87:06:29:26"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.jherkenhoff.qalculate",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "35:6F:99:80:E2:C8:2D:41:9F:4A:53:27:C6:F2:CD:D1:50:A3:D1:70:A2:00:3C:7D:3E:38:AB:1B:75:B2:D3:31"
                     ),
                     false
                 )
@@ -11638,6 +12720,21 @@ private object DatabaseChunk7 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.jucktion.healthlog",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "7E:B0:90:B7:CA:92:FC:AD:02:D5:E7:07:D6:BF:7C:07:AD:24:56:89:C3:24:CE:77:6B:1B:BE:B8:64:BD:3E:72"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.junkfood.seal",
             listOf(
                 Hashes(
@@ -11703,6 +12800,22 @@ private object DatabaseChunk7 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.kaajjo.libresudoku",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "4E:04:0A:7F:5F:27:DD:49:EB:97:1C:92:1E:5A:AD:C4:57:D1:57:3B:AC:D1:D6:82:18:5C:75:2D:CD:31:42:4E"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.kagi.search",
             listOf(
                 Hashes(
@@ -11712,6 +12825,22 @@ private object DatabaseChunk7 {
                     ),
                     listOf(
                         "35:13:AD:99:DB:D7:E5:65:B6:08:C9:C6:23:BE:E3:EE:B8:34:B7:5F:4B:15:DB:66:A3:C4:71:6F:9F:B9:59:B0"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.kaii.photos",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "B2:6E:8A:CD:20:D2:BD:B5:1D:EE:0D:F9:65:AA:40:BD:86:43:D3:F8:95:E8:25:A0:CD:DF:51:FE:27:5B:3E:C1"
                     ),
                     false
                 )
@@ -11747,6 +12876,51 @@ private object DatabaseChunk7 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.kaleedtc.nitterium",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "3F:92:8C:35:E5:61:61:A0:63:80:74:9B:BC:F8:02:A6:8D:E6:7D:8D:88:10:0A:B1:79:6E:4E:BE:7B:27:DA:AF"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.kaleedtc.privacium",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "5E:43:03:AF:D0:D8:C8:5E:2A:1B:0A:FD:76:41:97:A5:33:96:02:CF:29:14:09:34:1B:AD:DF:DF:23:43:60:34"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.kamwithk.ankiconnectandroid",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "0D:95:A2:1C:C3:2A:64:BD:AD:FB:C5:EF:8F:7A:BF:57:DB:D7:C3:BC:22:65:F3:13:31:D0:C9:19:E5:F4:9F:D4"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.KaraWilson.JellyBook",
             listOf(
                 Hashes(
@@ -11770,6 +12944,22 @@ private object DatabaseChunk7 {
                     ),
                     listOf(
                         "EC:67:6C:30:F0:5F:39:47:A1:AE:C8:6D:02:EC:EA:D1:50:F7:72:79:0B:35:FC:AF:8A:F4:84:C1:DD:5E:B4:C0"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.keshav.capturesposed",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "72:40:69:45:4A:F6:6F:5B:11:D1:61:ED:A2:2F:C4:7D:A9:9C:5A:44:9B:A6:3D:F0:6D:2C:4A:33:68:56:93:0B"
                     ),
                     false
                 )
@@ -12077,6 +13267,21 @@ private object DatabaseChunk7 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.kryptos.android",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "64:70:24:69:92:ED:C4:A4:44:78:D4:0C:B8:4F:CB:2B:B0:81:38:16:27:94:C4:AE:95:1F:5D:4B:8F:AF:8E:54"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.kumple",
             listOf(
                 Hashes(
@@ -12268,12 +13473,7 @@ private object DatabaseChunk7 {
                     false
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk8 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.lcbo.lcbo",
             listOf(
@@ -12283,6 +13483,37 @@ private object DatabaseChunk8 {
                     ),
                     listOf(
                         "5B:26:47:CF:27:77:E1:AD:8E:98:20:4C:38:9E:B4:3E:ED:BB:64:8B:67:CD:54:A2:CB:FD:B5:28:3C:C2:5D:87"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.leanbitlab.leantype",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "AC:73:60:AE:31:1A:36:F2:CC:1C:AF:1D:AD:48:48:E1:8E:19:1C:55:AA:F1:28:83:8F:C3:4C:92:C6:83:80:16"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.leekleak.trafficlight",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "5D:C0:01:06:C7:7C:B2:85:C0:B2:C5:18:81:EE:E9:50:73:E5:DD:0C:5F:6D:9F:09:98:07:D7:A3:D7:AC:CF:37"
                     ),
                     false
                 )
@@ -12551,7 +13782,12 @@ private object DatabaseChunk8 {
                     false
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk9 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.logseq.app",
             listOf(
@@ -12741,6 +13977,36 @@ private object DatabaseChunk8 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.maksimowiczm.findmyip",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "8F:B2:6F:9F:F3:A2:F9:55:D6:13:37:89:A7:EB:AC:28:A3:48:E9:43:8D:F1:35:84:D1:D7:E6:6A:AF:DD:7E:A6"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.maksimowiczm.foodyou",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "CD:74:B0:AE:DD:8E:AD:81:84:06:3A:65:90:9D:63:9A:8C:88:5C:F6:46:58:29:69:0A:9B:E8:3A:89:04:BD:EA"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.maltaisn.notes.sync",
             listOf(
                 Hashes(
@@ -12807,6 +14073,38 @@ private object DatabaseChunk8 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.mardous.booming",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "97:1E:4E:A0:1B:40:12:0D:F0:23:D0:0E:72:11:13:25:DC:D8:02:DE:F7:A1:E5:E5:DB:DD:19:2F:3C:60:D7:D7"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.marktka.calculatorYou",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "6C:19:A6:2C:AD:E3:20:62:62:4B:33:EF:EA:5C:67:6C:C8:98:23:8E:DB:50:B2:DE:DF:8F:67:1A:04:94:C2:A4"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.marotoweb.cajuscan_app",
             listOf(
                 Hashes(
@@ -12857,6 +14155,36 @@ private object DatabaseChunk8 {
                     ),
                     listOf(
                         "AF:9B:6B:D4:20:C2:03:3B:2E:EC:8F:69:44:25:AC:DE:D3:C3:06:29:A9:FA:81:89:07:04:EC:D7:57:00:C4:22"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.matedroid",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "92:B3:4B:1E:45:65:04:FB:AC:AF:CC:35:05:D1:32:C6:30:EA:C7:5F:0B:D9:68:78:D4:B7:69:B2:0C:B7:1A:5B"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.matelsky.coppelia",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "D9:CE:87:8C:3E:5B:5E:33:A7:5E:2D:8F:66:96:52:A3:19:AD:AC:C3:46:D3:77:7C:37:30:2C:31:33:C4:67:E4"
                     ),
                     false
                 )
@@ -13083,6 +14411,22 @@ private object DatabaseChunk8 {
                     ),
                     listOf(
                         "71:6B:E9:8A:10:A8:86:04:5C:C3:C3:9A:7A:BA:F5:01:B9:43:4B:96:02:B2:5D:02:A8:9C:32:6B:7C:7B:9D:0A"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.mensinator.app",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "27:44:C7:E7:00:29:93:21:B9:2A:47:48:48:3A:03:12:6E:FC:E8:28:4E:2A:DF:33:8E:DB:8A:69:EE:58:BB:67"
                     ),
                     false
                 )
@@ -13504,6 +14848,21 @@ private object DatabaseChunk8 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.minimo.launcher",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "CE:44:20:02:24:71:A1:F1:68:01:F0:52:91:D0:2C:3A:E0:19:96:3F:11:93:D0:43:02:F0:05:B4:D9:7D:A4:A4"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.minrax.sofiabus",
             listOf(
                 Hashes(
@@ -13756,12 +15115,7 @@ private object DatabaseChunk8 {
                     false
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk9 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.mooneva.app",
             listOf(
@@ -13926,7 +15280,12 @@ private object DatabaseChunk9 {
                     false
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk10 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.nahnah.florid",
             listOf(
@@ -14042,6 +15401,21 @@ private object DatabaseChunk9 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.nemesis.mocktraffic",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "95:17:B2:B8:E6:0F:CF:33:99:37:95:16:69:FF:18:A4:7D:24:DF:B9:FF:6C:FC:91:5D:2A:EE:80:16:67:94:8A"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.nequi.MobileApp",
             listOf(
                 Hashes(
@@ -14050,6 +15424,21 @@ private object DatabaseChunk9 {
                     ),
                     listOf(
                         "55:E0:DD:DE:F5:F5:C9:0D:94:9C:F8:8F:79:D3:90:23:A9:7F:19:AB:88:41:42:92:9C:E1:69:AF:70:F9:3D:B4"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.nerdoftheherd.tasker.rsync",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "5A:90:EA:5D:6C:26:6B:01:2A:15:CE:23:2B:6A:6A:F6:75:0E:F6:12:09:1E:AA:41:B0:EC:70:AC:45:9C:67:A6"
                     ),
                     false
                 )
@@ -14199,6 +15588,20 @@ private object DatabaseChunk9 {
                     ),
                     listOf(
                         "FB:00:95:22:F6:5E:25:80:22:61:B6:7B:10:A4:5F:D7:0E:61:00:31:97:6F:40:B2:8A:64:9E:15:2D:ED:03:73"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.nextcloud.talk2",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "57:09:57:6F:9D:6C:6A:76:87:DD:5D:56:B2:69:D1:FA:5E:37:97:02:B9:1B:C8:3F:39:FD:7B:7C:59:7C:1B:83"
                     ),
                     false
                 )
@@ -14360,6 +15763,20 @@ private object DatabaseChunk9 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.noaisu.loliSnatcher",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "E1:B0:CF:8C:F5:1B:1F:3A:DB:6B:CE:08:43:AE:C4:10:A1:D8:EE:03:7B:1D:19:73:BB:F7:5C:45:1B:2B:80:CB"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.noctuasoftware.stellarium_free",
             listOf(
                 Hashes(
@@ -14477,6 +15894,36 @@ private object DatabaseChunk9 {
                     ),
                     listOf(
                         "3E:46:30:6E:A8:93:00:F6:24:40:F2:03:5C:E7:AF:7B:45:D6:D0:75:4E:BB:8E:0C:13:63:D3:8F:18:34:6C:8F"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.notcvnt.rknhardering",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "44:11:85:67:21:B2:87:62:00:BF:EE:9C:50:C4:A4:BA:30:50:E7:47:85:B3:51:8A:98:6B:BF:1A:1A:7C:DD:CA"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.novadial.phone",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "FA:F2:7F:E0:B3:7E:52:05:74:C1:AC:A0:7B:82:10:98:20:96:F0:78:09:A9:E5:CC:79:57:10:40:75:18:46:AE"
                     ),
                     false
                 )
@@ -14819,6 +16266,21 @@ private object DatabaseChunk9 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.openappslabs.coffee",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "D7:53:F0:B3:16:7E:CB:F2:AD:DF:BC:4F:D5:D1:52:C1:20:4C:9C:63:6B:BD:8D:CF:90:EC:89:40:6A:A6:BB:1C"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.openappslabs.fiveg",
             listOf(
                 Hashes(
@@ -14841,6 +16303,22 @@ private object DatabaseChunk9 {
                     ),
                     listOf(
                         "54:33:6B:2F:36:F9:ED:C8:B9:02:74:15:F7:5A:D0:7B:06:05:4D:9B:4A:C9:FE:61:67:53:2C:12:86:90:1D:A2"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.opengps.altlocationservices",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "17:6F:CB:25:25:57:3E:5B:E8:E1:CB:3A:49:6D:D9:7B:13:7E:81:CA:5B:88:7A:1D:32:CB:89:4B:4E:57:17:B4"
                     ),
                     false
                 )
@@ -15189,6 +16667,22 @@ private object DatabaseChunk9 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.password.monitor",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "22:A6:B9:EC:F3:FC:79:8B:A6:CC:2D:F1:88:3A:7F:D4:BE:91:C6:79:66:E9:04:83:01:90:62:B5:7C:ED:9B:93"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.patreon.android",
             listOf(
                 Hashes(
@@ -15212,6 +16706,21 @@ private object DatabaseChunk9 {
                     ),
                     listOf(
                         "C7:C6:2E:A0:F6:E2:F6:EB:A8:7F:95:40:69:87:50:55:30:EF:2F:51:6E:7C:DE:59:91:D7:14:03:31:44:80:72"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.pcapdroid.mitm",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "AC:70:11:25:E6:53:18:9B:2B:BA:A7:8F:BA:60:C1:13:6B:88:B8:78:00:78:DB:0D:C4:25:7F:01:9C:81:C9:FE"
                     ),
                     false
                 )
@@ -15258,12 +16767,7 @@ private object DatabaseChunk9 {
                     false
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk10 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.peer.topeer.global_send",
             listOf(
@@ -15277,7 +16781,12 @@ private object DatabaseChunk10 {
                     false
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk11 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.pennywiseai.tracker",
             listOf(
@@ -15315,6 +16824,21 @@ private object DatabaseChunk10 {
                     ),
                     listOf(
                         "92:5C:7B:1D:F5:68:9F:EF:23:71:E1:F6:E7:1E:98:A3:95:62:95:DF:95:22:1B:AA:06:14:52:22:AA:89:F7:69"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.perol.pixez",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "93:2B:C3:02:7F:D2:26:06:D6:62:E8:F4:54:69:0F:7B:60:D8:C0:F2:3B:DA:A9:51:13:11:38:BC:AD:2B:8F:F7"
                     ),
                     false
                 )
@@ -15363,6 +16887,21 @@ private object DatabaseChunk10 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.pgpony.android",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "44:6B:F9:E6:21:22:2A:40:C6:6C:D2:47:6E:1A:97:10:5C:CB:2A:9B:16:A0:1A:91:C1:C7:EB:90:76:5B:50:DC"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.philips.lighting.hue2",
             listOf(
                 Hashes(
@@ -15381,6 +16920,7 @@ private object DatabaseChunk10 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID,
                         Source.FDROID_IZZYONDROID,
                         Source.GOOGLE_PLAY_STORE
@@ -15683,10 +17223,27 @@ private object DatabaseChunk10 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.prajwalch.torrentsearch",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "62:9A:46:19:2B:89:E1:B8:9B:78:7C:CB:A0:1E:40:04:8A:DF:97:5D:6A:81:40:D4:49:F2:DB:5B:DE:39:60:64"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.pranshulgg.weather_master_app",
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID_IZZYONDROID
                     ),
                     listOf(
@@ -15915,6 +17472,7 @@ private object DatabaseChunk10 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID
                     ),
                     listOf(
@@ -15982,6 +17540,36 @@ private object DatabaseChunk10 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.raival.compose.file.explorer",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "83:01:66:B8:BE:A6:0C:42:C6:78:54:59:04:3A:DC:1F:B3:B3:05:37:A5:6A:7C:90:A5:95:CB:9E:08:12:6C:26"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.rajmani7584.payloaddumper",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "24:CB:17:5E:AB:56:F2:AF:3C:73:B8:0A:89:EF:0F:02:D6:19:73:06:73:FA:9E:AA:87:3D:2C:93:EF:8E:92:B3"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.rarlab.rar",
             listOf(
                 Hashes(
@@ -16034,6 +17622,20 @@ private object DatabaseChunk10 {
                     ),
                     listOf(
                         "9E:AD:6F:DE:83:B2:1B:F1:BD:42:BC:ED:1D:A1:A1:0F:82:2B:63:45:B6:D3:CC:8A:FC:26:E6:6B:B2:0F:97:7F"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.readrops.app",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "CD:1C:41:CF:78:0E:7D:37:26:66:FC:73:AC:09:EA:1D:C5:21:47:ED:85:3A:AA:29:38:19:72:8C:BE:9C:49:C7"
                     ),
                     false
                 )
@@ -16163,6 +17765,21 @@ private object DatabaseChunk10 {
                     ),
                     listOf(
                         "D4:B1:EF:64:39:5E:F6:0A:E7:78:11:5D:A6:6A:92:56:6F:13:53:0F:E3:D2:DF:1B:1C:BC:87:00:B0:3F:42:E6"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.richardluo.globalIconPack",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "4B:28:52:59:D2:9E:7F:E0:E5:AC:7C:A0:E0:98:74:45:99:2D:8F:EA:A4:8E:30:54:E5:79:D9:70:05:D6:16:B3"
                     ),
                     false
                 )
@@ -16328,6 +17945,21 @@ private object DatabaseChunk10 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.roozbehzarei.filester",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "5E:C5:A2:E3:4B:05:32:99:51:1D:C0:87:79:B4:20:37:5A:44:6D:6B:91:EB:E2:B8:13:25:2E:46:CB:EE:CC:37"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.roundsalmon4.appverifier",
             listOf(
                 Hashes(
@@ -16401,6 +18033,21 @@ private object DatabaseChunk10 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.rve.systemmonitor",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "01:21:7B:9A:05:E1:7F:CA:03:4B:88:B8:5B:B5:21:77:B6:2D:6E:B2:8F:73:42:C2:EC:25:9C:F8:35:D5:5A:67"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.ryanair.cheapflights",
             listOf(
                 Hashes(
@@ -16451,6 +18098,21 @@ private object DatabaseChunk10 {
                     ),
                     listOf(
                         "95:08:81:F5:11:82:15:D2:D2:74:5A:D3:6D:08:8A:7C:A1:48:E8:04:33:A0:A2:0C:14:B3:CE:FF:D5:B3:4E:55"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.sagiadinos.garlic.player",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "FC:D5:B2:1B:F2:20:69:6A:49:15:52:AF:D9:34:1C:8D:4A:2D:05:2C:35:59:DF:62:DE:47:48:06:2E:26:BF:59"
                     ),
                     false
                 )
@@ -16569,7 +18231,12 @@ private object DatabaseChunk10 {
                     false
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk12 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.samsung.android.app.tips",
             listOf(
@@ -16698,12 +18365,7 @@ private object DatabaseChunk10 {
                     false
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk11 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.samsung.android.tvplus",
             listOf(
@@ -16890,6 +18552,21 @@ private object DatabaseChunk11 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.searchlauncher.app",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "55:3F:62:80:23:AC:57:39:ED:10:CF:DF:AD:26:E9:C7:9A:D5:EF:66:9C:D1:87:C8:EF:FA:97:C7:33:B1:D6:B0"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.seazon.feedme",
             listOf(
                 Hashes(
@@ -17056,6 +18733,22 @@ private object DatabaseChunk11 {
                     ),
                     listOf(
                         "73:07:1D:45:01:B1:9A:76:B9:73:67:B5:16:1F:70:3F:1E:1D:53:D7:6A:25:7A:4B:3D:76:6D:90:83:39:78:F0"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.shalenmathew.movieflix",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "EC:20:B7:0F:D6:28:FE:F4:2B:53:BA:82:65:0B:7B:15:B9:E8:3C:0B:62:ED:08:86:36:5B:1E:6A:2E:C7:22:31"
                     ),
                     false
                 )
@@ -17293,6 +18986,21 @@ private object DatabaseChunk11 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.simplexray.an",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "7B:78:DB:F4:2E:D7:34:6F:51:C7:05:56:90:72:D6:CC:58:21:E5:48:72:18:61:77:EB:3F:4B:24:55:73:A2:7E"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.simplygood.ct",
             listOf(
                 Hashes(
@@ -17378,6 +19086,21 @@ private object DatabaseChunk11 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.slavabarkov.tidy",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "BA:F2:7B:A3:9D:4E:9C:C7:9B:09:C6:E6:47:86:46:34:DE:FB:14:E8:DD:45:DB:9C:32:89:9F:D7:07:0A:43:C0"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.smbc_card.vpass",
             listOf(
                 Hashes(
@@ -17386,6 +19109,21 @@ private object DatabaseChunk11 {
                     ),
                     listOf(
                         "10:18:A2:EB:10:EF:51:1F:52:F8:48:4B:11:39:42:FE:99:12:41:26:C0:E1:AF:16:D9:95:3E:AC:5B:84:76:2C"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.smokingtracker",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "62:42:1E:23:C4:D4:3D:5B:5E:34:0C:E7:00:0E:55:3F:06:36:7A:EF:5B:27:D2:AF:82:2C:24:D5:34:EC:00:77"
                     ),
                     false
                 )
@@ -17754,6 +19492,21 @@ private object DatabaseChunk11 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.stefansundin.sshremote",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "BF:8F:E8:56:55:C4:AF:24:8B:E8:E2:D2:10:59:CB:30:14:66:0C:B4:B1:6E:20:40:A4:C8:35:CE:51:E0:A4:25"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.stockanalysis.app",
             listOf(
                 Hashes(
@@ -17891,6 +19644,21 @@ private object DatabaseChunk11 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.sunilpaulmathew.debloater",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "B4:27:A2:47:88:CE:5C:44:24:32:84:A6:4F:F6:29:C5:BB:72:AC:30:93:56:A1:F1:EE:7D:24:13:33:9F:E4:24"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.sunlife.ca.mysunlife",
             listOf(
                 Hashes(
@@ -17917,7 +19685,12 @@ private object DatabaseChunk11 {
                     false
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk13 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.svenjacobs.app.leon",
             listOf(
@@ -18058,6 +19831,21 @@ private object DatabaseChunk11 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.talsk.amadz",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "FE:46:5D:DA:E7:96:DD:D3:11:F9:C6:29:58:25:08:29:92:1F:ED:B3:D5:97:58:68:23:43:D2:E2:40:5A:C5:D9"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.taran.mybus",
             listOf(
                 Hashes(
@@ -18169,12 +19957,7 @@ private object DatabaseChunk11 {
                     false
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk12 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.tengu.sharetoclipboard",
             listOf(
@@ -18198,6 +19981,21 @@ private object DatabaseChunk12 {
                     ),
                     listOf(
                         "73:A2:F8:F4:AF:3E:EA:4A:51:84:B6:F1:90:1C:FB:66:BB:C5:02:26:5A:52:28:B5:F3:8D:FF:C1:49:B5:BD:8D"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.terminator.app",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "2C:EC:CB:E5:71:E7:6D:60:D4:67:76:D5:9C:58:15:8D:BF:46:34:9E:81:EB:3B:0D:70:0F:37:EA:2F:9E:34:34"
                     ),
                     false
                 )
@@ -18597,6 +20395,21 @@ private object DatabaseChunk12 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.tomclaw.appsend",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "A0:44:31:50:B6:DD:65:81:DF:78:09:7D:42:12:62:87:87:43:3D:F1:DB:31:D4:12:BE:83:44:16:4D:03:16:DC"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.tophat.android.app",
             listOf(
                 Hashes(
@@ -18973,6 +20786,21 @@ private object DatabaseChunk12 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.trustdevice.android.demo",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "31:EF:11:B9:CB:3B:56:EA:0F:CC:47:B4:ED:4F:91:58:1B:73:8B:4F:17:C0:74:BF:4D:71:60:31:88:B8:D3:72"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.tryhackme.mobileapp",
             listOf(
                 Hashes(
@@ -19010,6 +20838,21 @@ private object DatabaseChunk12 {
                     ),
                     listOf(
                         "AA:C5:AB:52:F6:B7:89:DC:6F:23:89:10:B6:C5:30:BE:A1:BD:BC:36:D6:A7:ED:E6:18:A9:23:29:AA:3A:2F:D0"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.tunefriend.app",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "E5:CF:87:87:39:B7:58:CE:B1:18:AD:A0:35:79:DF:49:F7:03:F9:28:B4:AE:F6:73:8A:BA:0A:3E:0D:85:1E:88"
                     ),
                     false
                 )
@@ -19165,6 +21008,22 @@ private object DatabaseChunk12 {
                     ),
                     listOf(
                         "0B:B2:49:1A:67:F9:C1:AE:9D:3A:28:CE:34:BF:3E:AB:86:B5:7E:74:9F:66:20:25:54:25:9E:2D:C7:8C:3C:F9"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.uc.caffeine",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "C7:6C:C0:7E:F9:6D:4A:42:AB:C6:E4:2A:CF:EC:B5:5C:6A:17:57:4F:5D:55:72:08:FA:02:4B:FC:1B:74:E1:2A"
                     ),
                     false
                 )
@@ -19356,7 +21215,12 @@ private object DatabaseChunk12 {
                     false
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk14 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.usmobile.dashboard",
             listOf(
@@ -19529,6 +21393,51 @@ private object DatabaseChunk12 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.vayunmathur.clock",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "17:6F:CB:25:25:57:3E:5B:E8:E1:CB:3A:49:6D:D9:7B:13:7E:81:CA:5B:88:7A:1D:32:CB:89:4B:4E:57:17:B4"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.vayunmathur.contacts",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "17:6F:CB:25:25:57:3E:5B:E8:E1:CB:3A:49:6D:D9:7B:13:7E:81:CA:5B:88:7A:1D:32:CB:89:4B:4E:57:17:B4"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.vayunmathur.email",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "17:6F:CB:25:25:57:3E:5B:E8:E1:CB:3A:49:6D:D9:7B:13:7E:81:CA:5B:88:7A:1D:32:CB:89:4B:4E:57:17:B4"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.vayunmathur.findfamily",
             listOf(
                 Hashes(
@@ -19543,10 +21452,70 @@ private object DatabaseChunk12 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.vayunmathur.games.chess",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "17:6F:CB:25:25:57:3E:5B:E8:E1:CB:3A:49:6D:D9:7B:13:7E:81:CA:5B:88:7A:1D:32:CB:89:4B:4E:57:17:B4"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.vayunmathur.pdf",
             listOf(
                 Hashes(
                     listOf(
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "17:6F:CB:25:25:57:3E:5B:E8:E1:CB:3A:49:6D:D9:7B:13:7E:81:CA:5B:88:7A:1D:32:CB:89:4B:4E:57:17:B4"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.vayunmathur.photos",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "17:6F:CB:25:25:57:3E:5B:E8:E1:CB:3A:49:6D:D9:7B:13:7E:81:CA:5B:88:7A:1D:32:CB:89:4B:4E:57:17:B4"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.vayunmathur.weather",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "17:6F:CB:25:25:57:3E:5B:E8:E1:CB:3A:49:6D:D9:7B:13:7E:81:CA:5B:88:7A:1D:32:CB:89:4B:4E:57:17:B4"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.vayunmathur.youpipe",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID
                     ),
                     listOf(
@@ -19669,12 +21638,7 @@ private object DatabaseChunk12 {
                     false
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk13 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.viettel.mocha.app",
             listOf(
@@ -19870,6 +21834,21 @@ private object DatabaseChunk13 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.vpnhood.client.android.web",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "07:49:1D:8A:65:47:05:80:71:69:1E:5D:5D:FF:C1:A8:B2:C2:58:4E:11:F2:78:57:F4:9B:58:D0:A6:BB:7B:F4"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.vrem.wifianalyzer",
             listOf(
                 Hashes(
@@ -19921,6 +21900,22 @@ private object DatabaseChunk13 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.w2sv.wifiwidget",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "E2:2B:ED:79:09:BC:E2:1F:A5:BC:90:0A:8C:05:6E:AA:07:73:76:1F:70:77:4D:1D:80:8B:BB:AF:B3:AA:19:58"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.wa2c.android.cifsdocumentsprovider",
             listOf(
                 Hashes(
@@ -19929,6 +21924,20 @@ private object DatabaseChunk13 {
                     ),
                     listOf(
                         "32:64:44:88:EA:8F:82:47:D8:E1:07:B1:41:FB:B5:F1:67:48:64:AD:09:15:6B:A8:C3:57:A1:FC:A9:B5:7A:EB"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.waist.line",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "B8:01:3A:1F:3F:02:E1:BB:5D:00:3F:25:4D:2D:27:48:E8:2A:52:EA:11:E7:66:F4:39:6D:FC:B8:E5:A0:C6:0D"
                     ),
                     false
                 )
@@ -20446,6 +22455,22 @@ private object DatabaseChunk13 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.xayah.databackup.foss",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "7F:B9:EC:20:77:05:A0:FB:B9:CA:61:25:3E:59:63:64:C7:27:62:86:8A:83:81:52:39:E7:CA:19:23:AC:B3:9F"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.xfinity.digitalhome",
             listOf(
                 Hashes(
@@ -20679,7 +22704,12 @@ private object DatabaseChunk13 {
                     false
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk15 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.zaneschepke.wireguardautotunnel",
             listOf(
@@ -20717,6 +22747,36 @@ private object DatabaseChunk13 {
                     ),
                     listOf(
                         "E6:F9:48:D0:24:B5:88:6C:77:CE:D9:FA:AD:33:B8:BC:C8:79:E8:B3:CF:DC:53:F5:6D:0F:A0:48:E4:80:23:E1"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.zell_mbc.medilog",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "29:E7:94:D3:8B:45:DF:C7:DF:03:93:2A:92:CF:69:E0:EF:03:7E:E1:CD:6E:35:06:DC:82:89:5F:CF:37:9F:0F"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.zell_mbc.medilog.fdroid",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "29:E7:94:D3:8B:45:DF:C7:DF:03:93:2A:92:CF:69:E0:EF:03:7E:E1:CD:6E:35:06:DC:82:89:5F:CF:37:9F:0F"
                     ),
                     false
                 )
@@ -21145,12 +23205,7 @@ private object DatabaseChunk13 {
                     false
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk14 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "de.bahnvorhersage.app",
             listOf(
@@ -21174,6 +23229,21 @@ private object DatabaseChunk14 {
                     ),
                     listOf(
                         "9D:50:FA:04:48:C7:44:67:F5:41:D9:73:5D:82:63:8A:78:2B:11:F7:5D:ED:70:2E:17:03:F1:15:1C:7F:E1:0D"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "de.benibela.videlibri",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "38:89:88:E3:A5:3B:6F:91:D1:AE:39:78:4E:A4:B5:F1:A1:2B:22:D3:4F:8E:33:63:E5:C7:F7:0A:1C:57:A6:F4"
                     ),
                     false
                 )
@@ -21296,6 +23366,22 @@ private object DatabaseChunk14 {
                     ),
                     listOf(
                         "A8:54:1B:7E:6C:69:76:B0:B7:E3:A9:0B:E8:9C:63:A6:66:BE:37:3F:1D:BB:ED:A6:71:AC:2E:17:26:5D:6A:0F"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "de.dbauer.expensetracker",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "34:30:FD:44:CF:AF:69:5F:56:4C:EB:43:25:4B:AE:2A:7B:D7:75:83:6A:77:AD:80:7D:6C:31:31:DF:DB:83:41"
                     ),
                     false
                 )
@@ -21440,6 +23526,21 @@ private object DatabaseChunk14 {
                     ),
                     listOf(
                         "AE:1E:26:FE:04:06:D0:48:CE:B9:92:CE:30:34:A5:D9:9E:99:89:20:AE:51:AA:63:F4:C3:B0:E3:5C:9F:FB:61"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "de.fampopprol.dhbwhorb",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "79:3E:F7:80:12:18:84:36:3F:90:CF:84:10:C9:86:A5:3C:82:FF:84:08:F8:ED:C9:EF:95:0C:B5:24:CB:5F:62"
                     ),
                     false
                 )
@@ -21726,6 +23827,22 @@ private object DatabaseChunk14 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "de.jrpie.android.launcher",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "0B:5E:E0:40:00:B2:AB:F0:B2:C3:F8:2C:DA:9D:9A:3F:61:5F:36:43:BB:91:7F:F4:E5:16:27:0A:B5:DC:AF:12"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "de.jrpie.android.launcher.accrescent",
             listOf(
                 Hashes(
@@ -21863,6 +23980,21 @@ private object DatabaseChunk14 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "de.maniac103.squeezeclient",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "8F:89:C3:9D:81:5A:A8:47:6D:60:F2:92:57:3B:A7:08:C7:B0:DA:6D:4D:AF:82:E0:AE:FB:63:39:8A:54:BB:A9"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "de.markusfisch.android.binaryeye",
             listOf(
                 Hashes(
@@ -21944,6 +24076,22 @@ private object DatabaseChunk14 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "de.michelinside.glucodatahandler",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID,
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "6B:D6:31:06:CC:91:CF:62:BF:0B:16:4A:28:E5:DB:23:A8:05:5E:87:D9:DB:DD:50:B2:DC:76:0B:B3:7B:33:71"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "de.micmun.android.deufeitage",
             listOf(
                 Hashes(
@@ -21960,6 +24108,15 @@ private object DatabaseChunk14 {
         InternalDatabaseVerificationInfo(
             "de.mm20.launcher2.release",
             listOf(
+                Hashes(
+                    listOf(
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "85:19:29:66:B7:CF:C3:0A:27:08:84:50:66:26:7D:BD:31:2E:42:55:56:31:FB:71:9B:A5:0B:FD:92:31:79:C3"
+                    ),
+                    false
+                ),
                 Hashes(
                     listOf(
                         Source.DIRECT_APK_LINK,
@@ -22036,7 +24193,12 @@ private object DatabaseChunk14 {
                     false
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk16 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "de.nulide.findmydevice",
             listOf(
@@ -22252,6 +24414,36 @@ private object DatabaseChunk14 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "de.schliweb.makeacopy",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "AE:32:2D:3F:B7:1A:FE:21:DF:47:27:E3:7A:5C:68:03:51:1D:5A:2F:E1:FC:31:35:43:0C:EE:06:99:FA:1B:34"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "de.schliweb.sambalite",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "AE:32:2D:3F:B7:1A:FE:21:DF:47:27:E3:7A:5C:68:03:51:1D:5A:2F:E1:FC:31:35:43:0C:EE:06:99:FA:1B:34"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "de.sdirekt.carriertech.kundenportal",
             listOf(
                 Hashes(
@@ -22381,6 +24573,22 @@ private object DatabaseChunk14 {
                     ),
                     listOf(
                         "D4:0C:A6:9A:1E:4D:DD:81:B6:EC:A2:92:D3:DF:96:96:50:18:69:EC:E4:CA:19:63:7B:C5:7E:45:A8:B3:91:64"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "de.storchp.opentracks.osmplugin",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "A3:FA:2A:B1:5D:34:07:94:C0:A0:A2:30:F7:D0:61:9C:6B:A3:5F:B8:D1:E7:DC:54:1F:5B:9C:EF:47:69:B6:D8"
                     ),
                     false
                 )
@@ -22517,6 +24725,22 @@ private object DatabaseChunk14 {
                     ),
                     listOf(
                         "AC:DA:C7:3A:09:06:4A:F7:2D:3C:71:15:25:6B:44:91:F1:58:C6:C8:C7:E0:45:4F:E4:4A:C5:A6:04:38:1A:08"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "de.tu_darmstadt.seemoo.nfcgate",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "A4:7C:A9:74:D0:E5:40:26:5F:FB:84:38:B5:77:93:6C:CF:0C:BF:1C:BF:C9:89:16:D1:DD:F0:04:E7:7B:2C:3D"
                     ),
                     false
                 )
@@ -22678,12 +24902,7 @@ private object DatabaseChunk14 {
                     false
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk15 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "de.xcom.flatex.ptan",
             listOf(
@@ -22788,6 +25007,22 @@ private object DatabaseChunk15 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "deltazero.amarok.foss",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "89:22:83:81:6C:4D:FF:AE:83:75:A5:3A:BA:E3:49:D4:A5:74:32:C9:FC:CF:C0:61:E0:6D:37:A7:39:67:94:E6"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "dev.acamol.qbit",
             listOf(
                 Hashes(
@@ -22810,6 +25045,17 @@ private object DatabaseChunk15 {
                     ),
                     listOf(
                         "60:6C:AE:7F:5F:88:12:2A:05:AB:88:61:60:E4:D4:D6:8F:23:F3:C6:7C:32:07:4D:96:35:58:A1:22:3C:48:90"
+                    ),
+                    false
+                ),
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "D3:7C:AB:F3:67:6C:F5:82:24:FB:24:2C:8D:D2:09:12:9D:05:88:03:79:29:5F:AA:A6:D0:FB:60:7B:EC:13:1B"
                     ),
                     false
                 )
@@ -22870,6 +25116,68 @@ private object DatabaseChunk15 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "dev.bg.jetbird",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "39:56:53:3C:54:22:18:34:9B:5F:3F:7F:3D:3A:69:26:06:0C:1A:0C:DF:32:D6:E5:8E:A1:DE:3A:36:C2:12:13"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "dev.bg.octo",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "39:56:53:3C:54:22:18:34:9B:5F:3F:7F:3D:3A:69:26:06:0C:1A:0C:DF:32:D6:E5:8E:A1:DE:3A:36:C2:12:13"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "dev.bg.skylib",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "39:56:53:3C:54:22:18:34:9B:5F:3F:7F:3D:3A:69:26:06:0C:1A:0C:DF:32:D6:E5:8E:A1:DE:3A:36:C2:12:13"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "dev.bikram.filepipe.gh",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "64:37:E8:BE:94:51:BD:7D:02:21:55:11:D3:E5:04:A8:8C:50:BE:72:B6:DD:05:AC:4B:5B:87:F5:A2:05:B6:87"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "dev.brgr.outspoke",
             listOf(
                 Hashes(
@@ -22913,6 +25221,37 @@ private object DatabaseChunk15 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "dev.cognitivity.chronal",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "40:27:26:26:D1:86:0B:44:F3:8A:DD:83:8F:EA:D1:94:5B:6F:FB:CB:95:FB:A0:B7:D9:55:9E:D4:79:23:4C:1F"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "dev.davidv.motionsickness",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "2B:38:06:E7:45:D8:09:01:8A:51:BE:58:D0:63:5F:FC:74:CC:97:33:43:94:07:AB:1E:D0:42:4A:4D:B3:E1:FB"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "dev.davidv.translator",
             listOf(
                 Hashes(
@@ -22927,6 +25266,23 @@ private object DatabaseChunk15 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "dev.dettmer.simplenotes",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID,
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "42:A1:C6:13:BB:C6:73:04:5A:F3:DC:81:91:BF:9C:B6:45:6E:E4:4C:7D:CE:40:C7:CF:B5:66:FA:CB:69:F1:6A"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "dev.dimension.flare",
             listOf(
                 Hashes(
@@ -22935,6 +25291,37 @@ private object DatabaseChunk15 {
                     ),
                     listOf(
                         "18:7B:97:6A:E0:67:51:EA:CD:30:64:94:16:DC:C7:25:B8:9B:F1:2D:D4:66:CC:CE:09:7B:B4:89:AD:76:97:68"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "dev.djara.wafrn_rn",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "09:1A:D9:44:84:3E:18:0C:43:22:ED:E2:02:A7:33:09:4C:DC:07:DD:1A:CD:51:52:3F:E8:13:EA:E9:04:F4:87"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "dev.easonhuang.heartwood",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "BB:25:E0:66:72:2C:1B:AF:E1:96:0F:A1:1F:17:E8:EB:D3:D6:48:A5:FE:CA:01:2A:12:66:E5:E4:C1:7F:F5:19"
                     ),
                     false
                 )
@@ -22980,6 +25367,22 @@ private object DatabaseChunk15 {
                     ),
                     listOf(
                         "B3:53:60:1F:6A:1D:5F:D6:60:3A:E2:F5:0B:E8:0C:F3:01:36:7B:86:B6:AB:8B:1F:66:24:3D:A9:6C:D5:73:62"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "dev.itsvic.parceltracker",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "35:87:8A:7B:D1:03:9F:1D:8D:FE:6B:1F:D4:ED:5D:F2:9A:FC:93:1B:3E:56:1C:D0:65:44:8D:5E:E0:BD:77:62"
                     ),
                     false
                 )
@@ -23049,6 +25452,36 @@ private object DatabaseChunk15 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "dev.mi6e4ka.openstore",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "57:F7:EA:8B:41:B7:2E:6E:CF:C5:08:46:AF:ED:12:01:47:1A:8D:37:8E:18:D7:6A:AD:AC:BD:9F:B2:19:DF:98"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "dev.msbs.cyclauncher",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "06:33:15:F2:F9:35:4A:EB:1D:0C:51:20:72:03:78:27:72:D1:1D:F7:3A:6C:29:B2:15:13:CC:C5:E2:95:B7:A4"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "dev.octoshrimpy.quik",
             listOf(
                 Hashes(
@@ -23071,6 +25504,35 @@ private object DatabaseChunk15 {
                     ),
                     listOf(
                         "52:8B:89:A6:7E:25:86:35:BE:21:29:A7:4E:27:44:F9:02:0B:0B:12:27:08:F8:09:1B:5F:D3:CA:0C:1D:2D:DF"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "dev.patrickgold.florisboard",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "0B:80:71:64:50:8E:AF:EB:1F:BB:81:5B:E7:A2:3C:77:FE:68:9D:94:B1:43:75:C9:9B:DA:A9:B6:57:7F:D6:D6"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "dev.patrickgold.florisboard.beta",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "0B:80:71:64:50:8E:AF:EB:1F:BB:81:5B:E7:A2:3C:77:FE:68:9D:94:B1:43:75:C9:9B:DA:A9:B6:57:7F:D6:D6"
                     ),
                     false
                 )
@@ -23291,7 +25753,12 @@ private object DatabaseChunk15 {
                     false
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk17 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "edu.cornell.birds.ebird",
             listOf(
@@ -23377,6 +25844,21 @@ private object DatabaseChunk15 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "es.jjrh.bikeradar",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "6F:18:04:BF:06:E5:E3:87:A8:FF:9E:E8:8B:8D:42:FC:16:8E:47:99:13:16:0A:21:0A:65:AF:00:FD:F9:9A:89"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "eu.artectrex.bunny",
             listOf(
                 Hashes(
@@ -23406,6 +25888,21 @@ private object DatabaseChunk15 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "eu.darken.apl",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "63:86:6B:8A:A6:9D:26:93:83:2A:2F:49:71:90:23:13:09:79:FE:30:1A:7F:53:11:F4:A1:29:CC:76:30:8A:9A"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "eu.darken.capod",
             listOf(
                 Hashes(
@@ -23415,6 +25912,22 @@ private object DatabaseChunk15 {
                     ),
                     listOf(
                         "67:29:F9:DE:72:B4:FC:A9:96:15:B2:2F:98:44:00:AD:1F:3D:AA:24:11:D8:B1:E0:9F:32:1B:03:8F:AC:85:ED"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "eu.darken.myperm",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "A9:AD:5C:88:55:01:4D:4B:CA:1C:3D:4E:60:A0:83:AE:36:2D:19:77:89:7B:9A:C3:BE:20:82:FD:DF:0D:9C:7F"
                     ),
                     false
                 )
@@ -23536,6 +26049,21 @@ private object DatabaseChunk15 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "eu.fulldisclosure.android.luks",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "CA:A3:C5:3F:C6:3E:9B:D7:B4:11:78:BC:55:68:17:A0:82:99:F7:D1:4B:D9:94:BE:35:06:D0:63:01:C8:93:D2"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "eu.heili.wormhole",
             listOf(
                 Hashes(
@@ -23607,6 +26135,21 @@ private object DatabaseChunk15 {
                     ),
                     listOf(
                         "A2:5A:9F:E9:64:E9:D9:7A:2C:B1:AE:D1:48:51:98:8C:94:45:7F:5C:3D:B3:FD:93:D4:5A:95:49:B6:A5:9F:3C"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "eu.pkgsoftware.babybuddywidgets",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "0C:34:C4:31:6F:9B:0A:D0:7A:9E:24:D8:A1:B1:BC:FA:DB:0F:5E:72:D4:75:AA:A3:A1:C6:67:AC:DF:40:D3:C5"
                     ),
                     false
                 )
@@ -23725,6 +26268,21 @@ private object DatabaseChunk15 {
                     ),
                     listOf(
                         "DC:AD:DD:B8:63:2D:D0:84:02:57:D4:98:83:79:3C:D0:1B:44:68:06:4F:FF:F2:AD:95:EE:20:9A:20:61:5C:B2"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "fe.linksheet",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "C2:A8:B1:8C:32:8D:FB:39:C8:96:49:17:57:ED:11:C1:45:D3:AC:CA:43:21:2F:A3:DE:36:24:33:C4:16:AA:A9"
                     ),
                     false
                 )
@@ -24049,6 +26607,16 @@ private object DatabaseChunk15 {
                         "2C:7A:A1:E9:1C:D5:29:7A:86:A8:2B:11:A6:DB:7A:C9:04:40:E0:14:96:F3:30:C9:98:94:49:60:E5:CD:97:51"
                     ),
                     false
+                ),
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "B6:A5:16:99:94:B5:C7:4F:7B:FB:39:33:81:83:00:BD:91:DE:5F:FC:67:E5:C2:25:25:A5:9B:47:D0:24:95:02"
+                    ),
+                    false
                 )
             )
         ),
@@ -24103,6 +26671,21 @@ private object DatabaseChunk15 {
                     ),
                     listOf(
                         "D1:AA:38:B3:34:05:00:D9:F5:B1:F1:46:15:F6:DB:5B:CA:E3:05:37:7C:F4:2F:78:41:9E:B7:73:9D:29:B0:B8"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "github.daisukikaffuchino.rebootnya",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "F2:8A:4E:14:D2:A2:C5:01:4B:E5:46:CB:1A:FF:7A:AF:0B:DC:F8:EA:85:34:A2:9F:9C:35:C2:0A:4A:A8:CF:E7"
                     ),
                     false
                 )
@@ -24233,12 +26816,7 @@ private object DatabaseChunk15 {
                     false
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk16 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "helium314.keyboard",
             listOf(
@@ -24608,6 +27186,20 @@ private object DatabaseChunk16 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "io.bloco.snowflake",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "85:36:5A:AF:13:60:C8:8E:7C:81:A2:B8:73:82:E4:C9:2E:AA:41:4E:D3:61:17:F6:5E:D3:0E:A7:FF:6E:48:98"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "io.cardijey.schulrechner",
             listOf(
                 Hashes(
@@ -24641,6 +27233,7 @@ private object DatabaseChunk16 {
                 Hashes(
                     listOf(
                         Source.APPVERIFIER,
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID
                     ),
                     listOf(
@@ -24768,7 +27361,12 @@ private object DatabaseChunk16 {
                     false
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk18 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "io.ente.photos.independent",
             listOf(
@@ -24823,6 +27421,51 @@ private object DatabaseChunk16 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "io.github.alessioc42.sph",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "03:A8:17:CD:87:FC:5D:CC:CF:6E:54:27:04:01:3C:46:BD:09:A1:00:3D:A5:0F:7D:B5:79:FA:C7:B1:DA:F7:07"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "io.github.anrinion.baseline",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "3A:82:D3:EF:19:A0:5C:AD:02:18:77:78:13:84:AA:A0:6E:17:D7:11:36:83:1A:7D:DE:C9:9C:FB:51:F9:91:14"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "io.github.benderblog.traintime_pda",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "6A:C4:B4:2C:92:C3:3D:FF:15:6F:5A:1B:0F:15:4D:D3:51:11:5A:5F:BF:A2:D8:AE:40:6A:5F:37:4F:29:AC:67"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "io.github.benoitduffez.cupsprint",
             listOf(
                 Hashes(
@@ -24831,6 +27474,21 @@ private object DatabaseChunk16 {
                     ),
                     listOf(
                         "86:CA:30:07:16:94:6F:72:47:C5:92:CB:E7:65:03:64:36:85:61:89:EC:94:85:83:3F:63:71:F1:E3:01:02:68"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "io.github.chrisimx.scanbridge",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "7D:86:5E:A1:BF:4E:AD:70:55:90:6B:E7:7A:C7:5D:CE:55:8F:5F:32:89:CB:FA:DB:93:B0:25:EA:B8:74:66:CC"
                     ),
                     false
                 )
@@ -24847,6 +27505,22 @@ private object DatabaseChunk16 {
                     ),
                     listOf(
                         "84:DF:64:4C:C5:DB:D4:EA:50:60:2B:9F:23:E4:FB:F3:B2:2E:E5:CD:21:82:43:7B:EF:72:C7:C7:99:F1:2D:B6"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "io.github.deweyreed.timer.other",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "EF:A5:CF:CA:B9:66:9D:DC:25:35:BB:40:C8:47:03:95:DB:58:7E:8B:FF:5A:7A:DF:CD:DD:8E:22:66:F1:59:F0"
                     ),
                     false
                 )
@@ -24888,6 +27562,53 @@ private object DatabaseChunk16 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "io.github.dorumrr.de1984",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "BA:B2:1C:BE:F4:A2:FF:53:7F:07:9A:50:CE:D1:23:DA:03:35:75:92:55:D9:45:B3:D7:02:F3:B9:7B:FD:57:5A"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "io.github.dorumrr.privacyflip",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "67:BD:90:CA:F5:7E:BC:3C:94:7F:03:7C:B2:62:EB:F6:BD:18:82:93:DB:C9:07:C9:2D:51:92:4F:CF:2B:99:75"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "io.github.exclude0122.xivpn",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "D9:79:10:0B:C8:CB:B6:58:43:F8:E5:20:05:C4:29:85:6F:D5:FA:AF:3D:94:ED:64:04:3B:F7:96:AB:FE:9B:18"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "io.github.friesi23.mhabit",
             listOf(
                 Hashes(
@@ -24907,6 +27628,21 @@ private object DatabaseChunk16 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "A8:4D:E9:75:4F:65:37:68:5A:BB:56:CB:73:E0:66:FF:0D:0C:C0:E9:C1:EF:6B:29:A4:DB:A1:DE:49:3C:D4:D4"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "io.github.giuig.decisioninja",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID_IZZYONDROID
                     ),
                     listOf(
@@ -24993,6 +27729,22 @@ private object DatabaseChunk16 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.FDROID,
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "64:CA:1F:A3:9D:DF:9E:0E:89:C5:7D:73:FB:68:1D:2A:5B:35:AE:20:F0:71:77:1E:2E:B4:01:B5:03:2E:F1:A9"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "io.github.jqssun.btremote",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID,
                         Source.GOOGLE_PLAY_STORE
                     ),
@@ -25137,6 +27889,16 @@ private object DatabaseChunk16 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "32:0C:0C:0F:E8:CE:F8:73:F2:B5:54:CB:88:C8:37:F1:51:25:89:DC:CE:D5:0C:5B:25:C4:3C:04:59:67:60:AB"
+                    ),
+                    false
+                ),
+                Hashes(
+                    listOf(
                         Source.FDROID
                     ),
                     listOf(
@@ -25193,6 +27955,36 @@ private object DatabaseChunk16 {
                     ),
                     listOf(
                         "72:63:C0:BF:CE:95:B6:25:83:95:98:B0:1F:DC:C6:95:C0:4C:DB:E6:DD:4F:A3:4A:02:A2:D3:AD:25:22:C2:46"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "io.github.rumcajs.offlinewebsearch",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "42:EC:CC:9B:71:7A:05:01:3F:3B:E1:22:2D:C5:76:F6:0F:25:5D:69:9D:EE:79:A8:BF:24:5F:86:4E:AE:A2:FC"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "io.github.saeeddev94.xray",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "16:58:41:1A:B9:77:58:C6:CE:00:01:BE:FC:DE:B2:9C:22:19:EE:19:D8:05:01:F8:06:1B:B0:08:D7:9D:03:60"
                     ),
                     false
                 )
@@ -25258,6 +28050,21 @@ private object DatabaseChunk16 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "io.github.tommygeenexus.usbdonglecontrol",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "E9:3B:0B:2E:AF:EE:95:0D:EF:8B:E0:48:98:D3:45:25:22:13:41:57:B0:35:ED:EC:7E:84:F4:2E:F5:F9:38:E6"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "io.github.toolicious.labler",
             listOf(
                 Hashes(
@@ -25266,6 +28073,21 @@ private object DatabaseChunk16 {
                     ),
                     listOf(
                         "2E:ED:22:2A:C7:B3:C3:9B:36:7A:17:E3:D4:A7:04:0D:8B:91:71:53:8E:C0:FC:13:20:D2:E4:18:4C:82:7A:5E"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "io.github.trevarj.motd",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "41:04:A0:3B:BC:48:94:2D:F8:34:6F:BD:33:1F:77:61:D1:3F:68:AF:4A:2F:F4:D1:4F:73:0E:50:1C:E7:28:C3"
                     ),
                     false
                 )
@@ -25398,6 +28220,22 @@ private object DatabaseChunk16 {
                     ),
                     listOf(
                         "C4:55:67:B7:12:D6:FD:79:79:DF:14:F6:6F:8A:5C:25:85:9E:E2:23:E1:F0:7E:91:5A:7E:EE:20:1C:14:BA:EF"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "io.nekohasekai.sfa",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "32:25:0A:4B:5F:3A:67:33:DF:57:A3:B9:EC:16:C3:8D:2C:7F:C5:F2:F6:93:A9:63:6F:8F:7B:3B:E3:54:96:41"
                     ),
                     false
                 )
@@ -25665,6 +28503,22 @@ private object DatabaseChunk16 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "ir.ammari.nodelook",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "A9:C5:8D:56:A4:E3:08:00:B7:2D:C8:E0:A7:11:87:76:93:0D:40:E1:58:B0:35:77:5E:2F:B4:94:23:07:BD:B5"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "is.walt.app",
             listOf(
                 Hashes(
@@ -25804,6 +28658,21 @@ private object DatabaseChunk16 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "it.rfmariano.denaro",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "20:2E:98:23:F3:14:48:D4:93:6E:FF:7F:E6:F6:DD:74:AE:C9:23:4A:FB:27:E1:E7:A5:3A:3D:BE:CB:30:D3:5B"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "it.rignanese.leo.slimfacebook",
             listOf(
                 Hashes(
@@ -25830,12 +28699,7 @@ private object DatabaseChunk16 {
                     false
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk17 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "jp.co.canon.android.printservice.plugin",
             listOf(
@@ -26048,7 +28912,12 @@ private object DatabaseChunk17 {
                     false
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk19 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "juloo.keyboard2",
             listOf(
@@ -26174,6 +29043,21 @@ private object DatabaseChunk17 {
                     ),
                     listOf(
                         "F6:EE:C9:88:E3:6E:ED:4E:91:65:B5:B4:BF:20:83:EC:1B:1C:F2:66:11:FA:BB:01:DB:4D:4A:A7:57:35:D9:99"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "me.arianb.usb_hid_client",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "2F:B5:11:24:78:08:35:8A:1E:0A:6A:B8:1F:C6:6C:F5:44:5F:B5:60:CA:E0:50:A8:95:A2:E0:08:56:1B:3D:43"
                     ),
                     false
                 )
@@ -26519,6 +29403,21 @@ private object DatabaseChunk17 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "me.river.nightbell",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "20:D8:AB:DA:A8:41:6A:9A:75:1E:3E:A1:44:EF:15:23:D7:DD:BA:AE:EE:9E:C6:BE:01:D6:3A:65:57:4A:70:DE"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "me.timschneeberger.rootlessjamesdsp",
             listOf(
                 Hashes(
@@ -26541,6 +29440,36 @@ private object DatabaseChunk17 {
                     ),
                     listOf(
                         "E7:62:FF:C1:5D:2F:8D:E8:AB:19:1D:F5:3E:A5:A5:25:F9:0D:3F:F3:79:56:FC:D4:E3:04:E0:34:0B:AF:BA:BA"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "me.trion.whispertype",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "FF:CE:34:4A:E2:AD:9B:43:F3:3D:22:88:96:28:52:0C:B2:0E:9A:6C:EF:6B:72:E6:65:B3:A9:BA:F7:79:D4:CC"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "me.weishu.kernelsu",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "C3:71:06:1B:19:D8:C7:D7:D6:13:3C:6A:9B:AF:E1:98:FA:94:4E:50:C1:B3:1C:9D:8D:AA:8D:7F:1F:C2:D2:D6"
                     ),
                     false
                 )
@@ -27022,6 +29951,20 @@ private object DatabaseChunk17 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "net.ibbaa.keepitup",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "00:A6:A7:72:94:C5:0D:88:FB:A2:6C:79:31:F2:7B:A8:EF:2E:27:1B:47:24:86:F3:CE:8B:F9:CE:36:03:A3:48"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "net.ivpn.client",
             listOf(
                 Hashes(
@@ -27039,6 +29982,21 @@ private object DatabaseChunk17 {
                     ),
                     listOf(
                         "9F:42:0E:41:61:46:B3:12:6D:DE:F8:8D:B9:F3:F9:8A:27:42:20:D7:F9:DC:45:C8:6C:0D:72:92:47:57:13:3B"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "net.kollnig.missioncontrol",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "7F:48:F7:47:81:63:20:67:CA:E3:34:73:4F:F2:BD:F5:4E:B2:A9:77:C0:61:A3:27:49:9C:A9:10:92:02:D6:80"
                     ),
                     false
                 )
@@ -27320,6 +30278,21 @@ private object DatabaseChunk17 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "net.pufstudio.fieldsurvey",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "99:91:0F:5D:77:3B:B0:13:D7:0C:90:A0:6E:1F:18:49:87:A2:B1:7C:B3:D6:E4:67:C9:FF:8E:8B:E8:43:2D:08"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "net.serverdata.ascend",
             listOf(
                 Hashes(
@@ -27429,12 +30402,7 @@ private object DatabaseChunk17 {
                     false
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk18 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "net.typeblog.shelter",
             listOf(
@@ -27481,6 +30449,21 @@ private object DatabaseChunk18 {
                     ),
                     listOf(
                         "69:9D:BE:E5:94:79:7D:7E:FB:68:1F:62:56:20:EC:1E:41:E4:1E:6A:57:AF:DC:D8:53:3F:8D:22:00:35:29:E8"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "net.youapps.calcyou",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "B3:BC:73:B1:17:DF:5D:FE:38:13:0C:6C:2B:94:68:52:AE:70:88:55:7F:E8:E4:33:F0:D9:98:3A:6B:55:CC:95"
                     ),
                     false
                 )
@@ -27541,7 +30524,12 @@ private object DatabaseChunk18 {
                     false
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk20 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "nl.amersfoortse.android.mijnamersfoortse",
             listOf(
@@ -27813,6 +30801,21 @@ private object DatabaseChunk18 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "nodomain.synapp.neurocalm",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "91:ED:EB:AA:58:30:3C:EE:E2:5C:79:C8:F0:B9:90:2C:28:53:96:52:9C:33:EC:B6:A2:73:F5:D1:C3:0D:81:B0"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "nodomain.xabd.privacyscanner",
             listOf(
                 Hashes(
@@ -27888,6 +30891,36 @@ private object DatabaseChunk18 {
                     ),
                     listOf(
                         "B9:AB:2D:78:61:CD:40:B9:8C:A4:1A:1F:E0:AA:22:0D:53:13:58:29:FF:EA:F6:B6:C6:4B:3B:36:B2:DF:95:05"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "org.adaway",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "42:20:3F:1A:C8:57:42:6D:14:96:E9:71:DB:96:FB:E1:F8:8C:25:C9:E1:F8:95:A5:C9:8D:70:38:91:29:22:77"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "org.akanework.gramophone",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "F4:51:19:7A:D7:B8:0B:D1:BC:98:1B:A3:8A:2C:49:D4:71:85:6F:B3:8B:CC:33:36:76:D6:E8:F8:F3:CE:5D:6E"
                     ),
                     false
                 )
@@ -28181,6 +31214,21 @@ private object DatabaseChunk18 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "org.client.scrcpy",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "42:F5:2B:52:51:54:44:A6:C3:61:CB:9E:72:02:78:41:E4:E2:30:53:B5:E5:37:B6:83:47:70:EA:74:C3:EF:40"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "org.connectbot",
             listOf(
                 Hashes(
@@ -28211,6 +31259,22 @@ private object DatabaseChunk18 {
                     ),
                     listOf(
                         "AA:43:74:6A:46:12:78:42:16:9F:81:76:41:2A:1F:4B:1B:1E:2F:8A:D9:E1:5A:BA:21:7C:38:22:DB:EB:2D:5F"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "org.courville.nova",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID,
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "05:AF:68:04:BC:AD:9E:7E:6D:22:D2:FF:C3:9F:CA:18:57:A4:AE:B4:38:50:97:CA:D9:1B:11:E5:BA:C1:F6:15"
                     ),
                     false
                 )
@@ -28400,6 +31464,37 @@ private object DatabaseChunk18 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "org.dydlakcloud.resticopia",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "D0:45:06:07:A6:35:6D:31:60:3D:22:04:88:8B:53:26:AA:F0:18:33:81:99:A8:07:CC:7F:81:A1:EB:76:29:BF"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "org.elnix.dragonlauncher",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "63:06:8D:94:E0:1E:EA:E5:0E:FC:B2:A0:C4:3D:FA:8A:C5:03:A4:21:CD:EA:F3:53:D4:5B:69:AB:93:3C:0A:06"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "org.emunix.unipatcher",
             listOf(
                 Hashes(
@@ -28474,6 +31569,22 @@ private object DatabaseChunk18 {
                     ),
                     listOf(
                         "4E:93:E9:A0:C7:A5:AD:70:91:98:C3:0C:20:13:9A:43:FB:F9:3C:77:DE:79:EE:73:D1:B8:F1:1B:2C:40:FE:FC"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "org.exbin.bined.editor.android",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "82:CF:99:8B:AE:CB:F6:BA:C9:2C:47:62:7B:06:C3:52:A7:26:1C:C0:84:0F:DC:BD:E1:39:49:44:E9:4B:A9:46"
                     ),
                     false
                 )
@@ -28982,7 +32093,12 @@ private object DatabaseChunk18 {
                     false
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk21 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "org.handmadeideas.floccus",
             listOf(
@@ -29007,12 +32123,7 @@ private object DatabaseChunk18 {
                     false
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk19 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "org.hzontal.tellaFOSS",
             listOf(
@@ -29248,6 +32359,37 @@ private object DatabaseChunk19 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "org.juanro.feedtv",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "01:D8:3F:D1:85:5B:65:ED:94:B7:7C:EC:BF:35:D2:37:03:36:74:E0:C6:13:03:F2:BD:E0:2D:0E:FD:A3:F7:43"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "org.jumascola.filmflip",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "DB:FC:7B:D3:03:41:A6:56:29:7A:C9:75:50:BB:0D:6E:A6:BB:01:51:1F:6F:D3:35:97:39:B7:AB:BA:11:80:A6"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "org.jw.jwlibrary.mobile",
             listOf(
                 Hashes(
@@ -29360,6 +32502,7 @@ private object DatabaseChunk19 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID_IZZYONDROID
                     ),
                     listOf(
@@ -29420,6 +32563,21 @@ private object DatabaseChunk19 {
                     ),
                     listOf(
                         "11:C6:63:3E:D5:48:5E:48:76:2E:FF:59:D9:50:10:C2:08:B3:F7:2B:D1:D4:6C:1A:98:C1:F6:B1:01:34:3B:8A"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "org.librefit.app",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "CF:48:61:D4:B5:AD:28:51:2A:0F:56:E6:C3:40:4E:E9:C5:AB:82:E6:CE:C2:AC:76:15:D2:0E:5A:26:B5:93:92"
                     ),
                     false
                 )
@@ -29494,6 +32652,21 @@ private object DatabaseChunk19 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "org.listenbrainz.android",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "51:B0:14:11:17:BF:7F:8C:C8:94:6C:89:E6:16:9E:23:A5:FB:2A:74:05:A3:39:0A:E5:57:61:19:60:8B:4E:24"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "org.localsend.localsend_app",
             listOf(
                 Hashes(
@@ -29559,6 +32732,21 @@ private object DatabaseChunk19 {
                     ),
                     listOf(
                         "79:D5:76:8B:78:1B:9D:C5:A6:C6:3E:77:D4:57:A0:50:5C:C1:1D:D5:41:3F:13:89:3D:4B:78:09:A1:E9:5D:C7"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "org.mian.gitnex",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "C3:89:63:36:D7:25:98:51:96:86:5A:9F:80:DD:A4:02:C0:C3:65:6A:A9:08:AA:37:D5:CA:6E:41:58:A1:86:86"
                     ),
                     false
                 )
@@ -29700,6 +32888,54 @@ private object DatabaseChunk19 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "org.nsh07.pomodoro",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID,
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "07:BE:F3:05:81:BA:EE:8F:45:EC:93:E4:7E:E6:8E:F2:08:74:E5:0E:F5:70:9C:78:B2:EE:67:AC:86:BE:4C:3D"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "org.nsh07.wikireader",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "07:BE:F3:05:81:BA:EE:8F:45:EC:93:E4:7E:E6:8E:F2:08:74:E5:0E:F5:70:9C:78:B2:EE:67:AC:86:BE:4C:3D"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "org.nuclearfog.nitterify",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "E1:A4:18:C5:1B:AA:82:99:17:DA:A2:E8:6D:75:09:A8:A1:04:70:E4:42:80:C2:01:46:B7:0E:A5:50:BF:E1:AB"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "org.nutritionfacts.dailydozen",
             listOf(
                 Hashes(
@@ -29708,6 +32944,30 @@ private object DatabaseChunk19 {
                     ),
                     listOf(
                         "0D:96:B9:F0:31:6B:BA:F3:1B:CA:9F:F5:9A:44:61:8D:65:10:C9:2F:A9:1A:F1:15:EA:95:BD:C8:70:7A:73:8D"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "org.onekash.kashcal",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "72:0A:06:F7:97:D3:9F:66:69:F2:07:4A:C5:2D:6E:0C:FD:8D:99:BF:0B:59:E5:EA:1F:74:BB:B3:21:7F:55:95"
+                    ),
+                    false
+                ),
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "B0:47:6C:12:88:28:BE:04:7B:64:FE:43:F7:9B:1D:5F:2C:34:60:B0:72:6F:B3:99:33:B1:16:20:D8:95:46:22"
                     ),
                     false
                 )
@@ -29759,6 +33019,21 @@ private object DatabaseChunk19 {
                     ),
                     listOf(
                         "F7:86:8B:84:26:94:A7:93:D2:AF:E4:71:CE:10:79:77:3C:9C:7C:52:8A:51:85:CB:41:5C:8D:CC:BF:1B:78:4D"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "org.owntracks.android",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "1F:C4:DE:52:D0:DA:A3:3A:9C:0E:3D:67:21:7A:77:C8:95:B4:62:66:EF:02:0F:AD:0D:48:21:6A:6A:D6:CB:70"
                     ),
                     false
                 )
@@ -30501,7 +33776,12 @@ private object DatabaseChunk19 {
                     false
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk22 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "org.woheller69.audio_analyzer_for_android",
             listOf(
@@ -30656,12 +33936,7 @@ private object DatabaseChunk19 {
                     false
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk20 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "org.y20k.transistor",
             listOf(
@@ -31138,6 +34413,36 @@ private object DatabaseChunk20 {
                     ),
                     listOf(
                         "12:F0:75:0B:F1:60:74:69:76:4F:8A:CF:0D:B6:7A:E1:CE:F3:A6:A5:E1:F0:97:50:4E:64:2E:6E:DB:D1:0E:4E"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "rkr.tinykeyboard.inputmethod",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "12:F0:75:0B:F1:60:74:69:76:4F:8A:CF:0D:B6:7A:E1:CE:F3:A6:A5:E1:F0:97:50:4E:64:2E:6E:DB:D1:0E:4E"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "rocks.mucke.github",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "1C:2B:CA:1F:73:A9:31:04:3A:5E:80:43:F9:EA:18:1A:33:4A:11:6D:B2:A4:D7:BA:07:F9:0A:59:C7:87:EE:E5"
                     ),
                     false
                 )
@@ -31629,6 +34934,21 @@ private object DatabaseChunk20 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "sexy.lyrics",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "FA:C8:99:A6:14:90:C1:D5:87:43:1F:85:F5:83:BF:2B:31:D9:F1:0D:6E:50:74:DE:CF:71:53:A3:83:C7:1D:B6"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "sh.haven.app",
             listOf(
                 Hashes(
@@ -31773,6 +35093,21 @@ private object DatabaseChunk20 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "stasis.client.android",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "D8:22:0A:5C:18:8C:48:64:FE:23:AE:1F:5F:78:B7:DC:9D:F2:D5:3F:A1:8B:C2:F7:AC:02:05:49:BF:F3:A2:C8"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "sushi.hardcore.droidfs",
             listOf(
                 Hashes(
@@ -31781,6 +35116,21 @@ private object DatabaseChunk20 {
                     ),
                     listOf(
                         "1B:89:34:D4:93:31:0A:34:2B:29:BB:E0:3B:C2:05:E0:D3:D5:86:59:D1:AB:AF:17:95:77:D9:47:45:24:99:D6"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "SVS.pdfinspector",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "12:CA:DF:B6:9F:BA:E3:99:41:A2:35:CA:28:D8:80:D2:D2:FE:F3:B9:BD:16:99:A6:CF:20:E4:BB:32:29:5F:B0"
                     ),
                     false
                 )
@@ -31889,6 +35239,21 @@ private object DatabaseChunk20 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "tech.xvanturing.freeproxy",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "1D:DC:10:DC:11:D6:C2:41:63:88:44:17:34:23:95:23:65:61:5F:2E:64:1F:DF:E9:A8:DA:00:1E:86:48:10:21"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "tibarj.tranquilstopwatch",
             listOf(
                 Hashes(
@@ -31898,6 +35263,26 @@ private object DatabaseChunk20 {
                     ),
                     listOf(
                         "FE:13:FD:FA:89:1C:C1:84:26:E6:A3:61:F2:83:90:67:20:1A:67:2B:5C:AD:D2:BB:DD:EA:8C:E2:5D:39:A1:99"
+                    ),
+                    false
+                )
+            )
+        )
+    )
+}
+
+private object DatabaseChunk23 {
+    val entries = listOf(
+        InternalDatabaseVerificationInfo(
+            "tk.zwander.lockscreenwidgets",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "2E:D2:E3:8C:D7:F5:F9:3C:2A:40:59:43:60:CF:3F:B0:8C:EC:FA:CF:1F:79:94:E5:9E:1C:E8:35:27:2C:CD:85"
                     ),
                     false
                 )
@@ -32145,12 +35530,7 @@ private object DatabaseChunk20 {
                     false
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk21 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "uk.org.ngo.squeezer",
             listOf(
@@ -32439,6 +35819,21 @@ private object DatabaseChunk21 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "xyz.metiq",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "66:B3:79:7D:A8:8C:1E:26:76:B6:D3:40:56:F6:CE:A8:2D:7E:A5:9C:00:07:43:B0:F2:03:F7:EF:F8:8C:05:81"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "xyz.nextalone.nagram",
             listOf(
                 Hashes(
@@ -32453,6 +35848,21 @@ private object DatabaseChunk21 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "xyz.philei.ddnsupdater",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "F6:86:9C:A4:7C:BF:0C:34:15:57:AD:A4:0E:B9:B1:63:00:D5:2D:E6:F1:BC:51:7F:1B:8E:0F:4D:5F:8F:68:52"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "xyz.zedler.patrick.doodle",
             listOf(
                 Hashes(
@@ -32461,6 +35871,38 @@ private object DatabaseChunk21 {
                     ),
                     listOf(
                         "64:50:87:9B:2C:3E:90:FF:37:99:03:A7:2A:ED:74:F2:E4:63:F7:96:43:3C:CC:B0:30:F6:BE:D7:78:43:78:B1"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "xyz.zood.george",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID_IZZYONDROID,
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "DF:2D:B6:20:47:67:57:70:ED:2C:0D:A0:BC:AD:C2:24:48:BA:09:2D:EE:9D:3F:61:A7:D4:F2:A7:F6:E9:05:10"
+                    ),
+                    false
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "yetzio.yetcalc",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.DIRECT_APK_LINK,
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "D1:87:0C:69:5F:5C:BB:6E:2D:12:93:54:4B:25:60:EF:22:67:CB:F3:22:63:2D:50:F5:34:82:64:9A:6A:A4:21"
                     ),
                     false
                 )
