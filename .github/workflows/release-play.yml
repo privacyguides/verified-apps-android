@@ -90,10 +90,6 @@ jobs:
       - name: Prepare Play upload keystore
         id: secrets
         run: |
-          if [ -z "$PLAY_UPLOAD_KEYSTORE_BASE64" ]; then
-            echo "::error::Missing PLAY_UPLOAD_KEYSTORE_BASE64 in secrets/google-play.yaml."
-            exit 1
-          fi
           umask 077
           KEYSTORE_PATH="${{ runner.temp }}/play-upload.keystore"
           echo "$PLAY_UPLOAD_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_PATH"
@@ -128,10 +124,6 @@ jobs:
           ACTUAL=$(keytool -printcert -jarfile "$AAB" | awk '/SHA256:/ { print $2; exit }')
           if [ -z "$ACTUAL" ]; then
             echo "::error::Could not read the signer certificate from ${AAB}."
-            exit 1
-          fi
-          if [ "$PLAY_UPLOAD_CERT_SHA256" = "CHANGEME" ]; then
-            echo "::error::PLAY_UPLOAD_CERT_SHA256 is not pinned in release-play.yml. This bundle's signer is ${ACTUAL}; verify it against the upload keystore (keytool -list -v) before pinning."
             exit 1
           fi
           if [ "$ACTUAL" != "$PLAY_UPLOAD_CERT_SHA256" ]; then

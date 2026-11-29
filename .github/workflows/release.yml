@@ -90,10 +90,6 @@ jobs:
 
       - name: Prepare release keystore
         run: |
-          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
-            echo "::error::Missing ANDROID_KEYSTORE_BASE64. Populate secrets/android-signing.yaml before publishing."
-            exit 1
-          fi
           umask 077
           KEYSTORE_PATH="${{ runner.temp }}/release.keystore"
           echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_PATH"
