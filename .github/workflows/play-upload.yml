@@ -4,14 +4,20 @@
 # Uploads the attested App Bundle to Google Play when a maintainer publishes
 # the GitHub release (draft → published). Tag builds attach the AAB as a
 # release asset; this workflow downloads it and uploads to Play. A failure here
-# can't affect the already-published release; retry by dispatching the
-# 'Build & Publish to Google Play' workflow for the tag.
+# can't affect the already-published release. To retry, dispatch this workflow
+# with the tag: it uploads the same attested bundle from the release again.
 
 name: Upload to Google Play on Release
 
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "CalVer tag of the published release to upload (YY.MM.PATCH)."
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -20,11 +26,22 @@ jobs:
   play-upload:
     runs-on: ubuntu-latest
     steps:
+      - name: Resolve tag
+        id: tag
+        env:
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          if ! [[ "$TAG" =~ ^[0-9]{2}\.[0-9]{1,2}\.[0-9]+$ ]]; then
+            echo "::error::Tag '${TAG}' is not a CalVer YY.MM.PATCH release tag."
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
       - name: Check for Play App Bundle asset
         id: asset
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.event.release.tag_name }}
+          TAG: ${{ steps.tag.outputs.tag }}
           REPO: ${{ github.repository }}
         run: |
           AAB=$(gh release view "$TAG" --repo "$REPO" --json assets \
@@ -42,7 +59,7 @@ jobs:
         if: steps.asset.outputs.skip != 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.release.tag_name }}
+          ref: ${{ steps.tag.outputs.tag }}
 
       - name: Install sops
         if: steps.asset.outputs.skip != 'true'
@@ -65,7 +82,7 @@ jobs:
         if: steps.asset.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.event.release.tag_name }}
+          TAG: ${{ steps.tag.outputs.tag }}
           REPO: ${{ github.repository }}
           AAB: ${{ steps.asset.outputs.asset }}
         run: gh release download "$TAG" --repo "$REPO" --pattern "$AAB" --dir .
