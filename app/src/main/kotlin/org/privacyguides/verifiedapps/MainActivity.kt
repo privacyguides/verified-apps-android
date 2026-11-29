@@ -31,6 +31,7 @@ import org.privacyguides.verifiedapps.ui.theme.AppVerifierTheme
 val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "preferences")
 
 class MainActivity : ComponentActivity() {
+    /** The last intent delivered while this activity runs; null in a new or recreated activity. */
     private var latestIntent by mutableStateOf<Intent?>(null)
     private val verifyAppViewModel: VerifyAppViewModel by viewModels()
 
@@ -58,8 +59,6 @@ class MainActivity : ComponentActivity() {
                 factory = PreferencesViewModel.PreferencesViewModelFactory(dataStore)
             )
 
-            val currentIntent = latestIntent ?: intent
-
             val preferencesLoaded by preferencesViewModel.preferencesLoaded.collectAsState()
 
             AppVerifierTheme(
@@ -77,7 +76,8 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier,
                         verifyAppViewModel = verifyAppViewModel,
                         preferencesViewModel = preferencesViewModel,
-                        incomingIntent = currentIntent,
+                        incomingIntent = intent,
+                        newIntent = latestIntent,
                     )
                 }
             }

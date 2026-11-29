@@ -85,6 +85,8 @@ fun AppVerifierApp(
     verifyAppViewModel: VerifyAppViewModel,
     preferencesViewModel: PreferencesViewModel,
     incomingIntent: Intent,
+    /** An intent delivered while the activity runs, which navigates once. */
+    newIntent: Intent?,
 ) {
     val preferencesUiState = preferencesViewModel.uiState.collectAsState()
 
@@ -101,8 +103,9 @@ fun AppVerifierApp(
     val isActionView = incomingIntent.action == Intent.ACTION_VIEW
 
     // MainActivity starts the load, so the screen never composes with the previous app's state.
-    LaunchedEffect(incomingIntent) {
-        if (incomingIntent.apkUri() != null) {
+    // A launch intent is already the start destination, and a recreated activity keeps its back stack.
+    LaunchedEffect(newIntent) {
+        if (newIntent?.apkUri() != null) {
             navController.navigate(AppVerifierScreens.VerifyApp.name) {
                 launchSingleTop = true
             }
