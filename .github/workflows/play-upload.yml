@@ -6,6 +6,8 @@
 # release asset; this workflow downloads it and uploads to Play. A failure here
 # can't affect the already-published release. To retry, dispatch this workflow
 # with the tag: it uploads the same attested bundle from the release again.
+# A retry reads the changelog, Fastfile and secrets from the branch it is
+# dispatched from (normally main), so fixes made after the tag apply.
 
 name: Upload to Google Play on Release
 
@@ -40,8 +42,6 @@ jobs:
 
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ steps.tag.outputs.tag }}
 
       - name: Install sops
         run: bash scripts/ci/install-sops.sh
