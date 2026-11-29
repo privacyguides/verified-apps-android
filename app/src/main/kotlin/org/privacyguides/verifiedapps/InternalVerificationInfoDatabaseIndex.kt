@@ -37,12 +37,17 @@ internal fun internalDatabaseInfoFor(
     val matchedInfo = byPackage[verificationInfo.packageName]
         ?: return InternalDatabaseInfo(InternalDatabaseStatus.NOT_FOUND, listOf(Source.NONE))
 
-    val matchedHashes = matchedInfo.hashesList.find {
+    val (matching, other) = matchedInfo.hashesList.partition {
         it.matchesSigningFingerprints(verificationInfo.hashes)
     }
-    return if (matchedHashes != null) {
-        InternalDatabaseInfo(InternalDatabaseStatus.MATCH, matchedHashes.sources)
+    val otherSources = other.flatMap { it.sources }.distinct()
+    return if (matching.isNotEmpty()) {
+        InternalDatabaseInfo(
+            InternalDatabaseStatus.MATCH,
+            matching.flatMap { it.sources }.distinct(),
+            otherSources,
+        )
     } else {
-        InternalDatabaseInfo(InternalDatabaseStatus.NOMATCH, listOf(Source.NONE))
+        InternalDatabaseInfo(InternalDatabaseStatus.NOMATCH, listOf(Source.NONE), otherSources)
     }
 }

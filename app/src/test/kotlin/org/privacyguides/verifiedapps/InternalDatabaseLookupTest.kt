@@ -39,4 +39,33 @@ class InternalDatabaseLookupTest {
         val result = internalDatabaseInfoFor(verification("com.example.app", listOf("DD:EE:FF")), byPackage)
         assertEquals(InternalDatabaseStatus.NOMATCH, result.internalDatabaseStatus)
     }
+
+    private val twoEntries = InternalDatabaseVerificationInfo(
+        "com.example.two",
+        listOf(
+            Hashes(listOf(Source.GITHUB), listOf(fingerprint), false),
+            Hashes(listOf(Source.GOOGLE_PLAY_STORE, Source.FDROID), listOf("11:22:33"), false),
+        ),
+    )
+
+    @Test
+    fun match_reportsOtherEntrySources() {
+        val result = internalDatabaseInfoFor(
+            verification("com.example.two", listOf(fingerprint)),
+            mapOf(twoEntries.packageName to twoEntries),
+        )
+        assertEquals(InternalDatabaseStatus.MATCH, result.internalDatabaseStatus)
+        assertEquals(listOf(Source.GITHUB), result.sources)
+        assertEquals(listOf(Source.GOOGLE_PLAY_STORE, Source.FDROID), result.otherSources)
+    }
+
+    @Test
+    fun noMatch_reportsAllEntrySources() {
+        val result = internalDatabaseInfoFor(
+            verification("com.example.two", listOf("DD:EE:FF")),
+            mapOf(twoEntries.packageName to twoEntries),
+        )
+        assertEquals(InternalDatabaseStatus.NOMATCH, result.internalDatabaseStatus)
+        assertEquals(listOf(Source.GITHUB, Source.GOOGLE_PLAY_STORE, Source.FDROID), result.otherSources)
+    }
 }
