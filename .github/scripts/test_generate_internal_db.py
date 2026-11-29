@@ -12,6 +12,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import generate_internal_db as gen  # noqa: E402
 
+FP = ":".join(["AB"] * 32)
+
 
 class SourceNameToEnumTests(unittest.TestCase):
     def test_normalizes_punctuation_and_case(self):
@@ -23,7 +25,12 @@ class SourceNameToEnumTests(unittest.TestCase):
 
 class ValidationTests(unittest.TestCase):
     def test_accepts_valid_fingerprint(self):
-        gen.validate_fingerprint("06:7A:40:C4:19")  # does not raise
+        gen.validate_fingerprint(FP)  # does not raise
+
+    def test_rejects_short_or_lower_case_fingerprint(self):
+        for fingerprint in ["06:7A:40:C4:19", FP.lower()]:
+            with self.subTest(fingerprint=fingerprint), self.assertRaises(ValueError):
+                gen.validate_fingerprint(fingerprint)
 
     def test_rejects_fingerprint_with_quote(self):
         with self.assertRaises(ValueError):
@@ -69,7 +76,7 @@ class ShrinkTests(unittest.TestCase):
         data = [
             {
                 "package": f"com.example.app{i}",
-                "signature": [{"fingerprint": "AA:BB", "sources": [{"name": "GitHub"}]}],
+                "signature": [{"fingerprint": FP, "sources": [{"name": "GitHub"}]}],
             }
             for i in range(count)
         ]
@@ -105,11 +112,11 @@ class FormatEntryTests(unittest.TestCase):
     def test_emits_package_and_fingerprint(self):
         entry = gen.format_entry(
             "com.example.app",
-            [self._sig("AA:BB:CC")],
+            [self._sig(FP.lower())],
             self.DISPLAY_TO_ENUM,
         )
         self.assertIn('"com.example.app"', entry)
-        self.assertIn('"AA:BB:CC"', entry)
+        self.assertIn(f'"{FP}"', entry)
         self.assertIn("Source.GITHUB", entry)
 
     def test_rejects_malicious_fingerprint(self):
@@ -130,7 +137,7 @@ class IssueTests(unittest.TestCase):
     DISPLAY_TO_ENUM = {"GitHub": "GITHUB", "F-Droid": "FDROID"}
 
     def _entry(self, sources):
-        sig = {"fingerprint": "AA:BB", "sources": sources}
+        sig = {"fingerprint": FP, "sources": sources}
         return gen.format_entry("com.example.app", [sig], self.DISPLAY_TO_ENUM)
 
     def test_emits_issues_aligned_with_sorted_sources(self):
@@ -162,7 +169,7 @@ class ChunkingTests(unittest.TestCase):
         data = [
             {
                 "package": f"com.example.app{i}",
-                "signature": [{"fingerprint": "AA:BB", "sources": [{"name": "GitHub"}]}],
+                "signature": [{"fingerprint": FP, "sources": [{"name": "GitHub"}]}],
             }
             for i in range(count)
         ]

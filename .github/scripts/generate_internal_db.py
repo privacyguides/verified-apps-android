@@ -44,7 +44,7 @@ SCHEMA_VERSION = 4
 
 # Validate package names and fingerprints against strict character sets.
 PACKAGE_RE = re.compile(r"[A-Za-z0-9_.]+")
-FINGERPRINT_RE = re.compile(r"[0-9A-Fa-f:]+")
+FINGERPRINT_RE = re.compile(r"(?:[0-9A-F]{2}:){31}[0-9A-F]{2}")
 ISSUE_RE = re.compile(r"(GH|CB)-[0-9]+")
 SOURCE_NAME_RE = re.compile(r"[A-Za-z0-9 .()'-]+")
 ENTRY_RE = re.compile(r"^ +InternalDatabaseVerificationInfo\($", re.MULTILINE)
@@ -199,7 +199,7 @@ def format_entry(package: str, signatures: list, display_to_enum: dict[str, str]
             continue
 
         fingerprints = [
-            line.strip()
+            line.strip().upper()
             for line in raw_fingerprint.splitlines()
             if line.strip()
         ]
