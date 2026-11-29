@@ -4,6 +4,7 @@
 
 package org.privacyguides.verifiedapps.ui
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -29,11 +30,11 @@ import org.privacyguides.verifiedapps.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LicenseScreen(onNavigateUp: () -> Unit) {
+fun TextScreen(@StringRes title: Int, @StringRes text: Int, onNavigateUp: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.license)) },
+                title = { Text(stringResource(title)) },
                 navigationIcon = {
                     IconButton(onClick = onNavigateUp) {
                         Icon(
@@ -52,7 +53,7 @@ fun LicenseScreen(onNavigateUp: () -> Unit) {
                 .verticalScroll(rememberScrollState()),
         ) {
             Text(
-                text = stringResource(R.string.full_license),
+                text = stringResource(text),
                 style = MaterialTheme.typography.bodyMedium,
             )
             Spacer(Modifier.padding(WindowInsets.navigationBars.asPaddingValues()))

@@ -65,9 +65,8 @@ import org.privacyguides.verifiedapps.ui.AppListViewModel
 import org.privacyguides.verifiedapps.ui.defaultStatusFilterMask
 import org.privacyguides.verifiedapps.ui.BottomNavPage
 import org.privacyguides.verifiedapps.ui.CreditsScreen
-import org.privacyguides.verifiedapps.ui.LicenseScreen
+import org.privacyguides.verifiedapps.ui.TextScreen
 import org.privacyguides.verifiedapps.ui.MainTabsScreen
-import org.privacyguides.verifiedapps.ui.PrivacyPolicyScreen
 import org.privacyguides.verifiedapps.ui.VerifyAppScreen
 import org.privacyguides.verifiedapps.ui.VerifyAppViewModel
 
@@ -303,10 +302,10 @@ fun AppVerifierApp(
                 )
             }
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.License) {
-                LicenseScreen(onNavigateUp = { navController.navigateUp() })
+                TextScreen(R.string.license, R.string.full_license, onNavigateUp = { navController.navigateUp() })
             }
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.PrivacyPolicy) {
-                PrivacyPolicyScreen(onNavigateUp = { navController.navigateUp() })
+                TextScreen(R.string.privacy_policy, R.string.full_privacy_policy, onNavigateUp = { navController.navigateUp() })
             }
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.Credits) {
                 CreditsScreen(onNavigateUp = { navController.navigateUp() })
