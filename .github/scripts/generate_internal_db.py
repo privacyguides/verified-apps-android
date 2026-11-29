@@ -123,7 +123,7 @@ def find_unknown_sources(privacyguides_data: list) -> list[str]:
 def build_display_to_enum(privacyguides_data: list) -> dict[str, str]:
     """Map every source display name in data.yml to a Source enum constant name."""
     display_to_enum: dict[str, str] = dict(SOURCE_MAP)
-    used_enum_names: set[str] = set(display_to_enum.values())
+    used_enum_names: set[str] = {"NONE", *display_to_enum.values()}
 
     for name in find_unknown_sources(privacyguides_data):
         validate_source_name(name)

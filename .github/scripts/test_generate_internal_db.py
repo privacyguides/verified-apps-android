@@ -48,6 +48,14 @@ class ValidationTests(unittest.TestCase):
                 )
 
 
+class SourceEnumTests(unittest.TestCase):
+    def test_source_named_none_does_not_reuse_none(self):
+        display_to_enum = gen.build_display_to_enum(
+            [{"package": "a.b", "signature": [{"sources": [{"name": "None"}]}]}]
+        )
+        self.assertEqual(display_to_enum["None"], "NONE_1")
+
+
 class FormatEntryTests(unittest.TestCase):
     DISPLAY_TO_ENUM = {"GitHub": "GITHUB"}
 
