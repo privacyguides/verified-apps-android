@@ -36,60 +36,37 @@ jobs:
             exit 1
           fi
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-
-      - name: Check for Play App Bundle asset
-        id: asset
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.tag.outputs.tag }}
-          REPO: ${{ github.repository }}
-        run: |
-          AAB=$(gh release view "$TAG" --repo "$REPO" --json assets \
-            -q '.assets[].name' | grep -E '\-play\.aab$' | head -1 || true)
-          if [ -z "$AAB" ]; then
-            echo "No Play App Bundle on release ${TAG}; skipping Play upload."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "Found Play App Bundle: ${AAB}"
-            echo "asset=${AAB}" >> "$GITHUB_OUTPUT"
-            echo "skip=false" >> "$GITHUB_OUTPUT"
-          fi
+          echo "aab=VerifiedApps-${TAG}-play.aab" >> "$GITHUB_OUTPUT"
 
       - name: Checkout
-        if: steps.asset.outputs.skip != 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ steps.tag.outputs.tag }}
 
       - name: Install sops
-        if: steps.asset.outputs.skip != 'true'
         run: bash scripts/ci/install-sops.sh
 
       - name: Load Play secrets
-        if: steps.asset.outputs.skip != 'true'
         env:
           SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
         run: bash scripts/ci/sops-env.sh secrets/google-play.yaml PLAY_SERVICE_ACCOUNT_JSON
 
       - name: Set up Ruby & fastlane
-        if: steps.asset.outputs.skip != 'true'
         uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
         with:
           ruby-version: "3.3"
           bundler-cache: true
 
       - name: Download Play App Bundle from release
-        if: steps.asset.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.tag.outputs.tag }}
           REPO: ${{ github.repository }}
-          AAB: ${{ steps.asset.outputs.asset }}
+          AAB: ${{ steps.tag.outputs.aab }}
         run: gh release download "$TAG" --repo "$REPO" --pattern "$AAB" --dir .
 
       - name: Prepare Play service account
         id: secrets
-        if: steps.asset.outputs.skip != 'true'
         run: |
           umask 077
           JSON_PATH="${{ runner.temp }}/play-service-account.json"
@@ -100,7 +77,6 @@ jobs:
       # so re-running a tag after a partial failure isn't rejected by Play.
       - name: Compute version code
         id: vc
-        if: steps.asset.outputs.skip != 'true'
         run: |
           CODE=$(awk '
             /releaseVersionYear =/{ y=$NF }
@@ -117,15 +93,14 @@ jobs:
 
       # A draft on the beta track, so a human still confirms rollout.
       - name: Upload App Bundle to Google Play
-        if: steps.asset.outputs.skip != 'true'
         env:
           PLAY_JSON_KEY_FILE: ${{ steps.secrets.outputs.json }}
-          PLAY_AAB_PATH: ${{ steps.asset.outputs.asset }}
+          PLAY_AAB_PATH: ${{ steps.tag.outputs.aab }}
           PLAY_TRACK: beta
           PLAY_RELEASE_STATUS: draft
           PLAY_VERSION_CODE: ${{ steps.vc.outputs.code }}
         run: bundle exec fastlane internal
 
       - name: Remove decrypted Play secrets
-        if: always() && steps.asset.outputs.skip != 'true'
+        if: always()
         run: rm -f "${{ runner.temp }}/play-service-account.json"

@@ -4,8 +4,7 @@
 # Builds and signs the Google Play App Bundle for a tag. Called by release.yml,
 # which attests the bundle and attaches it to the GitHub release;
 # play-upload.yml uploads it to Play once the release is published.
-# Soft-skips when Play isn't configured. Play values are in
-# secrets/google-play.yaml (SOPS_AGE_KEY decrypts them).
+# Play values are in secrets/google-play.yaml (SOPS_AGE_KEY decrypts them).
 
 name: Build Google Play App Bundle
 
@@ -17,16 +16,13 @@ on:
         required: true
         type: string
     outputs:
-      configured:
-        description: "Whether Play secrets were present and the build ran."
-        value: ${{ jobs.play.outputs.configured }}
       asset_name:
-        description: "Filename of the produced -play.aab (empty if skipped)."
+        description: "Filename of the produced -play.aab."
         value: ${{ jobs.play.outputs.asset_name }}
     secrets:
       SOPS_AGE_KEY:
-        description: "age key for secrets/google-play.yaml. Optional: absent means soft-skip."
-        required: false
+        description: "age key for secrets/google-play.yaml."
+        required: true
 
 permissions:
   contents: read
@@ -43,7 +39,6 @@ jobs:
   play:
     runs-on: ubuntu-latest
     outputs:
-      configured: ${{ steps.cfg.outputs.configured }}
       asset_name: ${{ steps.aab.outputs.name }}
     steps:
       - name: Resolve tag
@@ -68,72 +63,21 @@ jobs:
       - name: Install sops
         run: bash scripts/ci/install-sops.sh
 
-      # Soft-skip gate when Play isn't configured: all values unpopulated means
-      # not configured, a partial set is a misconfiguration and fails here
-      # rather than mid-build. Pipes to grep for an exit code rather than
-      # capturing plaintext into a variable.
-      - name: Check Play configuration
-        id: cfg
-        env:
-          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
-        run: |
-          populated() {
-            # decryptable, non-empty, and not the CHANGEME placeholder
-            sops decrypt --extract "[\"$1\"]" \
-              secrets/google-play.yaml 2>/dev/null | grep -q . || return 1
-            ! sops decrypt --extract "[\"$1\"]" \
-              secrets/google-play.yaml 2>/dev/null | grep -qxF 'CHANGEME'
-          }
-          if [ -z "$SOPS_AGE_KEY" ] || [ ! -f secrets/google-play.yaml ]; then
-            echo "::warning::SOPS_AGE_KEY or secrets/google-play.yaml missing; skipping the Play build."
-            echo "configured=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          # A key that can't decrypt the file is an error, not "unconfigured".
-          if ! sops decrypt secrets/google-play.yaml > /dev/null 2>&1; then
-            echo "::error::Cannot decrypt secrets/google-play.yaml. Does SOPS_AGE_KEY match a recipient in .sops.yaml?"
-            exit 1
-          fi
-          KEYS="PLAY_UPLOAD_KEYSTORE_BASE64 PLAY_UPLOAD_KEYSTORE_PASSWORD \
-            PLAY_UPLOAD_KEY_ALIAS PLAY_UPLOAD_KEY_PASSWORD"
-          MISSING=""
-          PRESENT=0
-          for key in $KEYS; do
-            if populated "$key"; then
-              PRESENT=$((PRESENT + 1))
-            else
-              MISSING="${MISSING} ${key}"
-            fi
-          done
-          if [ "$PRESENT" -eq 0 ]; then
-            echo "::warning::secrets/google-play.yaml is unpopulated; skipping the Play build."
-            echo "configured=false" >> "$GITHUB_OUTPUT"
-          elif [ -n "$MISSING" ]; then
-            echo "::error::secrets/google-play.yaml is partially populated; missing:${MISSING}. Populate every key or none."
-            exit 1
-          else
-            echo "configured=true" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Set up JDK
-        if: steps.cfg.outputs.configured == 'true'
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: 17
 
       - name: Set up Android SDK
-        if: steps.cfg.outputs.configured == 'true'
         uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
 
       - name: Set up Gradle
-        if: steps.cfg.outputs.configured == 'true'
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
           validate-wrappers: true
 
       - name: Load Play secrets
-        if: steps.cfg.outputs.configured == 'true'
         env:
           SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
         run: |
@@ -145,7 +89,6 @@ jobs:
 
       - name: Prepare Play upload keystore
         id: secrets
-        if: steps.cfg.outputs.configured == 'true'
         run: |
           if [ -z "$PLAY_UPLOAD_KEYSTORE_BASE64" ]; then
             echo "::error::Missing PLAY_UPLOAD_KEYSTORE_BASE64 in secrets/google-play.yaml."
@@ -157,7 +100,6 @@ jobs:
           echo "keystore=${KEYSTORE_PATH}" >> "$GITHUB_OUTPUT"
 
       - name: Build Play App Bundle
-        if: steps.cfg.outputs.configured == 'true'
         env:
           PLAY_UPLOAD_KEYSTORE_PATH: ${{ steps.secrets.outputs.keystore }}
         # SOURCE_DATE_EPOCH pinned to the tag commit for reproducible builds.
@@ -167,7 +109,6 @@ jobs:
 
       - name: Package Play App Bundle
         id: aab
-        if: steps.cfg.outputs.configured == 'true'
         env:
           TAG: ${{ steps.tag.outputs.tag }}
         run: |
@@ -206,7 +147,6 @@ jobs:
         run: rm -f "${{ runner.temp }}/play-upload.keystore"
 
       - name: Upload Play App Bundle artifact
-        if: steps.cfg.outputs.configured == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: built-play-aab
