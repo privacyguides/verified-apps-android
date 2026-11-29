@@ -100,6 +100,7 @@ jobs:
             ./gradlew :app:assembleRelease --rerun-tasks
 
       - name: Compare APKs
+        shell: bash
         run: |
           ORIGINAL=$(ls /tmp/original/*.apk 2>/dev/null || true)
           REBUILT=$(ls app/build/outputs/apk/release/*.apk 2>/dev/null || true)
@@ -109,8 +110,6 @@ jobs:
             echo "Missing original or rebuilt APK" >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
-          RESULT=$(python3 .github/scripts/compare_apks.py "$ORIGINAL" "$REBUILT")
-          echo "$RESULT"
           {
             echo "## Verify Result"
             echo ""
@@ -120,11 +119,10 @@ jobs:
             echo "**Rebuilt:**  $(basename "$REBUILT") ($(stat --format=%s "$REBUILT") bytes)"
             echo ""
             echo '```'
-            echo "$RESULT"
-            echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-          if echo "$RESULT" | grep -q "All non-signature files match"; then
-            echo "### ✅ Reproducible — all non-signature files match!" >> "$GITHUB_STEP_SUMMARY"
+          if python3 .github/scripts/compare_apks.py "$ORIGINAL" "$REBUILT" | tee -a "$GITHUB_STEP_SUMMARY"; then
+            printf '%s\n' '```' "### ✅ Reproducible — all non-signature files match!" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "### ❌ NOT reproducible — files differ" >> "$GITHUB_STEP_SUMMARY"
+            printf '%s\n' '```' "### ❌ NOT reproducible — files differ" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
           fi
