@@ -144,10 +144,17 @@ android {
     // variant for emulator preview — staging is minified and carries a merged
     // baseline profile whose .dm install fails on many emulators
     // (INSTALL_BASELINE_PROFILE_FAILED).
+    // Otherwise debug + staging get the red debug icon; it is an else because both overlays define ic_launcher_background.
     if (playBuild) {
         listOf("debug", "staging", "release").forEach { name ->
             sourceSets.getByName(name) {
                 res.srcDir("src/play/res")
+            }
+        }
+    } else {
+        listOf("debug", "staging").forEach { name ->
+            sourceSets.getByName(name) {
+                res.srcDir("src/debugIcon/res")
             }
         }
     }

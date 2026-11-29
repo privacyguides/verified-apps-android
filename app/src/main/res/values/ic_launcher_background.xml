@@ -5,4 +5,5 @@ SPDX-License-Identifier: MIT
 -->
 <resources>
     <color name="ic_launcher_background">#DCFFF0</color>
+    <color name="ic_launcher_accent">#00CEA4</color>
 </resources>

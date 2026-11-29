@@ -15,7 +15,7 @@ SPDX-License-Identifier: MIT
         android:translateX="25.84992"
         android:translateY="80.97716">
         <path
-            android:fillColor="#00CEA4"
+            android:fillColor="@color/ic_launcher_accent"
             android:pathData="M254.69-28v-351.61L119.23-599l180.69-293h360.16l180.69 293-135.46 219.39V-28L480-104.92 254.69-28Z" />
         <path
             android:fillColor="#28323E"
