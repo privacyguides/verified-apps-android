@@ -15,15 +15,15 @@ This is a fork of AppVerifier (https://github.com/soupslurpr/AppVerifier), but m
 
 <b>App verifications & reliability</b>
 
-Please note that <b>mismatch</b> results may not always indicate an illegitimate app. For example, if we only have the F-Droid version of an app in our database, and you downloaded the app from Google Play where Google signed it with their own certificate, then your app would not match our database and will be flagged.
+Please note that a warning or a <b>mismatch</b> may not always indicate an illegitimate app. Verified Apps also checks where each app was installed from, because many apps are signed with a different certificate depending on where you get them. For example, if we only have the F-Droid version of an app in our database, and you downloaded the app from Google Play where Google signed it with their own certificate, then your app would not match our database and will be flagged with a yellow warning. A red mismatch means your app doesn't match our entry from the source you installed it from. That is a stronger signal, but it can also mean that your app or our database is outdated. A green info icon means your app matches one of our entries, but not one from the source you installed it from.
 
-When you find a mismatch, we <b>always</b> recommend submitting that app information to our issue tracker, you will be prompted to do so within the app. We will work to verify the legitimacy of your submission. If the app you have is indeed legitimate, we will include it in the next app release. If the app you have is illegitimate, we will inform you in the submitted issue.
+When you find a warning or a mismatch, we <b>always</b> recommend submitting that app information to our issue tracker, you will be prompted to do so within the app. We will work to verify the legitimacy of your submission. If the app you have is indeed legitimate, we will include it in the next app release. If the app you have is illegitimate, we will inform you in the submitted issue.
 
 <b>What this app is good for</b>
 
 1. <b>Contributing to Privacy Guides' crowdsourced database (https://github.com/privacyguides/verified-apps/) of developer signing certificates.</b>
 
-   If an app on your device is listed as unknown or a mismatch in this app, you will be shown a button to make a submission to our issue tracker, and it will automatically fill out the submission form to make the process as easy as possible for you. You will still need an account with our issue tracker to make a submission.
+   If an app on your device is listed as unknown, a warning, or a mismatch in this app, you will be shown a button to make a submission to our issue tracker, and it will automatically fill out the submission form to make the process as easy as possible for you. You will still need an account with our issue tracker to make a submission.
   
 2. <b>Comparing your installed apps to Privacy Guides' database without needing to trust any additional parties/developers.</b>
   

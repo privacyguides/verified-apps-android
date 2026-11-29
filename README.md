@@ -97,15 +97,23 @@ This is a fork of [AppVerifier](https://github.com/soupslurpr/AppVerifier), but 
 > [!IMPORTANT]
 > We maintain and release this app and our dataset in good faith and on a best-effort basis. We are not committing to perfect security, immediate bug fixes, or comprehensive app coverage in our dataset. As always with security tools like this, you must consider your own threat model and plan accordingly. We cannot advise you personally on the appropriate security measures for your specific situation. Your use of this app is at your own risk, and you may not hold any contributors liable for any adverse events which may occur.
 
-Please note that **mismatch** results may not always indicate an illegitimate app. For example, if we only have the F-Droid version of an app in our database, and you downloaded the app from Google Play where Google signed it with their own certificate, then your app would not match our database and will be flagged.
+Verified Apps checks two things about each app: its signing fingerprint, and where the app was installed from (Google Play, F-Droid, Accrescent, or a directly downloaded APK file) when Android can tell us. Many apps are signed with a different certificate depending on where you get them, so you will see one of these results:
 
-When you find a mismatch, we **always** recommend submitting that app information to our issue tracker, you will be prompted to do so within the app. We will work to verify the legitimacy of your submission. If the app you have is indeed legitimate, we will include it in the next app release. If the app you have is illegitimate, we will inform you in the submitted issue.
+- **Verified in database** (green check): the fingerprint matches one of our entries. The check becomes a badge when one of the matching sources is a verified domain.
+- **Verified from another source** (green info icon): the fingerprint matches one of our entries, but not one from the source you installed the app from.
+- **Not in database** (gray question mark): we don't have a record of this app yet.
+- **Install source not in database** (yellow warning): the fingerprint doesn't match any of our entries, but none of them are known to be from the source you installed the app from.
+- **Fingerprint mismatch** (red): the fingerprint doesn't match our entry for the source you installed the app from.
+
+Please note that a warning or a **mismatch** may not always indicate an illegitimate app. For example, if we only have the F-Droid version of an app in our database, and you downloaded the app from Google Play where Google signed it with their own certificate, then your app will probably not match our database and will be flagged with the yellow warning. A red mismatch is a stronger signal, because we *do* have an entry from the source you used that's different from your app, but it can also mean that your app or our database is outdated. Detecting where an app came from is also best-effort: when Android can't tell us, we treat the source as unknown.
+
+When you find a warning or a mismatch, we **always** recommend submitting that app information to our issue tracker, you will be prompted to do so within the app. We will work to verify the legitimacy of your submission. If the app you have is indeed legitimate, we will include it in the next app release. If the app you have is illegitimate, we will inform you in the submitted issue.
 
 ### What this app is good for
 
 1. **Contributing to Privacy Guides' [crowdsourced database](https://github.com/privacyguides/verified-apps/) of developer signing certificates.**
 
-   If an app on your device is listed as unknown or a mismatch in this app, you will be shown a button to make a submission to our issue tracker, and it will automatically fill out the submission form to make the process as easy as possible for you. You will still need an account with our issue tracker to make a submission.
+   If an app on your device is listed as unknown, a warning, or a mismatch in this app, you will be shown a button to make a submission to our issue tracker, and it will automatically fill out the submission form to make the process as easy as possible for you. You will still need an account with our issue tracker to make a submission.
   
 2. **Comparing your installed apps to Privacy Guides' database without needing to trust any additional parties/developers.**
   
