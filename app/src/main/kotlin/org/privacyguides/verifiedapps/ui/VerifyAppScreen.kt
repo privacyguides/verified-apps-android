@@ -75,6 +75,7 @@ import org.privacyguides.verifiedapps.data.Hashes
 import org.privacyguides.verifiedapps.data.InternalDatabaseInfo
 import org.privacyguides.verifiedapps.data.InternalDatabaseStatus
 import org.privacyguides.verifiedapps.codeberg.CodebergAppSubmission
+import org.privacyguides.verifiedapps.github.AppInstallSource
 import org.privacyguides.verifiedapps.github.GitHubAppSubmission
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -258,9 +259,9 @@ fun VerifyAppScreen(
                 }
             }
 
-            if (databaseStatus == InternalDatabaseStatus.MATCH ||
-                databaseStatus == InternalDatabaseStatus.MATCH_OTHER_SOURCE
-            ) {
+            if (databaseStatus != InternalDatabaseStatus.NOT_FOUND) {
+                val isMatch = databaseStatus == InternalDatabaseStatus.MATCH ||
+                    databaseStatus == InternalDatabaseStatus.MATCH_OTHER_SOURCE
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = MaterialTheme.shapes.large,
@@ -278,35 +279,57 @@ fun VerifyAppScreen(
                             text = stringResource(databaseStatus.infoRes()),
                             style = MaterialTheme.typography.bodyMedium,
                         )
-                        Text(
-                            text = stringResource(R.string.internal_database_sources_label),
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                        Column {
-                            internalDatabaseInfo.sources.forEach { source ->
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(
-                                        text = source.displayName,
-                                        style = MaterialTheme.typography.titleMedium,
-                                    )
-                                    if (source == Source.HTTPS_VERIFIED_DOMAIN ||
-                                        source == Source.DNS_VERIFIED_DOMAIN
-                                    ) {
-                                        Spacer(Modifier.width(4.dp))
-                                        Icon(
-                                            imageVector = Icons.Default.Verified,
-                                            contentDescription = null,
-                                            tint = MaterialTheme.colorScheme.primary,
-                                            modifier = Modifier.size(20.dp),
+                        internalDatabaseInfo.installSource?.let { installSource ->
+                            Text(
+                                text = stringResource(
+                                    R.string.detected_install_source,
+                                    if (installSource == AppInstallSource.APP_SOURCE_DEV_WEBSITE) {
+                                        stringResource(R.string.install_source_direct_download)
+                                    } else {
+                                        installSource
+                                    },
+                                ),
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                        }
+                        listOfNotNull(
+                            (R.string.internal_database_sources_label to internalDatabaseInfo.sources)
+                                .takeIf { isMatch },
+                            (R.string.internal_database_other_sources_label to internalDatabaseInfo.otherSources)
+                                .takeIf { internalDatabaseInfo.otherSources.isNotEmpty() },
+                        ).forEach { (labelRes, sources) ->
+                            Text(
+                                text = stringResource(labelRes),
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                            Column {
+                                sources.forEach { source ->
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text(
+                                            text = source.displayName,
+                                            style = MaterialTheme.typography.titleMedium,
                                         )
+                                        if (source == Source.HTTPS_VERIFIED_DOMAIN ||
+                                            source == Source.DNS_VERIFIED_DOMAIN
+                                        ) {
+                                            Spacer(Modifier.width(4.dp))
+                                            Icon(
+                                                imageVector = Icons.Default.Verified,
+                                                contentDescription = null,
+                                                tint = MaterialTheme.colorScheme.primary,
+                                                modifier = Modifier.size(20.dp),
+                                            )
+                                        }
                                     }
                                 }
                             }
                         }
-                        Text(
-                            text = stringResource(R.string.internal_database_sources_explanation),
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
+                        if (isMatch) {
+                            Text(
+                                text = stringResource(R.string.internal_database_sources_explanation),
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                        }
                     }
                 }
             }

@@ -77,6 +77,9 @@ SPDX-License-Identifier: ISC AND MIT
     <string name="apk_failed_to_parse_title">APK failed to parse</string>
     <string name="apk_failed_to_parse_message">Make sure you provided a valid APK file.</string>
     <string name="internal_database_sources_label">The matched database entry for this app is from the following sources:</string>
+    <string name="internal_database_other_sources_label">Database entries for this app that do not match its fingerprint are from the following sources:</string>
+    <string name="detected_install_source">Detected install source: %1$s</string>
+    <string name="install_source_direct_download">Direct download (APK file)</string>
     <string name="internal_database_sources_explanation">This information can be useful if you distrust a specific source and want to make sure the app isn\'t from them.</string>
     <string name="visit_privacy_guides_setting_name">Visit Privacy Guides</string>
     <string name="visit_privacy_guides_setting_description">Learn more at privacyguides.org in your web browser</string>
