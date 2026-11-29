@@ -120,12 +120,7 @@ fun AppVerifierApp(
     LifecycleEventEffect(Lifecycle.Event.ON_START) {
         if (!stopped) return@LifecycleEventEffect
         stopped = false
-        appListViewModel.refresh(
-            showSystemApps = showSystemApps,
-            selfPackageName = context.packageName,
-            getHashesFromPackageInfo = verifyAppViewModel::getHashesFromPackageInfo,
-            getInternalDatabaseInfoFromVerificationInfo = verifyAppViewModel::getInternalDatabaseInfoFromVerificationInfo,
-        )
+        appListViewModel.refresh(showSystemApps)
         // The app may have been updated or removed meanwhile.
         if (currentRoute == AppVerifierScreens.VerifyApp.name && !verifyAppUiState.value.isApkFile) {
             navController.popBackStack(AppVerifierScreens.MainTabs.name, inclusive = false)
@@ -262,10 +257,6 @@ fun AppVerifierApp(
                     onQueryChange = { searchQuery = it },
                     onSearch = { },
                     onSearchActiveChange = { appListSearchActive = it },
-                    getHashesFromPackageInfo = { verifyAppViewModel.getHashesFromPackageInfo(it) },
-                    getInternalDatabaseInfoFromVerificationInfo = {
-                        verifyAppViewModel.getInternalDatabaseInfoFromVerificationInfo(it)
-                    },
                     showSystemApps = showSystemApps,
                     appListViewModel = appListViewModel,
                     onOpenApkFile = {

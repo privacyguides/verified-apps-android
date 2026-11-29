@@ -5,7 +5,6 @@
 package org.privacyguides.verifiedapps.ui
 
 import android.graphics.drawable.Drawable
-import android.content.pm.PackageInfo
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
@@ -13,7 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import org.privacyguides.verifiedapps.data.Hashes
 import org.privacyguides.verifiedapps.data.InternalDatabaseInfo
-import org.privacyguides.verifiedapps.data.VerificationInfo
 import org.privacyguides.verifiedapps.preferences.PreferencesViewModel
 
 enum class BottomNavPage {
@@ -42,8 +40,6 @@ fun MainTabsScreen(
     onQueryChange: (query: String) -> Unit,
     onSearch: (query: String) -> Unit,
     onSearchActiveChange: (active: Boolean) -> Unit,
-    getHashesFromPackageInfo: (packageInfo: PackageInfo) -> Hashes,
-    getInternalDatabaseInfoFromVerificationInfo: (verification: VerificationInfo) -> InternalDatabaseInfo,
     showSystemApps: Boolean,
     appListViewModel: AppListViewModel,
     onOpenApkFile: () -> Unit,
@@ -75,8 +71,6 @@ fun MainTabsScreen(
                 onQueryChange = onQueryChange,
                 onSearch = onSearch,
                 onSearchActiveChange = onSearchActiveChange,
-                getHashesFromPackageInfo = getHashesFromPackageInfo,
-                getInternalDatabaseInfoFromVerificationInfo = getInternalDatabaseInfoFromVerificationInfo,
                 showSystemApps = showSystemApps,
                 appListViewModel = appListViewModel,
             )

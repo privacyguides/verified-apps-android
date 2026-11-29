@@ -70,30 +70,6 @@ class VerifyAppViewModel(application: Application) : AndroidViewModel(applicatio
         _uiState.update { it.copy(icon = icon) }
     }
 
-    fun getHashesFromPackageInfo(packageInfo: PackageInfo): Hashes {
-        val signingInfo = packageInfo.signingInfo
-            ?: throw IllegalStateException(
-                "PackageInfo.signingInfo is null for package ${packageInfo.packageName}"
-            )
-        val hasMultipleSigners = signingInfo.hasMultipleSigners()
-
-        // For multiple signers, every current signer must be present; otherwise the
-        // full single-key rotation history is what identifies the app.
-        val signatures = if (hasMultipleSigners) {
-            signingInfo.apkContentsSigners
-        } else {
-            signingInfo.signingCertificateHistory
-        }.map { signature ->
-            MessageDigest.getInstance("SHA-256").digest(signature.toByteArray()).toUpperColonHex()
-        }
-
-        return Hashes(listOf(Source.NONE), signatures, hasMultipleSigners)
-    }
-
-    fun getInternalDatabaseInfoFromVerificationInfo(
-        verificationInfo: VerificationInfo,
-    ): InternalDatabaseInfo = internalDatabaseInfoFor(verificationInfo)
-
     fun setApkVerificationInfoAndInternalDatabaseStatusFromUri(
         contentResolver: ContentResolver,
         uri: Uri,
@@ -148,7 +124,7 @@ class VerifyAppViewModel(application: Application) : AndroidViewModel(applicatio
             applicationInfo.publicSourceDir = tempFile.path
 
             val packageName = packageInfo.packageName
-            val hashes = getHashesFromPackageInfo(packageInfo)
+            val hashes = packageInfo.signingHashes()
 
             return VerifyAppUiState(
                 name = packageManager.getApplicationLabel(applicationInfo).toString(),
@@ -157,7 +133,7 @@ class VerifyAppViewModel(application: Application) : AndroidViewModel(applicatio
                 icon = packageManager.getApplicationIcon(applicationInfo),
                 isSystemApp = packageManager.isInstalledSystemPackage(packageName),
                 isApkFile = true,
-                internalDatabaseInfo = getInternalDatabaseInfoFromVerificationInfo(
+                internalDatabaseInfo = internalDatabaseInfoFor(
                     // An APK file is a direct download wherever it is opened from.
                     VerificationInfo(
                         packageName,
@@ -176,6 +152,25 @@ class VerifyAppViewModel(application: Application) : AndroidViewModel(applicatio
 /** Format a digest as upper-case, colon-separated hex (the fingerprint form users compare). */
 internal fun ByteArray.toUpperColonHex(): String =
     joinToString(":") { "%02x".format(it) }.uppercase()
+
+/** The app's signing fingerprints, as the database records them. */
+internal fun PackageInfo.signingHashes(): Hashes {
+    val signingInfo = signingInfo
+        ?: throw IllegalStateException("PackageInfo.signingInfo is null for package $packageName")
+    val hasMultipleSigners = signingInfo.hasMultipleSigners()
+
+    // For multiple signers, every current signer must be present; otherwise the
+    // full single-key rotation history is what identifies the app.
+    val signatures = if (hasMultipleSigners) {
+        signingInfo.apkContentsSigners
+    } else {
+        signingInfo.signingCertificateHistory
+    }.map { signature ->
+        MessageDigest.getInstance("SHA-256").digest(signature.toByteArray()).toUpperColonHex()
+    }
+
+    return Hashes(listOf(Source.NONE), signatures, hasMultipleSigners)
+}
 
 /** Whether a current signer is the Android SDK debug certificate. */
 internal fun PackageInfo.isDebugSigned(): Boolean {

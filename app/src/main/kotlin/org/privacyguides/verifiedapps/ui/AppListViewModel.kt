@@ -17,9 +17,9 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.privacyguides.verifiedapps.data.Hashes
-import org.privacyguides.verifiedapps.data.InternalDatabaseInfo
 import org.privacyguides.verifiedapps.data.VerificationInfo
 import org.privacyguides.verifiedapps.github.AppInstallSource
+import org.privacyguides.verifiedapps.internalDatabaseInfoFor
 import org.privacyguides.verifiedapps.internalVerificationInfoDatabaseByPackage
 
 data class AppListUiState(
@@ -35,6 +35,7 @@ data class AppListUiState(
 class AppListViewModel(application: Application) : AndroidViewModel(application) {
 
     private val packageManager: PackageManager = application.packageManager
+    private val selfPackageName = application.packageName
 
     private val _uiState = MutableStateFlow(AppListUiState())
     val uiState: StateFlow<AppListUiState> = _uiState.asStateFlow()
@@ -42,11 +43,7 @@ class AppListViewModel(application: Application) : AndroidViewModel(application)
     private var userLoadStarted = false
     private var systemLoadStarted = false
 
-    fun ensureUserEntriesLoaded(
-        selfPackageName: String,
-        getHashesFromPackageInfo: (PackageInfo) -> Hashes,
-        getInternalDatabaseInfoFromVerificationInfo: (VerificationInfo) -> InternalDatabaseInfo,
-    ) {
+    fun ensureUserEntriesLoaded() {
         if (userLoadStarted) return
         userLoadStarted = true
         viewModelScope.launch {
@@ -57,12 +54,10 @@ class AppListViewModel(application: Application) : AndroidViewModel(application)
                     packages = installed.user,
                     packageManager = packageManager,
                     selfPackageName = selfPackageName,
-                    getHashesFromPackageInfo = getHashesFromPackageInfo,
-                    getInternalDatabaseInfoFromVerificationInfo = getInternalDatabaseInfoFromVerificationInfo,
                 )
             }
             val notInstalled = withContext(Dispatchers.Default) {
-                notInstalledEntries(installed, selfPackageName)
+                notInstalledEntries(installed)
             }
             _uiState.update {
                 it.copy(userEntries = entries, notInstalledEntries = notInstalled, isLoadingUser = false)
@@ -70,11 +65,7 @@ class AppListViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    fun ensureSystemEntriesLoaded(
-        selfPackageName: String,
-        getHashesFromPackageInfo: (PackageInfo) -> Hashes,
-        getInternalDatabaseInfoFromVerificationInfo: (VerificationInfo) -> InternalDatabaseInfo,
-    ) {
+    fun ensureSystemEntriesLoaded() {
         if (systemLoadStarted) return
         systemLoadStarted = true
         viewModelScope.launch {
@@ -84,8 +75,6 @@ class AppListViewModel(application: Application) : AndroidViewModel(application)
                     packages = queryInstalledPackages().system,
                     packageManager = packageManager,
                     selfPackageName = selfPackageName,
-                    getHashesFromPackageInfo = getHashesFromPackageInfo,
-                    getInternalDatabaseInfoFromVerificationInfo = getInternalDatabaseInfoFromVerificationInfo,
                 )
             }
             _uiState.update { it.copy(systemEntries = entries, isLoadingSystem = false) }
@@ -97,12 +86,7 @@ class AppListViewModel(application: Application) : AndroidViewModel(application)
      * installed (or removed) apps show up without restarting the app. The user list is always
      * refreshed; the system list is only refreshed when it is being shown.
      */
-    fun refresh(
-        showSystemApps: Boolean,
-        selfPackageName: String,
-        getHashesFromPackageInfo: (PackageInfo) -> Hashes,
-        getInternalDatabaseInfoFromVerificationInfo: (VerificationInfo) -> InternalDatabaseInfo,
-    ) {
+    fun refresh(showSystemApps: Boolean) {
         // A list that was never shown loads fresh, with its normal loading indicator, when it is.
         if (!userLoadStarted || _uiState.value.isRefreshing) return
         // Mark the system list as loaded so its one-shot loader doesn't race the refreshed data.
@@ -115,8 +99,6 @@ class AppListViewModel(application: Application) : AndroidViewModel(application)
                     packages = installed.user,
                     packageManager = packageManager,
                     selfPackageName = selfPackageName,
-                    getHashesFromPackageInfo = getHashesFromPackageInfo,
-                    getInternalDatabaseInfoFromVerificationInfo = getInternalDatabaseInfoFromVerificationInfo,
                 )
             }
             val systemEntries = if (showSystemApps) {
@@ -125,15 +107,13 @@ class AppListViewModel(application: Application) : AndroidViewModel(application)
                         packages = installed.system,
                         packageManager = packageManager,
                         selfPackageName = selfPackageName,
-                        getHashesFromPackageInfo = getHashesFromPackageInfo,
-                        getInternalDatabaseInfoFromVerificationInfo = getInternalDatabaseInfoFromVerificationInfo,
                     )
                 }
             } else {
                 null
             }
             val notInstalled = withContext(Dispatchers.Default) {
-                notInstalledEntries(installed, selfPackageName)
+                notInstalledEntries(installed)
             }
             _uiState.update { state ->
                 state.copy(
@@ -156,7 +136,7 @@ class AppListViewModel(application: Application) : AndroidViewModel(application)
         )
     }
 
-    private fun notInstalledEntries(installed: InstalledPackages, selfPackageName: String): List<AppListEntry> {
+    private fun notInstalledEntries(installed: InstalledPackages): List<AppListEntry> {
         val installedNames = (installed.user + installed.system).mapTo(HashSet()) { it.packageName }
         return internalVerificationInfoDatabaseByPackage.keys
             .filter { it !in installedNames && it != selfPackageName }
@@ -173,14 +153,12 @@ internal fun buildAppListEntries(
     packages: List<PackageInfo>,
     packageManager: PackageManager,
     selfPackageName: String,
-    getHashesFromPackageInfo: (PackageInfo) -> Hashes,
-    getInternalDatabaseInfoFromVerificationInfo: (verification: VerificationInfo) -> InternalDatabaseInfo,
 ): List<AppListEntry> = packages.mapNotNull { packageInfo ->
     if (packageInfo.packageName == selfPackageName) return@mapNotNull null
 
     val applicationInfo = packageInfo.applicationInfo ?: return@mapNotNull null
     val name = packageManager.getApplicationLabel(applicationInfo).toString()
-    val hashes = getHashesFromPackageInfo(packageInfo)
+    val hashes = packageInfo.signingHashes()
     val verificationInfo = VerificationInfo(
         packageInfo.packageName,
         hashes,
@@ -192,6 +170,6 @@ internal fun buildAppListEntries(
         name = name,
         packageName = packageInfo.packageName,
         hashes = hashes,
-        internalDatabaseInfo = getInternalDatabaseInfoFromVerificationInfo(verificationInfo),
+        internalDatabaseInfo = internalDatabaseInfoFor(verificationInfo),
     )
 }

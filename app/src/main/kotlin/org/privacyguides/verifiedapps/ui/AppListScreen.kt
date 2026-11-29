@@ -6,7 +6,6 @@
 
 package org.privacyguides.verifiedapps.ui
 
-import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
 import androidx.compose.foundation.Image
@@ -91,7 +90,6 @@ import kotlinx.coroutines.withContext
 import org.privacyguides.verifiedapps.R
 import org.privacyguides.verifiedapps.data.Hashes
 import org.privacyguides.verifiedapps.data.InternalDatabaseInfo
-import org.privacyguides.verifiedapps.data.VerificationInfo
 import org.privacyguides.verifiedapps.internalVerificationInfoDatabaseByPackage
 
 @Composable
@@ -112,8 +110,6 @@ fun AppListScreen(
     onQueryChange: (query: String) -> Unit,
     onSearch: (query: String) -> Unit,
     onSearchActiveChange: (active: Boolean) -> Unit,
-    getHashesFromPackageInfo: (packageInfo: PackageInfo) -> Hashes,
-    getInternalDatabaseInfoFromVerificationInfo: (verification: VerificationInfo) -> InternalDatabaseInfo,
     showSystemApps: Boolean,
     appListViewModel: AppListViewModel,
 ) {
@@ -167,38 +163,17 @@ fun AppListScreen(
             }
     }
 
-    val selfPackageName = context.packageName
-
-    LaunchedEffect(getHashesFromPackageInfo, getInternalDatabaseInfoFromVerificationInfo) {
-        appListViewModel.ensureUserEntriesLoaded(
-            selfPackageName = selfPackageName,
-            getHashesFromPackageInfo = getHashesFromPackageInfo,
-            getInternalDatabaseInfoFromVerificationInfo = getInternalDatabaseInfoFromVerificationInfo,
-        )
+    LaunchedEffect(Unit) {
+        appListViewModel.ensureUserEntriesLoaded()
     }
 
-    LaunchedEffect(
-        showSystemApps,
-        getHashesFromPackageInfo,
-        getInternalDatabaseInfoFromVerificationInfo,
-    ) {
+    LaunchedEffect(showSystemApps) {
         if (showSystemApps) {
-            appListViewModel.ensureSystemEntriesLoaded(
-                selfPackageName = selfPackageName,
-                getHashesFromPackageInfo = getHashesFromPackageInfo,
-                getInternalDatabaseInfoFromVerificationInfo = getInternalDatabaseInfoFromVerificationInfo,
-            )
+            appListViewModel.ensureSystemEntriesLoaded()
         }
     }
 
-    val onRefresh: () -> Unit = {
-        appListViewModel.refresh(
-            showSystemApps = showSystemApps,
-            selfPackageName = selfPackageName,
-            getHashesFromPackageInfo = getHashesFromPackageInfo,
-            getInternalDatabaseInfoFromVerificationInfo = getInternalDatabaseInfoFromVerificationInfo,
-        )
-    }
+    val onRefresh: () -> Unit = { appListViewModel.refresh(showSystemApps) }
 
     val userVisibleEntries = remember(
         appListUiState.userEntries,
