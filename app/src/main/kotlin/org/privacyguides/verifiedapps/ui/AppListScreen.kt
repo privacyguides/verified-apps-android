@@ -81,6 +81,8 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
@@ -298,6 +300,7 @@ fun AppListScreen(
                             ) {
                                 AppListSort.entries.forEach { option ->
                                     DropdownMenuItem(
+                                        modifier = Modifier.semantics { selected = sortOrder == option },
                                         text = { Text(appListSortLabel(option)) },
                                         onClick = {
                                             onSortOrdinalChange(option.ordinal)
