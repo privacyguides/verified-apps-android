@@ -75,19 +75,12 @@ jobs:
       # so re-running a tag after a partial failure isn't rejected by Play.
       - name: Compute version code
         id: vc
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        # release.yml fails any tag that differs from the Gradle version.
         run: |
-          CODE=$(awk '
-            /releaseVersionYear =/{ y=$NF }
-            /releaseVersionMonth =/{ m=$NF }
-            /releaseVersionPatch =/{ p=$NF; sub(/,.*/, "", p) }
-            END { if (y && m && p != "") printf "%d", y * 1000000 + m * 10000 + p }
-          ' app/build.gradle.kts)
-          if ! [[ "$CODE" =~ ^[0-9]+$ ]]; then
-            echo "::error::Could not derive versionCode from app/build.gradle.kts (got '${CODE}')."
-            exit 1
-          fi
-          echo "code=${CODE}" >> "$GITHUB_OUTPUT"
-          echo "versionCode ${CODE}"
+          IFS=. read -r YY MM PATCH <<<"$TAG"
+          echo "code=$((10#$YY * 1000000 + 10#$MM * 10000 + 10#$PATCH))" | tee -a "$GITHUB_OUTPUT"
 
       # A draft on the beta track, so a human still confirms rollout.
       - name: Upload App Bundle to Google Play
