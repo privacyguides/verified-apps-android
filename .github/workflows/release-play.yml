@@ -124,7 +124,6 @@ jobs:
             echo "::error::No App Bundle found at $AAB"
             exit 1
           fi
-          # Verify the bundle is signed before publishing.
           if ! jarsigner -verify "$AAB" 2>&1 | grep -q "jar verified"; then
             echo "::error::Play App Bundle is unsigned. Check the PLAY_UPLOAD_* values in secrets/google-play.yaml."
             exit 1

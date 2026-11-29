@@ -61,7 +61,8 @@ jobs:
         with:
           validate-wrappers: true
 
-      # exit 0 for same reason as semgrep
+      # Findings don't fail this step (ignoreFailures = true in app/build.gradle.kts),
+      # so the SARIF still uploads.
       - name: Run Detekt
         run: ./gradlew :app:detekt
 

@@ -1,8 +1,10 @@
 # SPDX-FileCopyrightText: 2026 Jonah Aragon
 # SPDX-License-Identifier: MIT
 
-# Builds a signed release APK and publishes it to a GitHub Release.
-# Signing material is in secrets/android-signing.yaml; SOPS_AGE_KEY decrypts it.
+# Builds and attests the signed release APK and the Google Play App Bundle for
+# a tag, then creates a draft GitHub release with them. A maintainer publishes
+# the draft. Signing material is in secrets/android-signing.yaml; SOPS_AGE_KEY
+# decrypts it.
 
 name: Build Release
 
