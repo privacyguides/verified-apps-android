@@ -309,8 +309,9 @@ fun VerifyAppScreen(
                                             text = source.displayName,
                                             style = MaterialTheme.typography.titleMedium,
                                         )
-                                        if (source == Source.HTTPS_VERIFIED_DOMAIN ||
-                                            source == Source.DNS_VERIFIED_DOMAIN
+                                        // A badge on a non-matching source would read as a verification.
+                                        if (labelRes == R.string.internal_database_sources_label &&
+                                            (source == Source.HTTPS_VERIFIED_DOMAIN || source == Source.DNS_VERIFIED_DOMAIN)
                                         ) {
                                             Spacer(Modifier.width(4.dp))
                                             Icon(
