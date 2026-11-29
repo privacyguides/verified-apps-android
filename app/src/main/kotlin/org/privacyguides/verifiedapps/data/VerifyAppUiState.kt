@@ -25,6 +25,7 @@ data class InternalDatabaseInfo(
     val sources: List<Source>,
     /** Sources of this package's entries whose fingerprints differ from the app's. */
     val otherSources: List<Source> = emptyList(),
+    val installSource: String? = null,
 )
 
 enum class InternalDatabaseStatus {
@@ -50,4 +51,9 @@ data class Hashes(
     }
 }
 
-data class VerificationInfo(val packageName: String, val hashes: Hashes)
+data class VerificationInfo(
+    val packageName: String,
+    val hashes: Hashes,
+    /** An `AppInstallSource.APP_SOURCE_*` value, null when unknown. */
+    val installSource: String? = null,
+)

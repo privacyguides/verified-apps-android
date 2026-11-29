@@ -19,6 +19,7 @@ import kotlinx.coroutines.withContext
 import org.privacyguides.verifiedapps.data.Hashes
 import org.privacyguides.verifiedapps.data.InternalDatabaseInfo
 import org.privacyguides.verifiedapps.data.VerificationInfo
+import org.privacyguides.verifiedapps.github.AppInstallSource
 
 data class AppListUiState(
     val userEntries: List<AppListEntry> = emptyList(),
@@ -164,7 +165,11 @@ internal fun buildAppListEntries(
     val applicationInfo = packageInfo.applicationInfo ?: return@mapNotNull null
     val name = packageManager.getApplicationLabel(applicationInfo).toString()
     val hashes = getHashesFromPackageInfo(packageInfo)
-    val verificationInfo = VerificationInfo(packageInfo.packageName, hashes)
+    val verificationInfo = VerificationInfo(
+        packageInfo.packageName,
+        hashes,
+        AppInstallSource.detectKnownAppSource(packageManager, packageInfo.packageName),
+    )
 
     AppListEntry(
         name = name,

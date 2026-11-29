@@ -18,6 +18,7 @@ import org.privacyguides.verifiedapps.data.Hashes
 import org.privacyguides.verifiedapps.data.InternalDatabaseInfo
 import org.privacyguides.verifiedapps.data.VerificationInfo
 import org.privacyguides.verifiedapps.data.VerifyAppUiState
+import org.privacyguides.verifiedapps.github.AppInstallSource
 import org.privacyguides.verifiedapps.internalDatabaseInfoFor
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -136,7 +137,10 @@ class VerifyAppViewModel(application: Application) : AndroidViewModel(applicatio
                     packageManager.getApplicationLabel(applicationInfo).toString(),
                     packageName,
                     hashes,
-                    getInternalDatabaseInfoFromVerificationInfo(VerificationInfo(packageName, hashes)),
+                    getInternalDatabaseInfoFromVerificationInfo(
+                        // An APK file is a direct download wherever it is opened from.
+                        VerificationInfo(packageName, hashes, AppInstallSource.APP_SOURCE_DEV_WEBSITE),
+                    ),
                     isSystemApp = packageManager.isInstalledSystemPackage(packageName),
                 )
                 setAppIcon(packageManager.getApplicationIcon(applicationInfo))

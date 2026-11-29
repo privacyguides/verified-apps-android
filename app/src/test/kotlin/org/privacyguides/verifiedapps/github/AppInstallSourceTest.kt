@@ -5,8 +5,10 @@ package org.privacyguides.verifiedapps.github
 
 import android.content.pm.PackageInstaller
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Assert.assertNull
 import org.junit.Test
+import org.privacyguides.verifiedapps.Source
 
 class AppInstallSourceTest {
 
@@ -102,5 +104,28 @@ class AppInstallSourceTest {
             AppInstallSource.APP_SOURCE_DEV_WEBSITE,
             AppInstallSource.knownAppSource(null, "org.mozilla.fenix", PackageInstaller.PACKAGE_SOURCE_UNSPECIFIED),
         )
+    }
+
+    @Test
+    fun fDroidDatabaseSourcesCoverEveryRepository() {
+        val sources = AppInstallSource.databaseSources(AppInstallSource.APP_SOURCE_F_DROID)
+        assertTrue(Source.FDROID in sources)
+        assertTrue(Source.FDROID_IZZYONDROID in sources)
+        assertTrue(Source.APP_FDROID_REPO in sources)
+        assertTrue(Source.entries.filter { it.name.startsWith("F_DROID_") }.all { it in sources })
+        assertTrue(Source.GOOGLE_PLAY_STORE !in sources)
+    }
+
+    @Test
+    fun directDownloadDatabaseSources() {
+        val expected = setOf(Source.DIRECT_APK_LINK, Source.WEBSITE, Source.GITHUB, Source.GITLAB, Source.CODEBERG)
+        assertEquals(expected, AppInstallSource.databaseSources(AppInstallSource.APP_SOURCE_DEV_WEBSITE))
+        assertEquals(expected, AppInstallSource.databaseSources(AppInstallSource.APP_SOURCE_GITHUB))
+    }
+
+    @Test
+    fun unknownInstallSourceHasNoDatabaseSources() {
+        assertEquals(emptySet<Source>(), AppInstallSource.databaseSources(null))
+        assertEquals(emptySet<Source>(), AppInstallSource.databaseSources(AppInstallSource.APP_SOURCE_OTHER))
     }
 }

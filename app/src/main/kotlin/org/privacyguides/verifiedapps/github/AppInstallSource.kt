@@ -6,6 +6,7 @@ package org.privacyguides.verifiedapps.github
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.os.Build
+import org.privacyguides.verifiedapps.Source
 
 /**
  * Maps Android install metadata to [app-submission.yml] `appSource` dropdown values.
@@ -114,6 +115,18 @@ object AppInstallSource {
     } catch (_: IllegalArgumentException) {
         // getInstallerPackageName throws this instead for a package that is not installed.
         Triple(null, null, PackageInstaller.PACKAGE_SOURCE_UNSPECIFIED)
+    }
+
+    /** The database sources an app from [appSource] may be listed under; empty when unknown. */
+    fun databaseSources(appSource: String?): Set<Source> = when (appSource) {
+        APP_SOURCE_GOOGLE_PLAY -> setOf(Source.GOOGLE_PLAY_STORE)
+        // F-Droid clients don't expose which repository an app came from.
+        APP_SOURCE_F_DROID -> Source.entries.filterTo(HashSet()) { "F-Droid" in it.displayName }
+        APP_SOURCE_ACCRESCENT -> setOf(Source.ACCRESCENT)
+        // Android can't say which site a sideloaded APK came from.
+        APP_SOURCE_GITHUB, APP_SOURCE_GITLAB, APP_SOURCE_CODEBERG, APP_SOURCE_DEV_WEBSITE ->
+            setOf(Source.DIRECT_APK_LINK, Source.WEBSITE, Source.GITHUB, Source.GITLAB, Source.CODEBERG)
+        else -> emptySet()
     }
 
     internal fun mapInstaller(installerPackage: String?): String? {

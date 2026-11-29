@@ -46,8 +46,14 @@ internal fun internalDatabaseInfoFor(
             InternalDatabaseStatus.MATCH,
             matching.flatMap { it.sources }.distinct(),
             otherSources,
+            verificationInfo.installSource,
         )
     } else {
-        InternalDatabaseInfo(InternalDatabaseStatus.NOMATCH, listOf(Source.NONE), otherSources)
+        InternalDatabaseInfo(
+            InternalDatabaseStatus.NOMATCH,
+            listOf(Source.NONE),
+            otherSources,
+            verificationInfo.installSource,
+        )
     }
 }
