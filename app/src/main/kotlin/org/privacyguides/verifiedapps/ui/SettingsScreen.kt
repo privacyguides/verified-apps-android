@@ -100,10 +100,7 @@ fun SettingsScreen(
                         value = preferencesUiState.dynamicColor,
                         enabled = dynamicColorAvailable,
                         onValueChange = {
-                            preferencesViewModel.setPreference(
-                                PreferencesUiState.Keys.DYNAMIC_COLOR,
-                                it,
-                            )
+                            preferencesViewModel.togglePreference(PreferencesUiState.Keys.DYNAMIC_COLOR)
                         },
                     ),
                     headlineContent = {
@@ -132,10 +129,7 @@ fun SettingsScreen(
                     modifier = Modifier.toggleable(
                         value = preferencesUiState.pitchBlackBackground,
                         onValueChange = {
-                            preferencesViewModel.setPreference(
-                                PreferencesUiState.Keys.PITCH_BLACK_BACKGROUND,
-                                it,
-                            )
+                            preferencesViewModel.togglePreference(PreferencesUiState.Keys.PITCH_BLACK_BACKGROUND)
                         },
                     ),
                     headlineContent = {
@@ -164,10 +158,7 @@ fun SettingsScreen(
                     modifier = Modifier.toggleable(
                         value = preferencesUiState.showSystemApps,
                         onValueChange = {
-                            preferencesViewModel.setPreference(
-                                PreferencesUiState.Keys.SHOW_SYSTEM_APPS,
-                                it,
-                            )
+                            preferencesViewModel.togglePreference(PreferencesUiState.Keys.SHOW_SYSTEM_APPS)
                         },
                     ),
                     headlineContent = { Text(stringResource(R.string.show_system_apps_setting_name)) },
@@ -183,10 +174,7 @@ fun SettingsScreen(
                     modifier = Modifier.toggleable(
                         value = preferencesUiState.showHasMultipleSigners,
                         onValueChange = {
-                            preferencesViewModel.setPreference(
-                                PreferencesUiState.Keys.SHOW_HAS_MULTIPLE_SIGNERS,
-                                it,
-                            )
+                            preferencesViewModel.togglePreference(PreferencesUiState.Keys.SHOW_HAS_MULTIPLE_SIGNERS)
                         },
                     ),
                     headlineContent = { Text(stringResource(R.string.show_hasmultiplesigners_setting_name)) },
@@ -202,10 +190,7 @@ fun SettingsScreen(
                     modifier = Modifier.toggleable(
                         value = preferencesUiState.showSharingTools,
                         onValueChange = {
-                            preferencesViewModel.setPreference(
-                                PreferencesUiState.Keys.SHOW_SHARING_TOOLS,
-                                it,
-                            )
+                            preferencesViewModel.togglePreference(PreferencesUiState.Keys.SHOW_SHARING_TOOLS)
                         },
                     ),
                     headlineContent = { Text(stringResource(R.string.show_sharing_tools_setting_name)) },
@@ -221,10 +206,7 @@ fun SettingsScreen(
                     modifier = Modifier.toggleable(
                         value = preferencesUiState.alwaysShowGitHubSubmit,
                         onValueChange = {
-                            preferencesViewModel.setPreference(
-                                PreferencesUiState.Keys.ALWAYS_SHOW_GITHUB_SUBMIT,
-                                it,
-                            )
+                            preferencesViewModel.togglePreference(PreferencesUiState.Keys.ALWAYS_SHOW_GITHUB_SUBMIT)
                         },
                     ),
                     headlineContent = { Text(stringResource(R.string.always_show_github_submit_setting_name)) },

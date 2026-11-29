@@ -47,6 +47,15 @@ class PreferencesViewModel(private val dataStore: DataStore<Preferences>) : View
         }
     }
 
+    /** Flips the stored value, so two quick taps on a switch always cancel out. */
+    fun togglePreference(key: Preferences.Key<Boolean>) {
+        viewModelScope.launch {
+            dataStore.edit { preferences ->
+                preferences[key] = !(preferences[key] ?: false)
+            }
+        }
+    }
+
     fun setPreference(key: Preferences.Key<Boolean>, value: Boolean) {
         viewModelScope.launch {
             dataStore.edit { preferences ->
