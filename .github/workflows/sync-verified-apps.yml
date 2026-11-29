@@ -35,17 +35,27 @@ jobs:
       - name: Replace internal database from data.yml
         run: python .github/scripts/generate_internal_db.py --data-yml "$RUNNER_TEMP/data.yml"
 
-      - name: Commit changes
+      - name: Check for database changes
+        id: changes
+        run: |
+          if git diff --quiet -- app/src/main/kotlin/org/privacyguides/verifiedapps/InternalVerificationInfoDatabase.kt; then
+            echo "No database changes to commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit database
+        if: steps.changes.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add app/src/main/kotlin/org/privacyguides/verifiedapps/InternalVerificationInfoDatabase.kt
-          if git diff --cached --quiet; then
-            echo "No database changes to commit."
-          else
-            git commit \
-              -m "Sync internal database from privacyguides/verified-apps" \
-              -m "Replace InternalVerificationInfoDatabase.kt with data from privacyguides/verified-apps main/data.yml (attestation-verified)." \
-              -m "Co-authored-by: Privacy Guides [bot] <github-bot@privacyguides.net>"
-            git push
-          fi
+          git commit \
+            -m "Sync internal database from privacyguides/verified-apps" \
+            -m "Replace InternalVerificationInfoDatabase.kt with data from privacyguides/verified-apps main/data.yml (attestation-verified)." \
+            -m "Co-authored-by: Privacy Guides [bot] <github-bot@privacyguides.net>"
+
+      - name: Push
+        if: steps.changes.outputs.changed == 'true'
+        run: git push
