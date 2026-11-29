@@ -255,7 +255,7 @@ fun VerifyAppScreen(
                 ) -> true
                 else -> !isSystemApp && databaseStatus == InternalDatabaseStatus.NOT_FOUND
             }
-            if (databaseStatus != null) Card(
+            if (internalDatabaseInfo != null && databaseStatus != null) Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = MaterialTheme.shapes.large,
                 colors = CardDefaults.cardColors(
@@ -274,7 +274,7 @@ fun VerifyAppScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(
-                            imageVector = databaseStatus.statusIcon(),
+                            imageVector = internalDatabaseInfo.statusIcon(),
                             contentDescription = stringResource(databaseStatus.labelRes()),
                             tint = databaseStatus.contentColor(),
                             modifier = Modifier.size(24.dp),
