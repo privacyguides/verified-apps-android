@@ -108,7 +108,6 @@ fun AppListScreen(
         isSystemApp: Boolean,
     ) -> Unit,
     onQueryChange: (query: String) -> Unit,
-    onSearch: (query: String) -> Unit,
     onSearchActiveChange: (active: Boolean) -> Unit,
     showSystemApps: Boolean,
     appListViewModel: AppListViewModel,
@@ -130,7 +129,6 @@ fun AppListScreen(
 
     fun closeSearch() {
         onQueryChange("")
-        onSearch("")
         searchFieldVisible = false
     }
 
@@ -227,10 +225,7 @@ fun AppListScreen(
                         SearchBarDefaults.InputField(
                             query = searchQuery,
                             onQueryChange = onQueryChange,
-                            onSearch = { query ->
-                                onSearch(query)
-                                searchFieldVisible = false
-                            },
+                            onSearch = { searchFieldVisible = false },
                             expanded = true,
                             onExpandedChange = { expanded ->
                                 if (!expanded) {

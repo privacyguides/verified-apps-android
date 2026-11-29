@@ -254,7 +254,6 @@ fun AppVerifierApp(
                         navController.navigate(AppVerifierScreens.VerifyApp.name)
                     },
                     onQueryChange = { searchQuery = it },
-                    onSearch = { },
                     onSearchActiveChange = { appListSearchActive = it },
                     showSystemApps = showSystemApps,
                     appListViewModel = appListViewModel,
