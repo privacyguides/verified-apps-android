@@ -279,7 +279,9 @@ fun AppVerifierApp(
             }
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.VerifyApp) {
                 // Opened by Share or "Open with", this screen is the whole back stack: go to the tabs instead.
-                val navigateUpOrToTabs: () -> Unit = {
+                val navigateUpOrToTabs = fun() {
+                    // A second tap lands during the exit animation, when the screen below is already current.
+                    if (navController.currentDestination?.route != AppVerifierScreens.VerifyApp.name) return
                     if (navController.previousBackStackEntry != null) {
                         navController.navigateUp()
                     } else {
