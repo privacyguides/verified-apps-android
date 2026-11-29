@@ -1,4 +1,4 @@
 The app list now checks where each app was installed from, with new indicators: A mismatch is red when your app doesn't match our entry from that source, and yellow when we have no entry from it. A green info icon marks a match from a different source.
 Adds a "Not installed" filter to browse every app in our database.
 Each app now shows which sources it matches. The Verify App screen shows the detected install source and every database entry, each with a link to its submission.
-Database update. Thankfully this one is substantial, with over 1,000 apps added!
+Database update.
