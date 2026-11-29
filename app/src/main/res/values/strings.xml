@@ -9,7 +9,6 @@ SPDX-License-Identifier: ISC AND MIT
     <string name="app_header">Verified Apps\nby Privacy Guides</string>
     <string name="startup_tagline">Check installed apps against crowdsourced signing fingerprints.</string>
     <string name="open_app_list">Open App List</string>
-    <string name="startup_verify_apk">Verify APK file</string>
     <string name="settings">Settings</string>
     <string name="view_source_code_setting_name">Source code</string>
     <string name="view_source_code_setting_description">View this app\'s source code on the GitHub website in your web browser</string>
@@ -90,7 +89,6 @@ SPDX-License-Identifier: ISC AND MIT
     <string name="install_source_unknown">Unknown</string>
     <string name="visit_privacy_guides_setting_name">Visit Privacy Guides</string>
     <string name="visit_privacy_guides_setting_description">Learn more at privacyguides.org in your web browser</string>
-    <string name="donation">Donation</string>
     <string name="donation_setting_name">Donation</string>
     <string name="donation_setting_description">Help Privacy Guides by making a donation in your web browser to support our non-profit mission</string>
     <string name="database_setting_name">Database</string>
