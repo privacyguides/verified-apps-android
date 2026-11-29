@@ -87,6 +87,19 @@ jobs:
             PLAY_UPLOAD_KEY_ALIAS \
             PLAY_UPLOAD_KEY_PASSWORD
 
+      # play-upload.yml reads this key only after the immutable release is
+      # public, so a bad key must fail the tag build here.
+      - name: Check Play service account key
+        shell: bash
+        env:
+          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
+        run: |
+          if ! sops decrypt --extract '["PLAY_SERVICE_ACCOUNT_JSON"]' secrets/google-play.yaml \
+            | jq -e '.type == "service_account" and (.private_key | length > 0)' > /dev/null; then
+            echo "::error::PLAY_SERVICE_ACCOUNT_JSON in secrets/google-play.yaml is not a service account key."
+            exit 1
+          fi
+
       - name: Prepare Play upload keystore
         id: secrets
         run: |
