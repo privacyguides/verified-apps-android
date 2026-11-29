@@ -149,7 +149,7 @@ class AppListViewModel(application: Application) : AndroidViewModel(application)
     private fun queryInstalledPackages(): InstalledPackages {
         val systemPackageNames = packageManager.getInstalledPackages(PackageManager.MATCH_SYSTEM_ONLY)
             .mapTo(HashSet()) { it.packageName }
-        val allPackages = packageManager.getInstalledPackages(0)
+        val allPackages = packageManager.getInstalledPackages(PackageManager.GET_SIGNING_CERTIFICATES)
         return InstalledPackages(
             user = allPackages.filter { it.packageName !in systemPackageNames },
             system = allPackages.filter { it.packageName in systemPackageNames },
@@ -175,13 +175,9 @@ internal fun buildAppListEntries(
     selfPackageName: String,
     getHashesFromPackageInfo: (PackageInfo) -> Hashes,
     getInternalDatabaseInfoFromVerificationInfo: (verification: VerificationInfo) -> InternalDatabaseInfo,
-): List<AppListEntry> = packages.mapNotNull { installedPackage ->
-    if (installedPackage.packageName == selfPackageName) return@mapNotNull null
+): List<AppListEntry> = packages.mapNotNull { packageInfo ->
+    if (packageInfo.packageName == selfPackageName) return@mapNotNull null
 
-    val packageInfo = packageManager.getPackageInfo(
-        installedPackage.packageName,
-        PackageManager.GET_SIGNING_CERTIFICATES,
-    )
     val applicationInfo = packageInfo.applicationInfo ?: return@mapNotNull null
     val name = packageManager.getApplicationLabel(applicationInfo).toString()
     val hashes = getHashesFromPackageInfo(packageInfo)
