@@ -7,8 +7,8 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Report
 import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
@@ -44,7 +44,7 @@ fun InternalDatabaseStatus.infoRes(): Int = when (this) {
 fun InternalDatabaseStatus.statusIcon(): ImageVector = when (this) {
     InternalDatabaseStatus.MATCH -> Icons.Default.CheckCircle
     InternalDatabaseStatus.MATCH_OTHER_SOURCE -> Icons.Default.Info
-    InternalDatabaseStatus.NOMATCH -> Icons.Default.Error
+    InternalDatabaseStatus.NOMATCH -> Icons.Default.Report
     InternalDatabaseStatus.NOMATCH_OTHER_SOURCE -> Icons.Default.Warning
     InternalDatabaseStatus.NOT_FOUND -> Icons.AutoMirrored.Filled.HelpOutline
 }
