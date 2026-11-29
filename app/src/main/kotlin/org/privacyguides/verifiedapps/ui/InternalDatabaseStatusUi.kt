@@ -8,8 +8,9 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.PublishedWithChanges
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Report
+import androidx.compose.material.icons.filled.Update
 import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
@@ -49,9 +50,8 @@ fun InternalDatabaseStatus.statusIcon(): ImageVector = when (this) {
     InternalDatabaseStatus.NOMATCH_OTHER_SOURCE -> Icons.Default.Warning
     InternalDatabaseStatus.NOT_FOUND -> Icons.AutoMirrored.Filled.HelpOutline
     InternalDatabaseStatus.DEBUG_SIGNED -> ImageVector.vectorResource(R.drawable.ic_settings_alert)
-    InternalDatabaseStatus.KEY_NEWER,
-    InternalDatabaseStatus.KEY_OLDER,
-    -> Icons.Default.PublishedWithChanges
+    InternalDatabaseStatus.KEY_NEWER -> Icons.Default.Update
+    InternalDatabaseStatus.KEY_OLDER -> Icons.Default.History
 }
 
 @Composable
