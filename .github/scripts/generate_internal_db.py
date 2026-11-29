@@ -63,6 +63,9 @@ S20 = "                    "
 # size; chunk by size if entries ever average more than ~600 B.
 CHUNK_SIZE = 100
 
+# Stops a broken upstream data.yml from wiping most of the database in one sync.
+MIN_KEPT_SHARE = 0.9
+
 
 def validate_package(package: str) -> None:
     if not PACKAGE_RE.fullmatch(package):
@@ -290,10 +293,11 @@ def check_schema(raw) -> None:
 def check_shrink(old_text: str, new_text: str) -> None:
     old_count = len(ENTRY_RE.findall(old_text))
     new_count = len(ENTRY_RE.findall(new_text))
-    if new_count < old_count * 0.9:
+    if new_count < old_count * MIN_KEPT_SHARE:
         raise ValueError(
             f"Refusing to shrink the database from {old_count} to {new_count} entries. "
-            "If upstream really removed them, run this script locally and commit the result."
+            "If upstream really removed them, lower MIN_KEPT_SHARE in "
+            "generate_internal_db.py for one sync, then put it back."
         )
 
 
