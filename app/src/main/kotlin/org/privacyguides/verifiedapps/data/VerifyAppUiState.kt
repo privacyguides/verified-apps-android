@@ -35,6 +35,8 @@ enum class InternalDatabaseStatus {
     NOMATCH,
     /** Matches no entry, and no entry is from the source the app was installed from. */
     NOMATCH_OTHER_SOURCE,
+    /** Signed with the Android SDK debug certificate; wins over any database result. */
+    DEBUG_SIGNED,
 }
 
 data class Hashes(
@@ -61,4 +63,5 @@ data class VerificationInfo(
     val hashes: Hashes,
     /** An `AppInstallSource.APP_SOURCE_*` value, null when unknown. */
     val installSource: String? = null,
+    val debugSigned: Boolean = false,
 )

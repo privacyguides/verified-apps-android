@@ -35,6 +35,13 @@ internal fun internalDatabaseInfoFor(
     verificationInfo: VerificationInfo,
     byPackage: Map<String, InternalDatabaseVerificationInfo> = internalVerificationInfoDatabaseByPackage,
 ): InternalDatabaseInfo {
+    if (verificationInfo.debugSigned) {
+        return InternalDatabaseInfo(
+            InternalDatabaseStatus.DEBUG_SIGNED,
+            listOf(Source.NONE),
+            verificationInfo.installSource,
+        )
+    }
     val matchedInfo = byPackage[verificationInfo.packageName]
         ?: return InternalDatabaseInfo(
             InternalDatabaseStatus.NOT_FOUND,

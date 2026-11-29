@@ -65,7 +65,9 @@ fun AppListEntry.matchesStatusFilter(filter: AppListFilter): Boolean {
             status == InternalDatabaseStatus.MATCH || status == InternalDatabaseStatus.MATCH_OTHER_SOURCE
         AppListFilter.NOT_IN_DATABASE -> status == InternalDatabaseStatus.NOT_FOUND
         AppListFilter.MISMATCH ->
-            status == InternalDatabaseStatus.NOMATCH || status == InternalDatabaseStatus.NOMATCH_OTHER_SOURCE
+            status == InternalDatabaseStatus.NOMATCH ||
+                status == InternalDatabaseStatus.NOMATCH_OTHER_SOURCE ||
+                status == InternalDatabaseStatus.DEBUG_SIGNED
         AppListFilter.NOT_INSTALLED -> false
     }
 }
@@ -93,6 +95,7 @@ private fun statusSortOrder(status: InternalDatabaseStatus?): Int = when (status
     InternalDatabaseStatus.MATCH_OTHER_SOURCE -> 1
     InternalDatabaseStatus.NOT_FOUND -> 2
     InternalDatabaseStatus.NOMATCH_OTHER_SOURCE -> 3
-    InternalDatabaseStatus.NOMATCH -> 4
-    null -> 5
+    InternalDatabaseStatus.DEBUG_SIGNED -> 4
+    InternalDatabaseStatus.NOMATCH -> 5
+    null -> 6
 }

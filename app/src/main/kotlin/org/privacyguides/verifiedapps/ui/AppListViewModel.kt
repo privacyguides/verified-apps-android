@@ -189,6 +189,7 @@ internal fun buildAppListEntries(
         packageInfo.packageName,
         hashes,
         AppInstallSource.detectKnownAppSource(packageManager, packageInfo.packageName),
+        packageInfo.isDebugSigned(),
     )
 
     AppListEntry(

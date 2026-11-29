@@ -410,6 +410,7 @@ fun VerifyAppScreen(
                             }
                             InternalDatabaseStatus.MATCH,
                             InternalDatabaseStatus.MATCH_OTHER_SOURCE,
+                            InternalDatabaseStatus.DEBUG_SIGNED,
                             null,
                             -> Unit
                         }

@@ -120,6 +120,22 @@ class InternalDatabaseLookupTest {
     }
 
     @Test
+    fun debugSigned_winsForAbsentMatchingAndMismatchingPackages() {
+        for ((packageName, fingerprints) in listOf(
+            "com.other" to listOf(fingerprint),
+            entry.packageName to listOf(fingerprint),
+            entry.packageName to listOf("DD:EE:FF"),
+        )) {
+            val result = internalDatabaseInfoFor(
+                verification(packageName, fingerprints, AppInstallSource.APP_SOURCE_GITHUB).copy(debugSigned = true),
+                byPackage,
+            )
+            assertEquals(InternalDatabaseStatus.DEBUG_SIGNED, result.internalDatabaseStatus)
+            assertEquals(AppInstallSource.APP_SOURCE_GITHUB, result.installSource)
+        }
+    }
+
+    @Test
     fun submissionIssueUrl_resolvesTrackers() {
         assertEquals(
             "https://github.com/privacyguides/verified-apps/issues/123",

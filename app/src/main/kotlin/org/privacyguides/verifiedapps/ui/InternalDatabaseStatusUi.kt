@@ -16,12 +16,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
 import org.privacyguides.verifiedapps.R
 import org.privacyguides.verifiedapps.Source
 import org.privacyguides.verifiedapps.data.InternalDatabaseInfo
 import org.privacyguides.verifiedapps.data.InternalDatabaseStatus
 import org.privacyguides.verifiedapps.ui.theme.TealDarkPrimary
 import org.privacyguides.verifiedapps.ui.theme.TealPrimary
+import org.privacyguides.verifiedapps.ui.theme.WarningOrange
+import org.privacyguides.verifiedapps.ui.theme.WarningOrangeDark
 import org.privacyguides.verifiedapps.ui.theme.WarningYellow
 import org.privacyguides.verifiedapps.ui.theme.WarningYellowDark
 
@@ -32,16 +35,20 @@ fun InternalDatabaseStatus.labelRes(): Int = when (this) {
     InternalDatabaseStatus.NOMATCH -> R.string.app_list_status_mismatch
     InternalDatabaseStatus.NOMATCH_OTHER_SOURCE -> R.string.app_list_status_source_not_in_database
     InternalDatabaseStatus.NOT_FOUND -> R.string.app_list_status_unknown
+    InternalDatabaseStatus.DEBUG_SIGNED -> R.string.app_list_status_debug_signed
 }
 
+@Composable
 fun InternalDatabaseStatus.statusIcon(): ImageVector = when (this) {
     InternalDatabaseStatus.MATCH -> Icons.Default.CheckCircle
     InternalDatabaseStatus.MATCH_OTHER_SOURCE -> Icons.Default.Info
     InternalDatabaseStatus.NOMATCH -> Icons.Default.Report
     InternalDatabaseStatus.NOMATCH_OTHER_SOURCE -> Icons.Default.Warning
     InternalDatabaseStatus.NOT_FOUND -> Icons.AutoMirrored.Filled.HelpOutline
+    InternalDatabaseStatus.DEBUG_SIGNED -> ImageVector.vectorResource(R.drawable.ic_settings_alert)
 }
 
+@Composable
 fun InternalDatabaseInfo.statusIcon(): ImageVector =
     if (internalDatabaseStatus == InternalDatabaseStatus.MATCH &&
         (Source.HTTPS_VERIFIED_DOMAIN in sources || Source.DNS_VERIFIED_DOMAIN in sources)
@@ -59,4 +66,5 @@ fun InternalDatabaseStatus.contentColor(): Color = when (this) {
     InternalDatabaseStatus.NOMATCH -> MaterialTheme.colorScheme.error
     InternalDatabaseStatus.NOMATCH_OTHER_SOURCE -> if (isSystemInDarkTheme()) WarningYellowDark else WarningYellow
     InternalDatabaseStatus.NOT_FOUND -> MaterialTheme.colorScheme.outline
+    InternalDatabaseStatus.DEBUG_SIGNED -> if (isSystemInDarkTheme()) WarningOrangeDark else WarningOrange
 }

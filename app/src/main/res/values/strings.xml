@@ -75,6 +75,7 @@ SPDX-License-Identifier: ISC AND MIT
     <string name="app_list_status_unknown">Not in database</string>
     <string name="app_list_status_verified_other_source">Verified from another source</string>
     <string name="app_list_status_source_not_in_database">Install source not in database</string>
+    <string name="app_list_status_debug_signed">Signed with a debug certificate</string>
     <string name="apk_failed_to_parse_title">APK failed to parse</string>
     <string name="apk_failed_to_parse_message">Make sure you provided a valid APK file.</string>
     <string name="database_entry_matches">Matches this app</string>
