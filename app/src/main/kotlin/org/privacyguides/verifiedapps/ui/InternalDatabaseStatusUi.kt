@@ -20,6 +20,8 @@ import org.privacyguides.verifiedapps.R
 import org.privacyguides.verifiedapps.Source
 import org.privacyguides.verifiedapps.data.InternalDatabaseInfo
 import org.privacyguides.verifiedapps.data.InternalDatabaseStatus
+import org.privacyguides.verifiedapps.ui.theme.TealDarkPrimary
+import org.privacyguides.verifiedapps.ui.theme.TealPrimary
 import org.privacyguides.verifiedapps.ui.theme.WarningYellow
 import org.privacyguides.verifiedapps.ui.theme.WarningYellowDark
 
@@ -53,7 +55,7 @@ fun InternalDatabaseInfo.statusIcon(): ImageVector =
 fun InternalDatabaseStatus.contentColor(): Color = when (this) {
     InternalDatabaseStatus.MATCH,
     InternalDatabaseStatus.MATCH_OTHER_SOURCE,
-    -> MaterialTheme.colorScheme.primary
+    -> if (isSystemInDarkTheme()) TealDarkPrimary else TealPrimary
     InternalDatabaseStatus.NOMATCH -> MaterialTheme.colorScheme.error
     InternalDatabaseStatus.NOMATCH_OTHER_SOURCE -> if (isSystemInDarkTheme()) WarningYellowDark else WarningYellow
     InternalDatabaseStatus.NOT_FOUND -> MaterialTheme.colorScheme.outline

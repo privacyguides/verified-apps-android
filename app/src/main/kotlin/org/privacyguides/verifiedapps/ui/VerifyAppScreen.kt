@@ -306,7 +306,7 @@ fun VerifyAppScreen(
                                 ),
                                 style = MaterialTheme.typography.titleMedium,
                                 color = if (entryMatches) {
-                                    MaterialTheme.colorScheme.primary
+                                    InternalDatabaseStatus.MATCH.contentColor()
                                 } else {
                                     MaterialTheme.colorScheme.onSurfaceVariant
                                 },
@@ -337,7 +337,7 @@ fun VerifyAppScreen(
                                                     Icon(
                                                         imageVector = Icons.Default.Verified,
                                                         contentDescription = null,
-                                                        tint = MaterialTheme.colorScheme.primary,
+                                                        tint = InternalDatabaseStatus.MATCH.contentColor(),
                                                         modifier = Modifier.size(20.dp),
                                                     )
                                                 }
