@@ -42,6 +42,8 @@ data class Hashes(
     val sources: List<Source>,
     val hashes: List<String>,
     val hasMultipleSigners: Boolean,
+    /** Issue reference ("GH-123", "CB-45") of each of [sources], in order; empty in older databases. */
+    val issues: List<String> = emptyList(),
 ) {
     /**
      * Whether [other] describes the same signing configuration as this entry.

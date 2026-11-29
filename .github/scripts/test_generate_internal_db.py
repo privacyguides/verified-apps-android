@@ -71,6 +71,36 @@ class FormatEntryTests(unittest.TestCase):
         )
 
 
+class IssueTests(unittest.TestCase):
+    DISPLAY_TO_ENUM = {"GitHub": "GITHUB", "F-Droid": "FDROID"}
+
+    def _entry(self, sources):
+        sig = {"fingerprint": "AA:BB", "sources": sources}
+        return gen.format_entry("com.example.app", [sig], self.DISPLAY_TO_ENUM)
+
+    def test_emits_issues_aligned_with_sorted_sources(self):
+        entry = self._entry([
+            {"name": "GitHub", "issue": "GH-7"},
+            {"name": "F-Droid", "issue": "CB-3"},
+            {"name": "GitHub", "issue": "GH-7"},
+        ])
+        self.assertLess(entry.index("Source.FDROID"), entry.index("Source.GITHUB"))
+        self.assertEqual(entry.count("Source.GITHUB"), 1)
+        self.assertIn('false,\n                listOf("CB-3", "GH-7")\n', entry)
+
+    def test_drops_malformed_issue(self):
+        entry = self._entry([
+            {"name": "GitHub", "issue": 'GH-1"); evil() //'},
+            {"name": "F-Droid", "issue": "GH-2"},
+        ])
+        self.assertIn('listOf("GH-2", "")', entry)
+        self.assertNotIn("evil", entry)
+
+    def test_omits_issues_when_none(self):
+        entry = self._entry([{"name": "GitHub"}])
+        self.assertTrue(entry.rstrip().endswith("false\n            )\n        )\n    )"))
+
+
 class ChunkingTests(unittest.TestCase):
     def test_splits_entries_into_bounded_chunks(self):
         count = gen.CHUNK_SIZE * 2 + 1

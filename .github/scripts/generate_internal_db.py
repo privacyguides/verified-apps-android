@@ -38,11 +38,12 @@ SOURCE_MAP = {
     "Verified Apps": "VERIFIED_APPS",
 }
 
-SUPPORTED_SCHEMA_VERSIONS = {2, 3}
+SUPPORTED_SCHEMA_VERSIONS = {2, 3, 4}
 
 # Validate package names and fingerprints against strict character sets.
 PACKAGE_RE = re.compile(r"[A-Za-z0-9_.]+")
 FINGERPRINT_RE = re.compile(r"[0-9A-Fa-f:]+")
+ISSUE_RE = re.compile(r"(GH|CB)-[0-9]+")
 
 S4 = "    "
 S8 = "        "
@@ -149,24 +150,36 @@ def format_source_enum(display_to_enum: dict[str, str]) -> str:
     return "\n".join(lines)
 
 
-def sources_for_signature(sig: dict, display_to_enum: dict[str, str]) -> list[str]:
+def issue_for_source(source: dict) -> str:
+    issue = str(source.get("issue", "")).strip()
+    if issue and not ISSUE_RE.fullmatch(issue):
+        print(f"warning: dropping malformed issue reference {issue!r}", file=sys.stderr)
+        return ""
+    return issue
+
+
+def sources_for_signature(sig: dict, display_to_enum: dict[str, str]) -> list[tuple[str, str]]:
+    """Sorted, deduplicated (Kotlin source, issue reference) pairs of one signature entry."""
     sources = sig.get("sources", [])
     if sources:
-        source_names = [s.get("name", "").strip() for s in sources]
+        named = [(s.get("name", "").strip(), issue_for_source(s)) for s in sources]
     else:
-        source_names = [sig.get("source", "").strip()]
+        named = [(sig.get("source", "").strip(), "")]
 
-    kotlin_sources: list[str] = []
-    for raw_name in source_names:
+    pairs: set[tuple[str, str]] = set()
+    for raw_name, issue in named:
         source = privacyguides_to_source(raw_name, display_to_enum)
         if source is not None:
-            kotlin_sources.append(source)
-    return sorted(set(kotlin_sources))
+            pairs.add((source, issue))
+    return sorted(pairs)
 
 
-def format_hashes_block(sources: list[str], fingerprints: list[str]) -> str:
-    source_lines = ",\n".join(f"{S20}{s}" for s in sources)
+def format_hashes_block(sources: list[tuple[str, str]], fingerprints: list[str]) -> str:
+    source_lines = ",\n".join(f"{S20}{s}" for s, _ in sources)
     fp_lines = ",\n".join(f'{S20}"{kotlin_string_escape(fp)}"' for fp in fingerprints)
+    issues = ""
+    if any(issue for _, issue in sources):
+        issues = f",\n{S16}listOf(" + ", ".join(f'"{issue}"' for _, issue in sources) + ")"
     return (
         f"""{S12}Hashes(
 {S16}listOf(
@@ -175,7 +188,7 @@ def format_hashes_block(sources: list[str], fingerprints: list[str]) -> str:
 {S16}listOf(
 {fp_lines}
 {S16}),
-{S16}false
+{S16}false{issues}
 {S12})"""
     )
 
