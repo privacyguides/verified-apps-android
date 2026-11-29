@@ -47,24 +47,10 @@ class PreferencesViewModel(private val dataStore: DataStore<Preferences>) : View
         }
     }
 
-    suspend fun setPreference(key: Preferences.Key<Boolean>, value: Boolean) {
-        updateLocalPreference(key, value)
-        dataStore.edit { preferences ->
-            preferences[key] = value
-        }
-    }
-
-    private fun updateLocalPreference(key: Preferences.Key<Boolean>, value: Boolean) {
-        _uiState.update { state ->
-            when (key) {
-                Keys.SHOW_HAS_MULTIPLE_SIGNERS -> state.copy(showHasMultipleSigners = value)
-                Keys.SHOW_SHARING_TOOLS -> state.copy(showSharingTools = value)
-                Keys.ALWAYS_SHOW_GITHUB_SUBMIT -> state.copy(alwaysShowGitHubSubmit = value)
-                Keys.SHOW_CODEBERG_SUBMIT -> state.copy(showCodebergSubmit = value)
-                Keys.SHOW_SYSTEM_APPS -> state.copy(showSystemApps = value)
-                Keys.DYNAMIC_COLOR -> state.copy(dynamicColor = value)
-                Keys.PITCH_BLACK_BACKGROUND -> state.copy(pitchBlackBackground = value)
-                else -> state
+    fun setPreference(key: Preferences.Key<Boolean>, value: Boolean) {
+        viewModelScope.launch {
+            dataStore.edit { preferences ->
+                preferences[key] = value
             }
         }
     }
