@@ -44,6 +44,7 @@ SUPPORTED_SCHEMA_VERSIONS = {2, 3, 4}
 PACKAGE_RE = re.compile(r"[A-Za-z0-9_.]+")
 FINGERPRINT_RE = re.compile(r"[0-9A-Fa-f:]+")
 ISSUE_RE = re.compile(r"(GH|CB)-[0-9]+")
+SOURCE_NAME_RE = re.compile(r"[A-Za-z0-9 .()'-]+")
 
 S4 = "    "
 S8 = "        "
@@ -73,6 +74,11 @@ def validate_fingerprint(fingerprint: str) -> None:
         raise ValueError(
             f"Refusing to emit invalid signing fingerprint from data.yml: {fingerprint!r}"
         )
+
+
+def validate_source_name(name: str) -> None:
+    if not SOURCE_NAME_RE.fullmatch(name):
+        raise ValueError(f"Refusing to emit invalid source name from data.yml: {name!r}")
 
 
 def source_name_to_enum(name: str) -> str:
@@ -120,6 +126,7 @@ def build_display_to_enum(privacyguides_data: list) -> dict[str, str]:
     used_enum_names: set[str] = set(display_to_enum.values())
 
     for name in find_unknown_sources(privacyguides_data):
+        validate_source_name(name)
         enum_val = source_name_to_enum(name)
         unique_val = enum_val
         suffix = 1

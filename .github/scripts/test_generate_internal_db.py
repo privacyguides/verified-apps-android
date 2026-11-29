@@ -40,6 +40,13 @@ class ValidationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             gen.validate_package('com.evil") { drop() } //')
 
+    def test_rejects_source_names_that_are_not_plain_text(self):
+        for name in ["${evil()}", 'Evil"); drop() //', "Evil\nSource"]:
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                gen.build_display_to_enum(
+                    [{"package": "a.b", "signature": [{"sources": [{"name": name}]}]}]
+                )
+
 
 class FormatEntryTests(unittest.TestCase):
     DISPLAY_TO_ENUM = {"GitHub": "GITHUB"}
