@@ -149,7 +149,7 @@ class VerifyAppViewModel(application: Application) : AndroidViewModel(applicatio
     }
 }
 
-/** Format a digest as upper-case, colon-separated hex (the fingerprint form users compare). */
+/** Format a digest as upper-case, colon-separated hex (the fingerprint form people compare). */
 internal fun ByteArray.toUpperColonHex(): String =
     joinToString(":") { "%02x".format(it) }.uppercase()
 

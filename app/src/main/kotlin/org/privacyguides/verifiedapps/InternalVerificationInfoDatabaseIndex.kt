@@ -12,9 +12,9 @@ import org.privacyguides.verifiedapps.github.AppInstallSource
 /**
  * Package-name index over [internalVerificationInfoDatabase] for O(1) lookups.
  *
- * Keeping here rather than in InternalVerificationInfoDatabase.kt because that file is
- * regenerated wholesale by `.github/scripts/generate_internal_db.py` so should not carry
- * hand-written code. First entry wins on the (unexpected) chance of a duplicate package.
+ * It lives in this file because `.github/scripts/generate_internal_db.py` regenerates
+ * InternalVerificationInfoDatabase.kt wholesale. If a package appears twice, which should not
+ * happen, the first entry wins.
  */
 internal val internalVerificationInfoDatabaseByPackage: Map<String, InternalDatabaseVerificationInfo> by lazy {
     buildMap {

@@ -3,7 +3,7 @@
 SPDX-FileCopyrightText: 2026 Jonah Aragon
 SPDX-License-Identifier: MIT
 -->
-<!-- Adaptive-icon FOREGROUND (tri-color, filled). Material Symbols glyph at the family stroke weight: scale 0.058646, centred (54,54). -->
+<!-- Adaptive-icon foreground (tri-color, filled): a Material Symbols glyph at the family stroke weight, scaled by 0.058646 and centered on (54,54). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"

@@ -34,17 +34,14 @@ object AppInstallSource {
         // Google Play and Play-related
         "com.android.vending" to APP_SOURCE_GOOGLE_PLAY,
         "com.google.android.feedback" to APP_SOURCE_GOOGLE_PLAY,
-        // Aurora Store
         "com.aurora.store" to APP_SOURCE_GOOGLE_PLAY,
         "com.aurora.store.nightly" to APP_SOURCE_GOOGLE_PLAY,
-        // F-Droid
         "org.fdroid.fdroid" to APP_SOURCE_F_DROID,
         "org.fdroid.basic" to APP_SOURCE_F_DROID,
         // F-Droid clients; in the form, Aurora Droid would otherwise hit the "aurora" fallback
         "com.aurora.adroid" to APP_SOURCE_F_DROID,
         "com.looker.droidify" to APP_SOURCE_F_DROID,
         "com.machiav3lli.fdroid" to APP_SOURCE_F_DROID,
-        // Accrescent
         "app.accrescent.client" to APP_SOURCE_ACCRESCENT,
         // Git hosting / release clients (when they remain installer of record)
         "com.github.android" to APP_SOURCE_GITHUB,

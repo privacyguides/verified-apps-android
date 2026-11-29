@@ -50,7 +50,7 @@ data class Hashes(
     val sources: List<Source>,
     val hashes: List<String>,
     val hasMultipleSigners: Boolean,
-    /** Issue reference ("GH-123", "CB-45") of each of [sources], in order; empty in older databases. */
+    /** Issue reference ("GH-123", "CB-45") of each of [sources], in order; empty when the entry lists none. */
     val issues: List<String> = emptyList(),
 ) {
     /**

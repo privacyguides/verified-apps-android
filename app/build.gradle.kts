@@ -52,9 +52,7 @@ android {
         versionCode = releaseVersionYear * 1_000_000 + releaseVersionMonth * 10_000 + releaseVersionPatch
         versionName = "${releaseVersionYear}.${releaseVersionMonth}.${releaseVersionPatch}"
 
-        // Application label (Settings > Apps, task switcher). Default keeps the
-        // @string reference so the non-Play manifest is unchanged; the Play
-        // variant overrides it below.
+        // Application label in Settings > Apps and the task switcher; the Play variant overrides it below.
         manifestPlaceholders["appLabel"] = "@string/app_name"
 
         vectorDrawables {
@@ -117,7 +115,6 @@ android {
                 signingConfig = it
             }
             if (playBuild) {
-                // -> org.privacyguides.verifiedapps.play
                 applicationIdSuffix = ".play"
                 // Tells the Play build apart in Settings > Apps; the launcher keeps its own label.
                 manifestPlaceholders["appLabel"] = "Verified Apps (Play Version)"
@@ -135,16 +132,13 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
-    // Play-only resource overrides (e.g. the launcher icon). Not a flavor
-    // source set: the Play variant is release + -PplayBuild=true, so the
-    // overlay is attached conditionally. Resources here win over src/main.
-    // debug + staging get it too (set playBuild=true in gradle.properties) so
-    // the Play icon can be previewed from Android Studio. Prefer the debug
-    // variant for emulator preview — staging is minified and carries a merged
-    // baseline profile whose .dm install fails on many emulators
-    // (INSTALL_BASELINE_PROFILE_FAILED).
-    // Otherwise debug + staging get the debug overlay (red icon, red About banner, debug_build = true);
-    // it is an else because both overlays define ic_launcher_background.
+    // Resource overlays, attached here because the Play variant is release + -PplayBuild=true, not a
+    // flavor. Their resources win over src/main, and only one applies: both define ic_launcher_background.
+    // src/play/res holds the Play-only overrides, such as the launcher icon. Debug and staging get it too
+    // when gradle.properties sets playBuild=true, so the Play icon can be previewed from Android Studio.
+    // Preview it with debug on an emulator: staging is minified, and its merged baseline profile fails to
+    // install on many emulators (INSTALL_BASELINE_PROFILE_FAILED).
+    // Otherwise debug and staging get src/debugIcon/res: a red icon, a red About banner and debug_build = true.
     if (playBuild) {
         listOf("debug", "staging", "release").forEach { name ->
             sourceSets.getByName(name) {
