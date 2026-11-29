@@ -86,9 +86,6 @@ jobs:
         with:
           validate-wrappers: true
 
-      - name: Grant execute permission to gradlew
-        run: chmod +x gradlew
-
       - name: Rebuild APK from tag
         run: |
           # The version is baked into app/build.gradle.kts at this tag, so no
