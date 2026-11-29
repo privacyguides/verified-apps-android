@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # the semgrep-action wrapper is deprecated, so we will run natively :/
+      # The semgrep-action wrapper is deprecated, so Semgrep runs from pipx.
       - name: Install Semgrep
         run: pipx install semgrep==1.187.0
 
@@ -72,7 +72,6 @@ jobs:
         with:
           sarif_file: app/build/reports/detekt/detekt.sarif
 
-  # Fails the build if any secrets file no longer decrypts with the CI key.
   sops-decrypt-check:
     name: SOPS decrypt check
     runs-on: ubuntu-latest

@@ -249,7 +249,6 @@ jobs:
     uses: privacyguides/.github/.github/workflows/sign-artifact.yml@5c41b37a937aab5e50262f3ab672fc9b9438dbf9
     with:
       artifact-name: built-apk
-      # Attest both the APK and its .idsig sidecar.
       artifact-path: |
         ${{ needs.build.outputs.path }}
         ${{ needs.build.outputs.idsig }}

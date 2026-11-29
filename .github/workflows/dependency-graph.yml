@@ -22,11 +22,10 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      # Report only the dependencies that ship in the release APK. The full
-      # Gradle graph also contains AGP's build-time tooling — apksig/bouncycastle,
-      # sdklib (jdom2/httpclient/commons-lang3), and the Unified Test Platform
-      # (netty/jose4j) — none of which reach the app, so scoping to
-      # releaseRuntimeClasspath keeps Dependabot focused on what users actually run.
+      # Only releaseRuntimeClasspath ships in the APK. The full Gradle graph also
+      # has AGP's build-time tooling (apksig/bouncycastle, sdklib with
+      # jdom2/httpclient/commons-lang3, the Unified Test Platform with
+      # netty/jose4j), which never reaches the app or needs Dependabot alerts.
       - uses: gradle/actions/dependency-submission@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
           dependency-graph-include-configurations: '^releaseRuntimeClasspath$'

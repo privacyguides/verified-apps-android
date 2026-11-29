@@ -27,7 +27,7 @@ jobs:
   sync:
     name: Mirror release to Codeberg
     runs-on: ubuntu-latest
-    # Drafts stay GitHub-only; only mirror real (published) releases.
+    # Drafts stay GitHub-only.
     if: >-
       github.event_name == 'workflow_dispatch' ||
       github.event.release.draft == false

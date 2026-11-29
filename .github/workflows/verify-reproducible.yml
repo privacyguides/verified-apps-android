@@ -79,8 +79,7 @@ jobs:
 
       - name: Rebuild APK from tag
         run: |
-          # The version is baked into app/build.gradle.kts at this tag, so no
-          # version override is needed — just rebuild from the checked-out source.
+          # app/build.gradle.kts at the tag already has the release version.
           SOURCE_DATE_EPOCH=$(git log -1 --format=%ct) \
             ./gradlew :app:assembleRelease --rerun-tasks
 

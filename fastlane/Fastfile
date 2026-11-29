@@ -17,7 +17,7 @@ platform :android do
   desc "Upload the Play App Bundle (and matching changelog) to Google Play"
   lane :internal do
     # Play rejects a versionCode it has already seen, so a re-run of the same
-    # tag treats "already uploaded" as success rather than an error.
+    # tag counts "already uploaded" as success.
     code = ENV.fetch("PLAY_VERSION_CODE", "")
     unless code.empty?
       raise "PLAY_VERSION_CODE must be an integer, got #{code.inspect}" unless code.match?(/\A\d+\z/)
@@ -25,8 +25,8 @@ platform :android do
         google_play_track_version_codes(track: track).include?(code.to_i)
       rescue StandardError => e
         # Track empty or never used; treat as "not uploaded there". A real
-        # auth/API problem also lands here, but then upload_to_play_store
-        # fails loudly right after — the log line keeps the diagnosis easy.
+        # auth or API problem also lands here; upload_to_play_store then fails
+        # right after, and this log line shows the cause.
         UI.important("Could not query track '#{track}': #{e.message}")
         false
       end

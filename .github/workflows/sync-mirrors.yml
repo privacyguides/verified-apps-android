@@ -11,7 +11,6 @@ on:
   delete:
   workflow_call:
 
-# Ensures that only one mirror task will run at a time.
 concurrency:
   group: git-mirror
 
