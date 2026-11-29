@@ -124,10 +124,11 @@ fun AppVerifierApp(
     LifecycleEventEffect(Lifecycle.Event.ON_START) {
         if (!stopped) return@LifecycleEventEffect
         stopped = false
-        appListViewModel.refresh(showSystemApps)
+        // Live values: after a recreation this runs in the first composition, before the route state is set.
+        appListViewModel.refresh(preferencesViewModel.uiState.value.showSystemApps)
         // The app may have been updated or removed meanwhile.
-        if (currentRoute == AppVerifierScreens.VerifyApp.name &&
-            !verifyAppUiState.value.isApkFile &&
+        if (navController.currentDestination?.route == AppVerifierScreens.VerifyApp.name &&
+            !verifyAppViewModel.uiState.value.isApkFile &&
             !verifyAppViewModel.refreshInstalledApp()
         ) {
             navController.popBackStack(AppVerifierScreens.MainTabs.name, inclusive = false)
