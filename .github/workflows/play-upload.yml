@@ -61,6 +61,11 @@ jobs:
           umask 077
           JSON_PATH="${{ runner.temp }}/play-service-account.json"
           sops decrypt --extract '["PLAY_SERVICE_ACCOUNT_JSON"]' secrets/google-play.yaml > "$JSON_PATH"
+          # Unmasked, so a malformed key must not reach fastlane's JSON error message.
+          if ! jq -e '.type == "service_account" and (.private_key | length > 0)' "$JSON_PATH" > /dev/null; then
+            echo "::error::PLAY_SERVICE_ACCOUNT_JSON in secrets/google-play.yaml is not a service account key."
+            exit 1
+          fi
           echo "json=${JSON_PATH}" >> "$GITHUB_OUTPUT"
 
       - name: Download Play App Bundle from release
