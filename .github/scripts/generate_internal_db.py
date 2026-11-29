@@ -60,10 +60,6 @@ S20 = "                    "
 CHUNK_SIZE = 100
 
 
-def kotlin_string_escape(value: str) -> str:
-    return value.replace("\\", "\\\\").replace('"', '\\"')
-
-
 def validate_package(package: str) -> None:
     if not PACKAGE_RE.fullmatch(package):
         raise ValueError(f"Refusing to emit invalid package name from data.yml: {package!r}")
@@ -151,8 +147,7 @@ def enum_entries_for_kotlin(display_to_enum: dict[str, str]) -> list[tuple[str, 
 def format_source_enum(display_to_enum: dict[str, str]) -> str:
     lines = ['enum class Source(val displayName: String) {', '    NONE("NONE"), // DO NOT USE IN DATABASE ENTRIES.']
     for enum_val, display in enum_entries_for_kotlin(display_to_enum):
-        escaped = display.replace("\\", "\\\\").replace('"', '\\"')
-        lines.append(f'    {enum_val}("{escaped}"),')
+        lines.append(f'    {enum_val}("{display}"),')
     lines.append("}")
     return "\n".join(lines)
 
@@ -183,7 +178,7 @@ def sources_for_signature(sig: dict, display_to_enum: dict[str, str]) -> list[tu
 
 def format_hashes_block(sources: list[tuple[str, str]], fingerprints: list[str]) -> str:
     source_lines = ",\n".join(f"{S20}{s}" for s, _ in sources)
-    fp_lines = ",\n".join(f'{S20}"{kotlin_string_escape(fp)}"' for fp in fingerprints)
+    fp_lines = ",\n".join(f'{S20}"{fp}"' for fp in fingerprints)
     issues = ""
     if any(issue for _, issue in sources):
         issues = f",\n{S16}listOf(" + ", ".join(f'"{issue}"' for _, issue in sources) + ")"
@@ -229,7 +224,7 @@ def format_entry(package: str, signatures: list, display_to_enum: dict[str, str]
     joined = ",\n".join(hashes_blocks)
     return (
         f"{S4}InternalDatabaseVerificationInfo(\n"
-        f'{S8}"{kotlin_string_escape(package)}",\n'
+        f'{S8}"{package}",\n'
         f"{S8}listOf(\n"
         f"{joined}\n"
         f"{S8})\n"
