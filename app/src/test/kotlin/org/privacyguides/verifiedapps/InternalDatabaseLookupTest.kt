@@ -145,7 +145,12 @@ class InternalDatabaseLookupTest {
         info: InternalDatabaseVerificationInfo = rotated,
         hasMultipleSigners: Boolean = false,
     ) = internalDatabaseInfoFor(
-        VerificationInfo(info.packageName, Hashes(listOf(Source.NONE), fingerprints, hasMultipleSigners)),
+        // Every entry here is from GitHub, so without rotation the status would be NOMATCH.
+        VerificationInfo(
+            info.packageName,
+            Hashes(listOf(Source.NONE), fingerprints, hasMultipleSigners),
+            AppInstallSource.APP_SOURCE_GITHUB,
+        ),
         mapOf(info.packageName to info),
     ).internalDatabaseStatus
 
@@ -183,16 +188,16 @@ class InternalDatabaseLookupTest {
     @Test
     fun noRotation_whenEitherSideHasMultipleSigners() {
         assertEquals(
-            InternalDatabaseStatus.NOMATCH_OTHER_SOURCE,
+            InternalDatabaseStatus.NOMATCH,
             rotationStatus(listOf("E2:F3"), hasMultipleSigners = true),
         )
         val multiEntry = rotated.copy(hashesList = listOf(Hashes(listOf(Source.GITHUB), listOf("E2:F3", "E3:91"), true)))
-        assertEquals(InternalDatabaseStatus.NOMATCH_OTHER_SOURCE, rotationStatus(listOf("E2:F3"), multiEntry))
+        assertEquals(InternalDatabaseStatus.NOMATCH, rotationStatus(listOf("E2:F3"), multiEntry))
     }
 
     @Test
     fun unrelatedFingerprint_isStillMismatch() {
-        assertEquals(InternalDatabaseStatus.NOMATCH_OTHER_SOURCE, rotationStatus(listOf("DD:EE:FF")))
+        assertEquals(InternalDatabaseStatus.NOMATCH, rotationStatus(listOf("DD:EE:FF")))
     }
 
     @Test
