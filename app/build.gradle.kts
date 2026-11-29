@@ -52,7 +52,7 @@ android {
         versionCode = releaseVersionYear * 1_000_000 + releaseVersionMonth * 10_000 + releaseVersionPatch
         versionName = "${releaseVersionYear}.${releaseVersionMonth}.${releaseVersionPatch}"
 
-        // Application label in Settings > Apps and the task switcher; the Play variant overrides it below.
+        // Application label in Settings > Apps; the Play variant overrides it below.
         manifestPlaceholders["appLabel"] = "@string/app_name"
 
         vectorDrawables {
