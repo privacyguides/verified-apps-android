@@ -4,7 +4,6 @@
 
 *.iml
 .gradle
-/local.properties
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
@@ -22,17 +21,7 @@
 /.idea/deploymentTargetDropDown.xml
 /build
 /captures
-.externalNativeBuild
-.cxx
 local.properties
-/app/release/app-release.aab
-/app/release/VerifiedApps-release.apks
-/app/release/output-metadata.json
-/app/release/app-release.apk
-/app/release/VerifiedApps-app-release.apks
-/app/release/apk/release/app-release.apk
-/app/release/apk/release/output-metadata.json
-/app/release/bundletool-all-1.15.6.jar
 __pycache__
 .kotlin
 
@@ -49,4 +38,3 @@ fastlane/README.md
 age-key*.txt
 keys.txt
 secrets/*.plain*
-sops-migration-export/
