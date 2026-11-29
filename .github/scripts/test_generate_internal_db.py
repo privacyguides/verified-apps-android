@@ -64,6 +64,25 @@ class SchemaTests(unittest.TestCase):
                 gen.check_schema(raw)
 
 
+class ShrinkTests(unittest.TestCase):
+    def _kotlin(self, count):
+        data = [
+            {
+                "package": f"com.example.app{i}",
+                "signature": [{"fingerprint": "AA:BB", "sources": [{"name": "GitHub"}]}],
+            }
+            for i in range(count)
+        ]
+        return gen.generate_kotlin(data)
+
+    def test_allows_losing_up_to_10_percent(self):
+        gen.check_shrink(self._kotlin(10), self._kotlin(9))  # does not raise
+
+    def test_refuses_losing_more_than_10_percent(self):
+        with self.assertRaises(ValueError):
+            gen.check_shrink(self._kotlin(10), self._kotlin(8))
+
+
 class SourceEnumTests(unittest.TestCase):
     def test_source_named_none_does_not_reuse_none(self):
         display_to_enum = gen.build_display_to_enum(

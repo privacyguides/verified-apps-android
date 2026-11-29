@@ -45,6 +45,7 @@ PACKAGE_RE = re.compile(r"[A-Za-z0-9_.]+")
 FINGERPRINT_RE = re.compile(r"[0-9A-Fa-f:]+")
 ISSUE_RE = re.compile(r"(GH|CB)-[0-9]+")
 SOURCE_NAME_RE = re.compile(r"[A-Za-z0-9 .()'-]+")
+ENTRY_RE = re.compile(r"^ +InternalDatabaseVerificationInfo\($", re.MULTILINE)
 
 S4 = "    "
 S8 = "        "
@@ -306,6 +307,16 @@ def check_schema(raw) -> None:
         raise ValueError("Expected data.yml to have a packages list")
 
 
+def check_shrink(old_text: str, new_text: str) -> None:
+    old_count = len(ENTRY_RE.findall(old_text))
+    new_count = len(ENTRY_RE.findall(new_text))
+    if new_count < old_count * 0.9:
+        raise ValueError(
+            f"Refusing to shrink the database from {old_count} to {new_count} entries. "
+            "If upstream really removed them, run this script locally and commit the result."
+        )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Replace InternalVerificationInfoDatabase.kt from privacyguides/verified-apps data.yml."
@@ -323,6 +334,7 @@ def main() -> None:
     privacyguides_data = raw["packages"]
 
     kotlin_text = generate_kotlin(privacyguides_data)
+    check_shrink(KOTLIN_SOURCE_FILE.read_text(encoding="utf-8"), kotlin_text)
     KOTLIN_SOURCE_FILE.write_text(kotlin_text, encoding="utf-8", newline="\n")
     print(f"Wrote {len(privacyguides_data)} packages to {KOTLIN_SOURCE_FILE}")
 
