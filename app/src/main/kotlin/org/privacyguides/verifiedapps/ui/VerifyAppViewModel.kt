@@ -70,6 +70,32 @@ class VerifyAppViewModel(application: Application) : AndroidViewModel(applicatio
         _uiState.update { it.copy(icon = icon) }
     }
 
+    /**
+     * Reads the shown package again, as the app list would. False when an installed app is gone;
+     * a database app that is still not installed keeps its screen.
+     */
+    fun refreshInstalledApp(): Boolean {
+        val state = _uiState.value
+        val application = getApplication<Application>()
+        val packageManager = application.packageManager
+        val packageInfo = try {
+            packageManager.getPackageInfo(state.packageName, PackageManager.GET_SIGNING_CERTIFICATES)
+        } catch (_: PackageManager.NameNotFoundException) {
+            return state.internalDatabaseInfo == null
+        }
+        val entry = buildAppListEntries(listOf(packageInfo), packageManager, application.packageName)
+            .singleOrNull() ?: return false
+        setAppVerificationInfo(
+            entry.name,
+            entry.packageName,
+            entry.hashes,
+            entry.internalDatabaseInfo,
+            isSystemApp = state.isSystemApp,
+        )
+        setAppIcon(AppIconCache.get(packageManager, entry.packageName))
+        return true
+    }
+
     fun setApkVerificationInfoAndInternalDatabaseStatusFromUri(
         contentResolver: ContentResolver,
         uri: Uri,

@@ -120,7 +120,10 @@ fun AppVerifierApp(
         stopped = false
         appListViewModel.refresh(showSystemApps)
         // The app may have been updated or removed meanwhile.
-        if (currentRoute == AppVerifierScreens.VerifyApp.name && !verifyAppUiState.value.isApkFile) {
+        if (currentRoute == AppVerifierScreens.VerifyApp.name &&
+            !verifyAppUiState.value.isApkFile &&
+            !verifyAppViewModel.refreshInstalledApp()
+        ) {
             navController.popBackStack(AppVerifierScreens.MainTabs.name, inclusive = false)
         }
     }
