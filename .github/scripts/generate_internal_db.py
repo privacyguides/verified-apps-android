@@ -90,13 +90,6 @@ def source_name_to_enum(name: str) -> str:
     return result
 
 
-def privacyguides_to_source(name: str, display_to_enum: dict[str, str]) -> str | None:
-    name = name.strip()
-    if name in display_to_enum:
-        return "Source." + display_to_enum[name]
-    return None
-
-
 def load_yaml_file(path: Path):
     with open(path, encoding="utf-8") as f:
         return yaml.safe_load(f)
@@ -162,10 +155,9 @@ def sources_for_signature(sig: dict, display_to_enum: dict[str, str]) -> list[tu
     named = [(s.get("name", "").strip(), issue_for_source(s)) for s in sig.get("sources", [])]
 
     pairs: set[tuple[str, str]] = set()
-    for raw_name, issue in named:
-        source = privacyguides_to_source(raw_name, display_to_enum)
-        if source is not None:
-            pairs.add((source, issue))
+    for name, issue in named:
+        if name in display_to_enum:
+            pairs.add(("Source." + display_to_enum[name], issue))
     return sorted(pairs)
 
 
