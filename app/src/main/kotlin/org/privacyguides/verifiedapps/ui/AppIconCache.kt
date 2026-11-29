@@ -13,7 +13,11 @@ object AppIconCache {
 
     private val cache = LruCache<String, Drawable>(MAX_ENTRIES)
 
-    fun get(packageManager: PackageManager, packageName: String): Drawable =
-        cache.get(packageName)
-            ?: packageManager.getApplicationIcon(packageName).also { cache.put(packageName, it) }
+    /** Null when the package is no longer installed. */
+    fun get(packageManager: PackageManager, packageName: String): Drawable? =
+        cache.get(packageName) ?: try {
+            packageManager.getApplicationIcon(packageName).also { cache.put(packageName, it) }
+        } catch (_: PackageManager.NameNotFoundException) {
+            null
+        }
 }

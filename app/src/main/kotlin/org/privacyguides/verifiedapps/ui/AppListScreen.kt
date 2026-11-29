@@ -534,8 +534,7 @@ private fun AppListEntriesBody(
                                 entry.name,
                                 entry.packageName,
                                 entry.hashes,
-                                // getApplicationIcon throws for a package that is not installed.
-                                info?.let { AppIconCache.get(packageManager, entry.packageName) },
+                                AppIconCache.get(packageManager, entry.packageName),
                                 info,
                                 isSystemApp,
                             )
