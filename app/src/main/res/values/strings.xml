@@ -73,13 +73,14 @@ SPDX-License-Identifier: ISC AND MIT
     <string name="internal_database_status_match_info">This app\'s verification info matches an entry in the internal database.</string>
     <string name="internal_database_status_nomatch_info">This app was found in the internal database, but its fingerprint does not match the entry from the source this app came from. This app may be non-genuine.</string>
     <string name="internal_database_status_match_other_source_info">This app\'s fingerprint matches an entry in the internal database, but that entry is not from the source this app came from.</string>
-    <string name="internal_database_status_nomatch_other_source_info">This app was found in the internal database, but its fingerprint does not match any entry, and there is no entry from the source this app came from. It may be a legitimate build signed with a different key.</string>
+    <string name="internal_database_status_nomatch_other_source_info">This app was found in the internal database, but its fingerprint does not match any entry, and no entry is known to be from the source this app came from. It may be a legitimate build signed with a different key.</string>
     <string name="apk_failed_to_parse_title">APK failed to parse</string>
     <string name="apk_failed_to_parse_message">Make sure you provided a valid APK file.</string>
     <string name="internal_database_sources_label">The matched database entry for this app is from the following sources:</string>
     <string name="internal_database_other_sources_label">Database entries for this app that do not match its fingerprint are from the following sources:</string>
     <string name="detected_install_source">Detected install source: %1$s</string>
     <string name="install_source_direct_download">Direct download (APK file)</string>
+    <string name="install_source_unknown">Unknown</string>
     <string name="internal_database_sources_explanation">This information can be useful if you distrust a specific source and want to make sure the app isn\'t from them.</string>
     <string name="visit_privacy_guides_setting_name">Visit Privacy Guides</string>
     <string name="visit_privacy_guides_setting_description">Learn more at privacyguides.org in your web browser</string>

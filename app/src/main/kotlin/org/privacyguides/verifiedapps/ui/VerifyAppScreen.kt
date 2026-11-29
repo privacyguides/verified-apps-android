@@ -279,19 +279,18 @@ fun VerifyAppScreen(
                             text = stringResource(databaseStatus.infoRes()),
                             style = MaterialTheme.typography.bodyMedium,
                         )
-                        internalDatabaseInfo.installSource?.let { installSource ->
-                            Text(
-                                text = stringResource(
-                                    R.string.detected_install_source,
-                                    if (installSource == AppInstallSource.APP_SOURCE_DEV_WEBSITE) {
+                        Text(
+                            text = stringResource(
+                                R.string.detected_install_source,
+                                when (val installSource = internalDatabaseInfo.installSource) {
+                                    null -> stringResource(R.string.install_source_unknown)
+                                    AppInstallSource.APP_SOURCE_DEV_WEBSITE ->
                                         stringResource(R.string.install_source_direct_download)
-                                    } else {
-                                        installSource
-                                    },
-                                ),
-                                style = MaterialTheme.typography.bodyMedium,
-                            )
-                        }
+                                    else -> installSource
+                                },
+                            ),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
                         listOfNotNull(
                             (R.string.internal_database_sources_label to internalDatabaseInfo.sources)
                                 .takeIf { isMatch },
@@ -311,7 +310,10 @@ fun VerifyAppScreen(
                                         )
                                         // A badge on a non-matching source would read as a verification.
                                         if (labelRes == R.string.internal_database_sources_label &&
-                                            (source == Source.HTTPS_VERIFIED_DOMAIN || source == Source.DNS_VERIFIED_DOMAIN)
+                                            (
+                                                source == Source.HTTPS_VERIFIED_DOMAIN ||
+                                                    source == Source.DNS_VERIFIED_DOMAIN
+                                                )
                                         ) {
                                             Spacer(Modifier.width(4.dp))
                                             Icon(
