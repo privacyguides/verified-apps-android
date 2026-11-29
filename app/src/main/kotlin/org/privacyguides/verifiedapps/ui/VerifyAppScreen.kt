@@ -99,6 +99,7 @@ fun VerifyAppScreen(
     alwaysShowGitHubSubmit: Boolean,
     showCodebergSubmit: Boolean,
     isSystemApp: Boolean,
+    isApkFile: Boolean,
 ) {
     val context = LocalContext.current
     val clipboard = LocalClipboard.current
@@ -315,7 +316,7 @@ fun VerifyAppScreen(
                                     packageName = packageName,
                                     appLabel = name,
                                     hashes = hashes,
-                                    installSource = internalDatabaseInfo?.installSource,
+                                    installSource = internalDatabaseInfo?.installSource?.takeIf { isApkFile },
                                 )
                                 if (isGitHubAppInstalled(context.packageManager)) {
                                     pendingGitHubSubmissionUri = issueUri

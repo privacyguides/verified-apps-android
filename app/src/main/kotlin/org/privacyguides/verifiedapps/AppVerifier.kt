@@ -310,6 +310,7 @@ fun AppVerifierApp(
                     preferencesUiState.value.alwaysShowGitHubSubmit,
                     preferencesUiState.value.showCodebergSubmit,
                     verifyAppUiState.value.isSystemApp,
+                    verifyAppUiState.value.isApkFile,
                 )
             }
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.License) {

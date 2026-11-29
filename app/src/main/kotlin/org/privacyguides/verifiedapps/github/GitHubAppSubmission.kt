@@ -27,7 +27,7 @@ object GitHubAppSubmission {
         packageName: String,
         appLabel: String,
         hashes: Hashes,
-        /** The source the status was computed for; an APK file's is not the installed app's. */
+        /** The source an APK file was checked against; null for an installed app, whose source is detected here. */
         installSource: String?,
     ): Uri {
         val verificationInfo = buildVerificationInfo(packageName, hashes)
