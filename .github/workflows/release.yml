@@ -174,23 +174,35 @@ jobs:
           docker logs mobsf
           exit 1
 
-      - name: Scan APK
+      - name: Upload APK to MobSF
+        id: upload
+        shell: bash
+        env:
+          APK: ${{ needs.build.outputs.path }}
         run: |
-          APK="${{ needs.build.outputs.path }}"
           echo "Scanning: $APK"
-
           HASH=$(curl -sf -F "file=@$APK" \
             -H "Authorization: $MOBSF_API_KEY" \
             http://localhost:8000/api/v1/upload | jq -r .hash)
           echo "Upload hash: $HASH"
+          echo "hash=$HASH" >> "$GITHUB_OUTPUT"
 
+      - name: Run MobSF scan
+        env:
+          HASH: ${{ steps.upload.outputs.hash }}
+        run: |
           curl -sf -X POST --max-time 600 \
             -d "hash=$HASH" \
             -H "Authorization: $MOBSF_API_KEY" \
             http://localhost:8000/api/v1/scan > /dev/null
 
-          # Suppress two confirmed library-only false positives before pulling
-          # the scorecard. Non-fatal so an API change can't fail this job.
+      # Two confirmed library-only false positives, suppressed before the
+      # scorecard is fetched. Non-fatal so an API change can't fail this job.
+      - name: Suppress library-only findings
+        shell: bash
+        env:
+          HASH: ${{ steps.upload.outputs.hash }}
+        run: |
           for RULE in android_insecure_random android_hardcoded; do
             if curl -s -X POST \
               -d "hash=$HASH" \
@@ -204,22 +216,29 @@ jobs:
             fi
           done
 
+      - name: Fetch MobSF report and scorecard
+        env:
+          HASH: ${{ steps.upload.outputs.hash }}
+        run: |
           curl -sf -X POST \
             -d "hash=$HASH" \
             -H "Authorization: $MOBSF_API_KEY" \
             http://localhost:8000/api/v1/report_json > mobsf-report.json
-
           curl -sf -X POST \
             -d "hash=$HASH" \
             -H "Authorization: $MOBSF_API_KEY" \
             http://localhost:8000/api/v1/scorecard > mobsf-scorecard.json
 
-          echo "## MobSF AppSec Scorecard" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Security score: $(jq -r '.security_score // "N/A"' mobsf-scorecard.json)/100" >> "$GITHUB_STEP_SUMMARY"
-          echo "- High: $(jq -r '.high | length // 0' mobsf-scorecard.json)" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Warning: $(jq -r '.warning | length // 0' mobsf-scorecard.json)" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Info: $(jq -r '.info | length // 0' mobsf-scorecard.json)" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Suppressed false positives (library-only): \`android_insecure_random\`, \`android_hardcoded\`" >> "$GITHUB_STEP_SUMMARY"
+      - name: Write scorecard summary
+        run: |
+          {
+            echo "## MobSF AppSec Scorecard"
+            echo "- Security score: $(jq -r '.security_score // "N/A"' mobsf-scorecard.json)/100"
+            echo "- High: $(jq -r '.high | length // 0' mobsf-scorecard.json)"
+            echo "- Warning: $(jq -r '.warning | length // 0' mobsf-scorecard.json)"
+            echo "- Info: $(jq -r '.info | length // 0' mobsf-scorecard.json)"
+            echo "- Suppressed false positives (library-only): \`android_insecure_random\`, \`android_hardcoded\`"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Stop MobSF
         if: always()
