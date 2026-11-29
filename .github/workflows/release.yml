@@ -169,7 +169,7 @@ jobs:
           echo "Scanning: $APK"
           HASH=$(curl -sf -F "file=@$APK" \
             -H "Authorization: $MOBSF_API_KEY" \
-            http://localhost:8000/api/v1/upload | jq -r .hash)
+            http://localhost:8000/api/v1/upload | jq -er .hash)
           echo "Upload hash: $HASH"
           echo "hash=$HASH" >> "$GITHUB_OUTPUT"
 
