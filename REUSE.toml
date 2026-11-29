@@ -8,10 +8,6 @@ version = 1
 [[annotations]]
 path = [
   ".idea/.name",
-  ".idea/deviceManager.xml",
-  ".idea/markdown.xml",
-  ".idea/planningMode.xml",
-  ".idea/studiobot.xml",
   "Gemfile.lock",
   "fastlane/metadata/**",
   "secrets/*.yaml",
@@ -27,8 +23,6 @@ path = [
   ".idea/AndroidProjectSystem.xml",
   ".idea/codeStyles/**",
   ".idea/inspectionProfiles/**",
-  ".idea/kotlinc.xml",
-  ".idea/migrations.xml",
   ".idea/runConfigurations.xml",
   ".idea/uiDesigner.xml",
   ".idea/vcs.xml",
@@ -40,9 +34,7 @@ SPDX-License-Identifier = "ISC"
 # and have been changed since the fork.
 [[annotations]]
 path = [
-  ".idea/compiler.xml",
   ".idea/gradle.xml",
-  ".idea/misc.xml",
   "gradle/wrapper/gradle-wrapper.properties",
 ]
 SPDX-FileCopyrightText = ["2024-2025 soupslurpr", "2026 Jonah Aragon"]

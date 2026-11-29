@@ -11,6 +11,14 @@
 /.idea/workspace.xml
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
+/.idea/compiler.xml
+/.idea/deviceManager.xml
+/.idea/kotlinc.xml
+/.idea/markdown.xml
+/.idea/migrations.xml
+/.idea/misc.xml
+/.idea/planningMode.xml
+/.idea/studiobot.xml
 /.idea/deploymentTargetDropDown.xml
 /build
 /captures
