@@ -9,12 +9,10 @@ import android.graphics.drawable.Drawable
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideIn
@@ -52,14 +50,11 @@ import androidx.core.content.IntentCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NamedNavArgument
 import androidx.navigation.NavBackStackEntry
-import androidx.navigation.NavDeepLink
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
-import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import kotlinx.coroutines.launch
 import org.privacyguides.verifiedapps.data.Hashes
@@ -77,12 +72,12 @@ import org.privacyguides.verifiedapps.ui.PrivacyPolicyScreen
 import org.privacyguides.verifiedapps.ui.VerifyAppScreen
 import org.privacyguides.verifiedapps.ui.VerifyAppViewModel
 
-enum class AppVerifierScreens(@param:StringRes val title: Int) {
-    MainTabs(title = R.string.app_name),
-    VerifyApp(title = R.string.verify_app),
-    License(title = R.string.license),
-    PrivacyPolicy(title = R.string.privacy_policy),
-    Credits(title = R.string.credits),
+enum class AppVerifierScreens {
+    MainTabs,
+    VerifyApp,
+    License,
+    PrivacyPolicy,
+    Credits,
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -338,128 +333,27 @@ fun Intent.apkUri(): Uri? = when (action) {
     else -> null
 }
 
-fun getStateDestinationRoute(state: NavBackStackEntry): AppVerifierScreens? {
-    state.destination.route?.let { return AppVerifierScreens.valueOf(it) }
-    return null
-}
+private fun NavBackStackEntry.screen() = AppVerifierScreens.valueOf(requireNotNull(destination.route))
 
-fun getEnterTransition(
-    initialState: NavBackStackEntry,
-    targetState: NavBackStackEntry,
-): EnterTransition {
-    val initialNavBarRoute = getStateDestinationRoute(initialState)
-    val targetNavBarRoute = getStateDestinationRoute(targetState)
-
-    return if ((initialNavBarRoute != null) && (targetNavBarRoute != null)) {
-        slideIn {
-            IntOffset(
-                if (initialNavBarRoute.ordinal > targetNavBarRoute.ordinal) {
-                    -it.width
-                } else {
-                    it.width
-                }, 0
-            )
-        } + fadeIn()
-    } else {
-        EnterTransition.None
-    }
-}
-
-fun getExitTransition(
-    initialState: NavBackStackEntry,
-    targetState: NavBackStackEntry,
-): ExitTransition {
-    val initialNavBarRoute = getStateDestinationRoute(initialState)
-    val targetNavBarRoute = getStateDestinationRoute(targetState)
-
-    return if ((initialNavBarRoute != null) && (targetNavBarRoute != null)) {
-        slideOut {
-            IntOffset(
-                if (initialNavBarRoute.ordinal > targetNavBarRoute.ordinal) {
-                    it.width
-                } else {
-                    -it.width
-                }, 0
-            )
-        } + fadeOut()
-    } else {
-        ExitTransition.None
-    }
-}
-
+/** A screen later in [AppVerifierScreens] slides in from the right, an earlier one from the left. */
 fun NavGraphBuilder.composableWithDefaultSlideTransitions(
     route: AppVerifierScreens,
-    arguments: List<NamedNavArgument> = emptyList(),
-    deepLinks: List<NavDeepLink> = emptyList(),
-    enterTransition: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition?)? = null,
-    exitTransition: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition?)? = null,
-    popEnterTransition: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition?)? = enterTransition,
-    popExitTransition: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition?)? = exitTransition,
-    sizeTransform: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> SizeTransform?)? = null,
     content: @Composable (AnimatedContentScope.(NavBackStackEntry) -> Unit),
 ) {
-    composable(route.name, arguments, deepLinks, if (enterTransition == null) {
-        {
-            getEnterTransition(initialState, targetState)
-        }
-    } else {
-        null
-    }, if (exitTransition == null) {
-        {
-            getExitTransition(initialState, targetState)
-        }
-    } else {
-        null
-    }, if (popEnterTransition == null) {
-        {
-            getEnterTransition(initialState, targetState)
-        }
-    } else {
-        null
-    }, if (popExitTransition == null) {
-        {
-            getExitTransition(initialState, targetState)
-        }
-    } else {
-        null
-    }, sizeTransform, content)
-}
-
-fun NavGraphBuilder.navigationWithDefaultSlideTransitions(
-    startDestination: String,
-    route: AppVerifierScreens,
-    arguments: List<NamedNavArgument> = emptyList(),
-    deepLinks: List<NavDeepLink> = emptyList(),
-    enterTransition: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition?)? = null,
-    exitTransition: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition?)? = null,
-    popEnterTransition: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition?)? = enterTransition,
-    popExitTransition: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition?)? = exitTransition,
-    sizeTransform: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> SizeTransform?)? = null,
-    builder: NavGraphBuilder.() -> Unit,
-) {
-    navigation(startDestination, route.name, arguments, deepLinks, if (enterTransition == null) {
-        {
-            getEnterTransition(initialState, targetState)
-        }
-    } else {
-        null
-    }, if (exitTransition == null) {
-        {
-            getExitTransition(initialState, targetState)
-        }
-    } else {
-        null
-    }, if (popEnterTransition == null) {
-        {
-            getEnterTransition(initialState, targetState)
-        }
-    } else {
-        null
-    }, if (popExitTransition == null) {
-        {
-            getExitTransition(initialState, targetState)
-        }
-    } else {
-        null
-    }, sizeTransform, builder)
+    val enter: AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition = {
+        val direction = if (initialState.screen() > targetState.screen()) -1 else 1
+        slideIn { IntOffset(direction * it.width, 0) } + fadeIn()
+    }
+    val exit: AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition = {
+        val direction = if (initialState.screen() > targetState.screen()) 1 else -1
+        slideOut { IntOffset(direction * it.width, 0) } + fadeOut()
+    }
+    composable(
+        route.name,
+        enterTransition = enter,
+        exitTransition = exit,
+        popEnterTransition = enter,
+        popExitTransition = exit,
+        content = content,
+    )
 }
