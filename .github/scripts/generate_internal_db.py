@@ -103,14 +103,8 @@ def find_unknown_sources(privacyguides_data: list) -> list[str]:
     unknown: set[str] = set()
     for app in privacyguides_data:
         for sig in app.get("signature", []):
-            sources = sig.get("sources", [])
-            if sources:
-                for s in sources:
-                    name = s.get("name", "").strip()
-                    if name and name not in SOURCE_MAP:
-                        unknown.add(name)
-            else:
-                name = sig.get("source", "").strip()
+            for s in sig.get("sources", []):
+                name = s.get("name", "").strip()
                 if name and name not in SOURCE_MAP:
                     unknown.add(name)
     return sorted(unknown)
@@ -162,11 +156,7 @@ def issue_for_source(source: dict) -> str:
 
 def sources_for_signature(sig: dict, display_to_enum: dict[str, str]) -> list[tuple[str, str]]:
     """Sorted, deduplicated (Kotlin source, issue reference) pairs of one signature entry."""
-    sources = sig.get("sources", [])
-    if sources:
-        named = [(s.get("name", "").strip(), issue_for_source(s)) for s in sources]
-    else:
-        named = [(sig.get("source", "").strip(), "")]
+    named = [(s.get("name", "").strip(), issue_for_source(s)) for s in sig.get("sources", [])]
 
     pairs: set[tuple[str, str]] = set()
     for raw_name, issue in named:

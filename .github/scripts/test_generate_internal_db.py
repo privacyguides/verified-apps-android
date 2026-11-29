@@ -76,7 +76,7 @@ class FormatEntryTests(unittest.TestCase):
     DISPLAY_TO_ENUM = {"GitHub": "GITHUB"}
 
     def _sig(self, fingerprint, source="GitHub"):
-        return {"fingerprint": fingerprint, "source": source}
+        return {"fingerprint": fingerprint, "sources": [{"name": source}]}
 
     def test_emits_package_and_fingerprint(self):
         entry = gen.format_entry(
@@ -138,7 +138,7 @@ class ChunkingTests(unittest.TestCase):
         data = [
             {
                 "package": f"com.example.app{i}",
-                "signature": [{"fingerprint": "AA:BB", "source": "GitHub"}],
+                "signature": [{"fingerprint": "AA:BB", "sources": [{"name": "GitHub"}]}],
             }
             for i in range(count)
         ]
