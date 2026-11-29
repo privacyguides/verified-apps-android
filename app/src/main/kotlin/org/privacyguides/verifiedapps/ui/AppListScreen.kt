@@ -79,6 +79,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -565,8 +566,15 @@ private fun AppListEntriesBody(
                                         .flatMap { it.sources }
                                         .distinct()
                                         .joinToString { it.displayName }
+                                } else if (entry.matchesStatusFilter(AppListFilter.VERIFIED)) {
+                                    pluralStringResource(
+                                        R.plurals.app_list_matches,
+                                        info.sources.size,
+                                        info.sources.size,
+                                        info.sources.joinToString { it.displayName },
+                                    )
                                 } else {
-                                    entry.packageName
+                                    stringResource(R.string.app_list_no_matches)
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
