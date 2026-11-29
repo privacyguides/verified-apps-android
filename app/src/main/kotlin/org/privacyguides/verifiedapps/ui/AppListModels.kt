@@ -3,7 +3,6 @@
 
 package org.privacyguides.verifiedapps.ui
 
-import android.content.pm.PackageInfo
 import org.privacyguides.verifiedapps.data.Hashes
 import org.privacyguides.verifiedapps.data.InternalDatabaseInfo
 import org.privacyguides.verifiedapps.data.InternalDatabaseStatus
@@ -16,9 +15,9 @@ enum class AppListTab {
 data class AppListEntry(
     val name: String,
     val packageName: String,
-    val packageInfo: PackageInfo,
     val hashes: Hashes,
-    val internalDatabaseInfo: InternalDatabaseInfo,
+    /** Null for a database package that is not installed. */
+    val internalDatabaseInfo: InternalDatabaseInfo?,
 )
 
 enum class AppListSort {
@@ -32,10 +31,12 @@ enum class AppListFilter {
     VERIFIED,
     NOT_IN_DATABASE,
     MISMATCH,
+    NOT_INSTALLED,
 }
 
 fun defaultStatusFilterMask(): Int =
-    AppListFilter.entries.fold(0) { mask, filter -> mask or statusFilterBit(filter) }
+    AppListFilter.entries.fold(0) { mask, filter -> mask or statusFilterBit(filter) } and
+        statusFilterBit(AppListFilter.NOT_INSTALLED).inv()
 
 fun statusFilterBit(filter: AppListFilter): Int = 1 shl filter.ordinal
 
@@ -57,15 +58,16 @@ fun AppListEntry.matchesSearch(query: String): Boolean {
         packageName.contains(query, ignoreCase = true)
 }
 
-fun AppListEntry.matchesStatusFilter(filter: AppListFilter): Boolean = when (filter) {
-    AppListFilter.VERIFIED ->
-        internalDatabaseInfo.internalDatabaseStatus == InternalDatabaseStatus.MATCH ||
-            internalDatabaseInfo.internalDatabaseStatus == InternalDatabaseStatus.MATCH_OTHER_SOURCE
-    AppListFilter.NOT_IN_DATABASE ->
-        internalDatabaseInfo.internalDatabaseStatus == InternalDatabaseStatus.NOT_FOUND
-    AppListFilter.MISMATCH ->
-        internalDatabaseInfo.internalDatabaseStatus == InternalDatabaseStatus.NOMATCH ||
-            internalDatabaseInfo.internalDatabaseStatus == InternalDatabaseStatus.NOMATCH_OTHER_SOURCE
+fun AppListEntry.matchesStatusFilter(filter: AppListFilter): Boolean {
+    val status = internalDatabaseInfo?.internalDatabaseStatus ?: return filter == AppListFilter.NOT_INSTALLED
+    return when (filter) {
+        AppListFilter.VERIFIED ->
+            status == InternalDatabaseStatus.MATCH || status == InternalDatabaseStatus.MATCH_OTHER_SOURCE
+        AppListFilter.NOT_IN_DATABASE -> status == InternalDatabaseStatus.NOT_FOUND
+        AppListFilter.MISMATCH ->
+            status == InternalDatabaseStatus.NOMATCH || status == InternalDatabaseStatus.NOMATCH_OTHER_SOURCE
+        AppListFilter.NOT_INSTALLED -> false
+    }
 }
 
 fun AppListEntry.matchesStatusFilters(mask: Int): Boolean =
@@ -79,17 +81,18 @@ fun compareAppListEntries(a: AppListEntry, b: AppListEntry, sort: AppListSort): 
     AppListSort.PACKAGE_ASC -> a.packageName.compareTo(b.packageName, ignoreCase = true)
     AppListSort.STATUS -> {
         val order = compareValues(
-            statusSortOrder(a.internalDatabaseInfo.internalDatabaseStatus),
-            statusSortOrder(b.internalDatabaseInfo.internalDatabaseStatus),
+            statusSortOrder(a.internalDatabaseInfo?.internalDatabaseStatus),
+            statusSortOrder(b.internalDatabaseInfo?.internalDatabaseStatus),
         )
         if (order != 0) order else a.name.compareTo(b.name, ignoreCase = true)
     }
 }
 
-private fun statusSortOrder(status: InternalDatabaseStatus): Int = when (status) {
+private fun statusSortOrder(status: InternalDatabaseStatus?): Int = when (status) {
     InternalDatabaseStatus.MATCH -> 0
     InternalDatabaseStatus.MATCH_OTHER_SOURCE -> 1
     InternalDatabaseStatus.NOT_FOUND -> 2
     InternalDatabaseStatus.NOMATCH_OTHER_SOURCE -> 3
     InternalDatabaseStatus.NOMATCH -> 4
+    null -> 5
 }

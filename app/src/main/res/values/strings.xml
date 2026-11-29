@@ -64,6 +64,7 @@ SPDX-License-Identifier: ISC AND MIT
     <string name="app_list_filter_verified">Verified</string>
     <string name="app_list_filter_not_in_database">Unknown</string>
     <string name="app_list_filter_mismatch">Mismatch</string>
+    <string name="app_list_filter_not_installed">Not installed</string>
     <string name="app_list_status_verified">Verified in database</string>
     <string name="app_list_status_mismatch">Fingerprint mismatch</string>
     <string name="app_list_status_unknown">Not in database</string>
