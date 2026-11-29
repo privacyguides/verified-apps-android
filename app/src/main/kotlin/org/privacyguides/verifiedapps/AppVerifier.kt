@@ -7,6 +7,7 @@ package org.privacyguides.verifiedapps
 import android.content.Intent
 import android.graphics.drawable.Drawable
 import android.net.Uri
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContentScope
@@ -38,7 +39,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -112,9 +112,12 @@ fun AppVerifierApp(
     val showSystemApps = preferencesUiState.value.showSystemApps
 
     val appListViewModel: AppListViewModel = viewModel()
-    // Plain remember: after a rotation the new composition starts false, so only a real return rescans.
-    var stopped by remember { mutableStateOf(false) }
-    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { stopped = true }
+    // Saved, so a return that recreates the activity (dark mode, language) still rescans.
+    var stopped by rememberSaveable { mutableStateOf(false) }
+    val activity = LocalActivity.current
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
+        if (activity?.isChangingConfigurations != true) stopped = true
+    }
     LifecycleEventEffect(Lifecycle.Event.ON_START) {
         if (!stopped) return@LifecycleEventEffect
         stopped = false
