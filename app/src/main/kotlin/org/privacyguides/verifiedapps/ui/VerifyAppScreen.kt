@@ -276,6 +276,13 @@ fun VerifyAppScreen(
                             )
                         }
                     }
+                    databaseStatus.explanationRes()?.let {
+                        Text(
+                            text = stringResource(it),
+                            modifier = Modifier.fillMaxWidth(),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
                 }
             }
 
@@ -398,28 +405,11 @@ fun VerifyAppScreen(
                     ) {
                         val verificationData =
                             GitHubAppSubmission.buildVerificationInfo(packageName, hashes)
-                        when (databaseStatus) {
-                            InternalDatabaseStatus.NOT_FOUND -> {
-                                Text(
-                                    text = stringResource(R.string.not_found_submit_message),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                )
-                            }
-                            InternalDatabaseStatus.NOMATCH,
-                            InternalDatabaseStatus.NOMATCH_OTHER_SOURCE,
-                            InternalDatabaseStatus.KEY_NEWER,
-                            -> {
-                                Text(
-                                    text = stringResource(R.string.nomatch_github_submit_message),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                )
-                            }
-                            InternalDatabaseStatus.MATCH,
-                            InternalDatabaseStatus.MATCH_OTHER_SOURCE,
-                            InternalDatabaseStatus.DEBUG_SIGNED,
-                            InternalDatabaseStatus.KEY_OLDER,
-                            null,
-                            -> Unit
+                        if (databaseStatus == InternalDatabaseStatus.NOT_FOUND) {
+                            Text(
+                                text = stringResource(R.string.not_found_submit_message),
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
                         }
                         Button(
                             modifier = Modifier.fillMaxWidth(),

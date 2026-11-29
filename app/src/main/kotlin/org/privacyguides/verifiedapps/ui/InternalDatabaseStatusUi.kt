@@ -42,6 +42,20 @@ fun InternalDatabaseStatus.labelRes(): Int = when (this) {
     InternalDatabaseStatus.KEY_OLDER -> R.string.app_list_status_key_older
 }
 
+/** Explanation shown under an uncommon status on the verify screen, null for the self-explanatory ones. */
+@StringRes
+fun InternalDatabaseStatus.explanationRes(): Int? = when (this) {
+    InternalDatabaseStatus.MATCH,
+    InternalDatabaseStatus.MATCH_OTHER_SOURCE,
+    InternalDatabaseStatus.NOT_FOUND,
+    -> null
+    InternalDatabaseStatus.DEBUG_SIGNED -> R.string.status_explanation_debug_signed
+    InternalDatabaseStatus.NOMATCH_OTHER_SOURCE -> R.string.status_explanation_nomatch_other_source
+    InternalDatabaseStatus.KEY_NEWER -> R.string.status_explanation_key_newer
+    InternalDatabaseStatus.KEY_OLDER -> R.string.status_explanation_key_older
+    InternalDatabaseStatus.NOMATCH -> R.string.status_explanation_nomatch
+}
+
 @Composable
 fun InternalDatabaseStatus.statusIcon(): ImageVector = when (this) {
     InternalDatabaseStatus.MATCH -> Icons.Default.CheckCircle
