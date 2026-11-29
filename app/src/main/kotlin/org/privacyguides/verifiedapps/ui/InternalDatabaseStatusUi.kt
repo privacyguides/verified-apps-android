@@ -69,12 +69,12 @@ fun InternalDatabaseStatus.contentColor(): Color = when (this) {
     InternalDatabaseStatus.MATCH,
     InternalDatabaseStatus.MATCH_OTHER_SOURCE,
     -> if (isSystemInDarkTheme()) TealDarkPrimary else TealPrimary
-    InternalDatabaseStatus.NOMATCH -> MaterialTheme.colorScheme.error
+    InternalDatabaseStatus.NOMATCH,
+    InternalDatabaseStatus.DEBUG_SIGNED,
+    -> MaterialTheme.colorScheme.error
     InternalDatabaseStatus.NOMATCH_OTHER_SOURCE,
     InternalDatabaseStatus.KEY_NEWER,
     -> if (isSystemInDarkTheme()) WarningYellowDark else WarningYellow
     InternalDatabaseStatus.NOT_FOUND -> MaterialTheme.colorScheme.outline
-    InternalDatabaseStatus.DEBUG_SIGNED,
-    InternalDatabaseStatus.KEY_OLDER,
-    -> if (isSystemInDarkTheme()) WarningOrangeDark else WarningOrange
+    InternalDatabaseStatus.KEY_OLDER -> if (isSystemInDarkTheme()) WarningOrangeDark else WarningOrange
 }
