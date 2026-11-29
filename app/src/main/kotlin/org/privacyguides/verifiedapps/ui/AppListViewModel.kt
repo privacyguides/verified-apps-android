@@ -61,12 +61,11 @@ class AppListViewModel(application: Application) : AndroidViewModel(application)
                     getInternalDatabaseInfoFromVerificationInfo = getInternalDatabaseInfoFromVerificationInfo,
                 )
             }
+            val notInstalled = withContext(Dispatchers.Default) {
+                notInstalledEntries(installed, selfPackageName)
+            }
             _uiState.update {
-                it.copy(
-                    userEntries = entries,
-                    notInstalledEntries = notInstalledEntries(installed, selfPackageName),
-                    isLoadingUser = false,
-                )
+                it.copy(userEntries = entries, notInstalledEntries = notInstalled, isLoadingUser = false)
             }
         }
     }
@@ -133,11 +132,14 @@ class AppListViewModel(application: Application) : AndroidViewModel(application)
             } else {
                 null
             }
+            val notInstalled = withContext(Dispatchers.Default) {
+                notInstalledEntries(installed, selfPackageName)
+            }
             _uiState.update { state ->
                 state.copy(
                     userEntries = userEntries,
                     systemEntries = systemEntries ?: state.systemEntries,
-                    notInstalledEntries = notInstalledEntries(installed, selfPackageName),
+                    notInstalledEntries = notInstalled,
                     isRefreshing = false,
                 )
             }
