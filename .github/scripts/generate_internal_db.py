@@ -42,11 +42,12 @@ SOURCE_MAP = {
 
 SCHEMA_VERSION = 4
 
-# Validate package names and fingerprints against strict character sets.
+# Every string written into a Kotlin literal matches one of these, so none needs escaping.
 PACKAGE_RE = re.compile(r"[A-Za-z0-9_.]+")
 FINGERPRINT_RE = re.compile(r"(?:[0-9A-F]{2}:){31}[0-9A-F]{2}")
 ISSUE_RE = re.compile(r"(GH|CB)-[0-9]+")
 SOURCE_NAME_RE = re.compile(r"[A-Za-z0-9 .()'-]+")
+
 ENTRY_RE = re.compile(r"^ +InternalDatabaseVerificationInfo\($", re.MULTILINE)
 
 S4 = "    "
@@ -135,7 +136,7 @@ def enum_entries_for_kotlin(display_to_enum: dict[str, str]) -> list[tuple[str, 
 
 
 def format_source_enum(display_to_enum: dict[str, str]) -> str:
-    lines = ['enum class Source(val displayName: String) {', '    NONE("NONE"), // DO NOT USE IN DATABASE ENTRIES.']
+    lines = ['enum class Source(val displayName: String) {', '    NONE("NONE"), // Never in database entries.']
     for enum_val, display in enum_entries_for_kotlin(display_to_enum):
         lines.append(f'    {enum_val}("{display}"),')
     lines.append("}")
@@ -265,8 +266,6 @@ def generate_kotlin(privacyguides_data: list) -> str:
             ")",
             "",
             "/**",
-            " * The internal verification info database.",
-            " *",
             " * Generated from https://github.com/privacyguides/verified-apps/blob/main/data.yml",
             " * in chunks, because the JVM caps each initializer at 64 KB of bytecode.",
             " */",
