@@ -11,6 +11,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -42,6 +43,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.booleanResource
 import androidx.compose.ui.res.painterResource
@@ -49,6 +51,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.privacyguides.verifiedapps.R
+
+private class AboutRow(
+    @param:StringRes val name: Int,
+    @param:StringRes val description: Int,
+    val icon: ImageVector,
+    val onClick: () -> Unit,
+)
 
 @Composable
 fun AboutScreen(
@@ -183,60 +192,53 @@ fun AboutScreen(
                     )
                 }
             }
-            ListItem(
-                modifier = Modifier.clickable {
-                    openExternalLink(context, "https://www.privacyguides.org/donate")
-                },
-                headlineContent = { Text(stringResource(R.string.donation_setting_name)) },
-                supportingContent = { Text(stringResource(R.string.donation_setting_description)) },
-                trailingContent = {
-                    Icon(Icons.AutoMirrored.Filled.ExitToApp, contentDescription = null)
-                },
-            )
-            ListItem(
-                modifier = Modifier.clickable {
-                    openExternalLink(context, "https://github.com/privacyguides/verified-apps")
-                },
-                headlineContent = { Text(stringResource(R.string.database_setting_name)) },
-                supportingContent = { Text(stringResource(R.string.database_setting_description)) },
-                trailingContent = {
-                    Icon(Icons.AutoMirrored.Filled.ExitToApp, contentDescription = null)
-                },
-            )
-            ListItem(
-                modifier = Modifier.clickable {
-                    openExternalLink(context, "https://github.com/privacyguides/verified-apps-android")
-                },
-                headlineContent = { Text(stringResource(R.string.view_source_code_setting_name)) },
-                supportingContent = { Text(stringResource(R.string.view_source_code_setting_description)) },
-                trailingContent = {
-                    Icon(Icons.AutoMirrored.Filled.ExitToApp, contentDescription = null)
-                },
-            )
-            ListItem(
-                modifier = Modifier.clickable(onClick = onLicenseIconButtonClicked),
-                headlineContent = { Text(stringResource(R.string.license_setting_name)) },
-                supportingContent = { Text(stringResource(R.string.license_setting_description)) },
-                trailingContent = {
-                    Icon(Icons.Filled.Info, contentDescription = null)
-                },
-            )
-            ListItem(
-                modifier = Modifier.clickable(onClick = onPrivacyPolicyIconButtonClicked),
-                headlineContent = { Text(stringResource(R.string.privacy_policy_setting_name)) },
-                supportingContent = { Text(stringResource(R.string.privacy_policy_setting_description)) },
-                trailingContent = {
-                    Icon(Icons.Filled.Info, contentDescription = null)
-                },
-            )
-            ListItem(
-                modifier = Modifier.clickable(onClick = onCreditsIconButtonClicked),
-                headlineContent = { Text(stringResource(R.string.credits_setting_name)) },
-                supportingContent = { Text(stringResource(R.string.credits_setting_description)) },
-                trailingContent = {
-                    Icon(Icons.Filled.Info, contentDescription = null)
-                },
-            )
+            listOf(
+                AboutRow(
+                    R.string.donation_setting_name,
+                    R.string.donation_setting_description,
+                    Icons.AutoMirrored.Filled.ExitToApp,
+                    { openExternalLink(context, "https://www.privacyguides.org/donate") },
+                ),
+                AboutRow(
+                    R.string.database_setting_name,
+                    R.string.database_setting_description,
+                    Icons.AutoMirrored.Filled.ExitToApp,
+                    { openExternalLink(context, "https://github.com/privacyguides/verified-apps") },
+                ),
+                AboutRow(
+                    R.string.view_source_code_setting_name,
+                    R.string.view_source_code_setting_description,
+                    Icons.AutoMirrored.Filled.ExitToApp,
+                    { openExternalLink(context, "https://github.com/privacyguides/verified-apps-android") },
+                ),
+                AboutRow(
+                    R.string.license_setting_name,
+                    R.string.license_setting_description,
+                    Icons.Filled.Info,
+                    onLicenseIconButtonClicked,
+                ),
+                AboutRow(
+                    R.string.privacy_policy_setting_name,
+                    R.string.privacy_policy_setting_description,
+                    Icons.Filled.Info,
+                    onPrivacyPolicyIconButtonClicked,
+                ),
+                AboutRow(
+                    R.string.credits_setting_name,
+                    R.string.credits_setting_description,
+                    Icons.Filled.Info,
+                    onCreditsIconButtonClicked,
+                ),
+            ).forEach { row ->
+                ListItem(
+                    modifier = Modifier.clickable(onClick = row.onClick),
+                    headlineContent = { Text(stringResource(row.name)) },
+                    supportingContent = { Text(stringResource(row.description)) },
+                    trailingContent = {
+                        Icon(row.icon, contentDescription = null)
+                    },
+                )
+            }
         }
     }
 }
