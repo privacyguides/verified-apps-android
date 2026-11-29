@@ -10,11 +10,12 @@ import org.privacyguides.verifiedapps.Source
 data class VerifyAppUiState(
     val name: String = "",
     val packageName: String = "",
-    val hashes: Hashes = Hashes(listOf(Source.NONE), listOf(""), false),
+    /** Empty by default, so a screen restored without its app leaves instead of showing a verdict. */
+    val hashes: Hashes = Hashes(emptyList(), emptyList(), false),
     val icon: Drawable? = null,
     val apkFailedToParse: Boolean = false,
     val isSystemApp: Boolean = false,
-    /** Null for a database app that is not installed. */
+    /** Null for a database app that is not installed, and while an APK loads. */
     val internalDatabaseInfo: InternalDatabaseInfo? = InternalDatabaseInfo(
         InternalDatabaseStatus.NOT_FOUND,
         listOf(Source.NONE),

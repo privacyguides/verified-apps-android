@@ -102,22 +102,9 @@ fun AppVerifierApp(
     val isActionSend = incomingIntent.action == Intent.ACTION_SEND
     val isActionView = incomingIntent.action == Intent.ACTION_VIEW
 
+    // MainActivity starts the load, so the screen never composes with the previous app's state.
     LaunchedEffect(incomingIntent) {
-        val apkUri: Uri? = when {
-            isActionSend -> IntentCompat.getParcelableExtra(
-                incomingIntent,
-                Intent.EXTRA_STREAM,
-                Uri::class.java,
-            )
-            isActionView -> incomingIntent.data
-            else -> null
-        }
-        if (apkUri != null) {
-            verifyAppViewModel.setApkVerificationInfoAndInternalDatabaseStatusFromUri(
-                context.contentResolver,
-                apkUri,
-                context.packageManager,
-            )
+        if (incomingIntent.apkUri() != null) {
             navController.navigate(AppVerifierScreens.VerifyApp.name) {
                 launchSingleTop = true
             }
@@ -307,6 +294,13 @@ fun AppVerifierApp(
             }
         }
     }
+}
+
+/** The APK a Share or "Open with" intent carries, if any. */
+fun Intent.apkUri(): Uri? = when (action) {
+    Intent.ACTION_SEND -> IntentCompat.getParcelableExtra(this, Intent.EXTRA_STREAM, Uri::class.java)
+    Intent.ACTION_VIEW -> data
+    else -> null
 }
 
 fun getStateDestinationRoute(state: NavBackStackEntry): AppVerifierScreens? {

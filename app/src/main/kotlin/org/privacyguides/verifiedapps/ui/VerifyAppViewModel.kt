@@ -21,12 +21,14 @@ import org.privacyguides.verifiedapps.data.VerifyAppUiState
 import org.privacyguides.verifiedapps.github.AppInstallSource
 import org.privacyguides.verifiedapps.internalDatabaseInfoFor
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.security.MessageDigest
 import java.security.cert.CertificateException
@@ -39,6 +41,8 @@ class VerifyAppViewModel(application: Application) : AndroidViewModel(applicatio
     private val _uiState = MutableStateFlow(VerifyAppUiState())
     val uiState: StateFlow<VerifyAppUiState> = _uiState.asStateFlow()
 
+    private var apkLoad: Job? = null
+
     fun setAppVerificationInfo(
         name: String,
         packageName: String,
@@ -46,6 +50,7 @@ class VerifyAppViewModel(application: Application) : AndroidViewModel(applicatio
         internalDatabaseInfo: InternalDatabaseInfo?,
         isSystemApp: Boolean = false,
     ) {
+        apkLoad?.cancel()
         _uiState.update {
             it.copy(
                 name = name,
@@ -84,10 +89,6 @@ class VerifyAppViewModel(application: Application) : AndroidViewModel(applicatio
         return Hashes(listOf(Source.NONE), signatures, hasMultipleSigners)
     }
 
-    fun setApkFailedToParse(b: Boolean) {
-        _uiState.update { it.copy(apkFailedToParse = b) }
-    }
-
     fun getInternalDatabaseInfoFromVerificationInfo(
         verificationInfo: VerificationInfo,
     ): InternalDatabaseInfo = internalDatabaseInfoFor(verificationInfo)
@@ -97,68 +98,75 @@ class VerifyAppViewModel(application: Application) : AndroidViewModel(applicatio
         uri: Uri,
         packageManager: PackageManager,
     ) {
-        // Copying and parsing an APK (potentially hundreds of MB) must never run on
-        // the main thread. State updates flow back through StateFlow, which Compose
-        // collects on the main thread.
-        viewModelScope.launch(Dispatchers.IO) {
-            // A unique cache file per verification avoids concurrent overwrite/delete races.
-            val tempFile = File(
-                getApplication<Application>().cacheDir,
-                "pending-verification-${UUID.randomUUID()}.apk"
-            )
-            try {
-                val copied = contentResolver.openInputStream(uri)?.use { input ->
-                    tempFile.outputStream().use { output -> input.copyTo(output) }
-                    true
-                } ?: false
-                if (!copied) {
-                    setApkFailedToParse(true)
-                    return@launch
-                }
-
-                // Android 9 only collects an archive's certificates when GET_SIGNATURES
-                // is set; without it signingInfo comes back null there.
-                @Suppress("DEPRECATION")
-                val packageInfo = packageManager.getPackageArchiveInfo(
-                    tempFile.path,
-                    PackageManager.GET_SIGNING_CERTIFICATES or PackageManager.GET_SIGNATURES
-                )
-                // No signing info means we cannot produce fingerprints to compare.
-                if (packageInfo?.signingInfo == null) {
-                    setApkFailedToParse(true)
-                    return@launch
-                }
-
-                val applicationInfo = packageInfo.applicationInfo ?: ApplicationInfo()
-                applicationInfo.sourceDir = tempFile.path
-                applicationInfo.publicSourceDir = tempFile.path
-
-                val packageName = packageInfo.packageName
-                val hashes = getHashesFromPackageInfo(packageInfo)
-
-                setAppVerificationInfo(
-                    packageManager.getApplicationLabel(applicationInfo).toString(),
-                    packageName,
-                    hashes,
-                    getInternalDatabaseInfoFromVerificationInfo(
-                        // An APK file is a direct download wherever it is opened from.
-                        VerificationInfo(
-                            packageName,
-                            hashes,
-                            AppInstallSource.APP_SOURCE_DEV_WEBSITE,
-                            packageInfo.isDebugSigned(),
-                        ),
-                    ),
-                    isSystemApp = packageManager.isInstalledSystemPackage(packageName),
-                )
-                setAppIcon(packageManager.getApplicationIcon(applicationInfo))
+        apkLoad?.cancel()
+        // No part of the previous app may show while this one loads.
+        _uiState.value = VerifyAppUiState(internalDatabaseInfo = null)
+        apkLoad = viewModelScope.launch {
+            // Written on the main thread, so a newer request's cancel cannot land between the check and the write.
+            _uiState.value = try {
+                // Copying and parsing an APK (potentially hundreds of MB) must never run on the main thread.
+                withContext(Dispatchers.IO) { readApk(contentResolver, uri, packageManager) }
             } catch (@Suppress("TooGenericExceptionCaught") _: Exception) {
                 // The URI comes from another app: a missing grant or its provider can throw anything.
                 ensureActive()
-                setApkFailedToParse(true)
-            } finally {
-                tempFile.delete()
-            }
+                null
+            } ?: VerifyAppUiState(internalDatabaseInfo = null, apkFailedToParse = true)
+        }
+    }
+
+    /** Null when the APK cannot be read or has no signing info. */
+    private fun readApk(
+        contentResolver: ContentResolver,
+        uri: Uri,
+        packageManager: PackageManager,
+    ): VerifyAppUiState? {
+        // A unique cache file per verification avoids concurrent overwrite/delete races.
+        val tempFile = File(
+            getApplication<Application>().cacheDir,
+            "pending-verification-${UUID.randomUUID()}.apk"
+        )
+        try {
+            val copied = contentResolver.openInputStream(uri)?.use { input ->
+                tempFile.outputStream().use { output -> input.copyTo(output) }
+                true
+            } ?: false
+            if (!copied) return null
+
+            // Android 9 only collects an archive's certificates when GET_SIGNATURES
+            // is set; without it signingInfo comes back null there.
+            @Suppress("DEPRECATION")
+            val packageInfo = packageManager.getPackageArchiveInfo(
+                tempFile.path,
+                PackageManager.GET_SIGNING_CERTIFICATES or PackageManager.GET_SIGNATURES
+            )
+            // No signing info means we cannot produce fingerprints to compare.
+            if (packageInfo?.signingInfo == null) return null
+
+            val applicationInfo = packageInfo.applicationInfo ?: ApplicationInfo()
+            applicationInfo.sourceDir = tempFile.path
+            applicationInfo.publicSourceDir = tempFile.path
+
+            val packageName = packageInfo.packageName
+            val hashes = getHashesFromPackageInfo(packageInfo)
+
+            return VerifyAppUiState(
+                name = packageManager.getApplicationLabel(applicationInfo).toString(),
+                packageName = packageName,
+                hashes = hashes,
+                icon = packageManager.getApplicationIcon(applicationInfo),
+                isSystemApp = packageManager.isInstalledSystemPackage(packageName),
+                internalDatabaseInfo = getInternalDatabaseInfoFromVerificationInfo(
+                    // An APK file is a direct download wherever it is opened from.
+                    VerificationInfo(
+                        packageName,
+                        hashes,
+                        AppInstallSource.APP_SOURCE_DEV_WEBSITE,
+                        packageInfo.isDebugSigned(),
+                    ),
+                ),
+            )
+        } finally {
+            tempFile.delete()
         }
     }
 }
