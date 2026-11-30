@@ -169,45 +169,6 @@ fun VerifyAppScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-        val senderInfo = sender?.internalDatabaseInfo
-        if (sender != null && senderInfo != null) {
-            val senderStatus = senderInfo.internalDatabaseStatus
-            Card(
-                onClick = onSenderClick,
-                modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.large,
-            ) {
-                ListItem(
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    leadingContent = {
-                        Icon(
-                            imageVector = senderInfo.statusIcon(),
-                            // The supporting text states the status.
-                            contentDescription = null,
-                            tint = senderStatus.contentColor(),
-                        )
-                    },
-                    headlineContent = { Text(stringResource(R.string.shared_from, sender.name)) },
-                    supportingContent = {
-                        Text(
-                            text = if (senderStatus == InternalDatabaseStatus.MATCH) {
-                                stringResource(R.string.sender_status_verified, sender.name)
-                            } else {
-                                stringResource(
-                                    R.string.sender_status_other,
-                                    sender.name,
-                                    stringResource(senderStatus.labelRes()),
-                                )
-                            },
-                            color = senderStatus.contentColor(),
-                        )
-                    },
-                    trailingContent = {
-                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
-                    },
-                )
-            }
-        }
         if (apkFailedToParse) {
             Card(
                 modifier = Modifier.fillMaxWidth(),
@@ -414,6 +375,46 @@ fun VerifyAppScreen(
                             }
                         }
                     }
+                }
+            }
+
+            val senderInfo = sender?.internalDatabaseInfo
+            if (sender != null && senderInfo != null) {
+                val senderStatus = senderInfo.internalDatabaseStatus
+                Card(
+                    onClick = onSenderClick,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = MaterialTheme.shapes.large,
+                ) {
+                    ListItem(
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                        leadingContent = {
+                            Icon(
+                                imageVector = senderInfo.statusIcon(),
+                                // The supporting text states the status.
+                                contentDescription = null,
+                                tint = senderStatus.contentColor(),
+                            )
+                        },
+                        headlineContent = { Text(stringResource(R.string.shared_from, sender.name)) },
+                        supportingContent = {
+                            Text(
+                                text = if (senderStatus == InternalDatabaseStatus.MATCH) {
+                                    stringResource(R.string.sender_status_verified, sender.name)
+                                } else {
+                                    stringResource(
+                                        R.string.sender_status_other,
+                                        sender.name,
+                                        stringResource(senderStatus.labelRes()),
+                                    )
+                                },
+                                color = senderStatus.contentColor(),
+                            )
+                        },
+                        trailingContent = {
+                            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+                        },
+                    )
                 }
             }
 
