@@ -22,6 +22,7 @@ jobs:
     outputs:
       path: ${{ steps.apk.outputs.path }}
       idsig: ${{ steps.apk.outputs.idsig }}
+      changelog: ${{ steps.changelog.outputs.text }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -73,6 +74,7 @@ jobs:
       # The release is immutable and Play rejects notes over 500 characters, so
       # a bad changelog must stop the tag here, not at the Play upload.
       - name: Check Play changelog for this version
+        id: changelog-file
         env:
           TAG: ${{ github.ref_name }}
         run: |
@@ -89,6 +91,20 @@ jobs:
             exit 1
           fi
           echo "${FILE} has ${LENGTH} characters."
+          echo "path=${FILE}" >> "$GITHUB_OUTPUT"
+
+      # One Markdown bullet per changelog line, for the GitHub release notes.
+      - name: Format changelog for release notes
+        id: changelog
+        env:
+          FILE: ${{ steps.changelog-file.outputs.path }}
+        run: |
+          {
+            echo "text<<CHANGELOG_EOF"
+            sed -e '/^[[:space:]]*$/d' -e 's/^/- /' "$FILE"
+            echo
+            echo "CHANGELOG_EOF"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Prepare release keystore
         run: |
@@ -302,30 +318,39 @@ jobs:
           artifactErrorsFailBuild: true
           draft: true
           body: |
+            ## What's new
+
+            ${{ needs.build.outputs.changelog }}
+
+            ---
+
             Verified Apps is an app signing certificate hash viewer and verifier. It checks your installed apps (or any APK file) against a built-in database of known-good app signing fingerprints.
 
             You can share or copy verification info for use outside the app. If an app is not in the database, you'll have the option to open a pre-filled GitHub submission issue in your browser.
 
-            This is a fork of [AppVerifier](https://github.com/soupslurpr/AppVerifier), but many components have been removed, so it no longer serves the same purpose. Notably, it no longer includes peer-to-peer verification via clipboard sharing. This app **only** checks apps against our crowdsourced database.
+            This is a fork of AppVerifier, but many components have been removed, so it no longer serves the same purpose. Notably, it no longer includes peer-to-peer verification via clipboard sharing. This app **only** checks apps against our crowdsourced database.
 
-            [<img src="https://raw.githubusercontent.com/ImranR98/Obtainium/b1c8ac6f2ab08497189721a788a5763e28ff64cd/assets/graphics/badge_obtainium.png"
-                alt="Get it on Obtainium"
-                height="80">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22org.privacyguides.verifiedapps%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fprivacyguides%2Fverified-apps-android%22%2C%22author%22%3A%22privacyguides%22%2C%22name%22%3A%22Verified%20Apps%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Atrue%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22verifyLatestTag%5C%22%3Afalse%2C%5C%22sortMethodChoice%5C%22%3A%5C%22date%5C%22%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22releaseTitleAsVersion%5C%22%3Atrue%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%22%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22%5C%22%2C%5C%22appAuthor%5C%22%3A%5C%22%5C%22%2C%5C%22shizukuPretendToBeGooglePlay%5C%22%3Afalse%2C%5C%22allowInsecure%5C%22%3Afalse%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22about%5C%22%3A%5C%22%5C%22%2C%5C%22refreshBeforeDownload%5C%22%3Afalse%2C%5C%22includeZips%5C%22%3Afalse%2C%5C%22zippedApkFilterRegEx%5C%22%3A%5C%22%5C%22%7D%22%2C%22overrideSource%22%3Anull%7D)[<img src="https://f-droid.org/badge/get-it-on.png"
-                alt="Get it on F-Droid"
-                height="80">](https://privacyguides.github.io/fdroid/repo/)[<img src="https://camo.githubusercontent.com/6db97bf4a0c8091913dc2c6374c9531d2ce6bb5ebe39874f39bc023b6bebc122/68747470733a2f2f6769746c61622e636f6d2f497a7a794f6e44726f69642f7265706f2f2d2f7261772f6d61737465722f6173736574732f497a7a794f6e44726f69642e706e67" height="80" alt="Get it at IzzyOnDroid">](https://apt.izzysoft.de/fdroid/index/apk/org.privacyguides.verifiedapps)
+            <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22org.privacyguides.verifiedapps%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fprivacyguides%2Fverified-apps-android%22%2C%22author%22%3A%22privacyguides%22%2C%22name%22%3A%22Verified%20Apps%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Atrue%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22verifyLatestTag%5C%22%3Afalse%2C%5C%22sortMethodChoice%5C%22%3A%5C%22date%5C%22%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22releaseTitleAsVersion%5C%22%3Atrue%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%22%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22%5C%22%2C%5C%22appAuthor%5C%22%3A%5C%22%5C%22%2C%5C%22shizukuPretendToBeGooglePlay%5C%22%3Afalse%2C%5C%22allowInsecure%5C%22%3Afalse%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22about%5C%22%3A%5C%22%5C%22%2C%5C%22refreshBeforeDownload%5C%22%3Afalse%2C%5C%22includeZips%5C%22%3Afalse%2C%5C%22zippedApkFilterRegEx%5C%22%3A%5C%22%5C%22%7D%22%2C%22overrideSource%22%3Anull%7D" target="_blank">
+            <img height="80" alt="Get it on Obtainium" src="https://github.com/user-attachments/assets/5f4cda57-970b-4558-8a38-57e913fafac8" /></a>
+
+            <a href="https://privacyguides.github.io/fdroid/repo/" target="_blank">
+            <img height="80" alt="Get it on F-Droid" src="https://github.com/user-attachments/assets/a32cb526-6158-4045-b686-9e03979e07d7" /></a>
+
+            <a href="https://apt.izzysoft.de/fdroid/index/apk/org.privacyguides.verifiedapps" target="_blank">
+            <img height="80" alt="Get it on IzzyOnDroid" src="https://github.com/user-attachments/assets/e5be069e-db68-430e-8213-858da5d0426d" /></a>
 
             ```
             org.privacyguides.verifiedapps
             40:5C:6B:D2:CA:7C:3A:AE:8F:46:3C:6F:8B:55:BC:F0:DD:AC:43:1C:5E:D8:EA:FF:65:D1:06:C9:81:7A:20:7F
             ```
 
-            **This app shouldn't/can't be used to verify itself.** We do not recommend any specific way to verify the signing certificate of the APK file you've downloaded. However, many people use an AppVerifier install they trust to check the signatures of their APK files. Obtainium is another app which can display the signing certificate of apps it's downloaded.
+            > [!IMPORTANT]
+            > **This app shouldn't/can't be used to verify itself.** We do not recommend any specific way to verify the signing certificate of the APK file you've downloaded. However, many people use an [AppVerifier](https://github.com/soupslurpr/AppVerifier) install they trust to check the signatures of their APK files. Obtainium is another app which can display the signing certificate of apps it's downloaded.
 
             ---
 
-            [<img src="https://raw.githubusercontent.com/steverichey/google-play-badge-svg/266d2b2df26f10d3c00b8129a0bd9f6da6b19f00/img/en_get.svg"
-                alt="Get it on Google Play"
-                height="80">](https://play.google.com/store/apps/details?id=org.privacyguides.verifiedapps.play)
+            <a href="https://play.google.com/store/apps/details?id=org.privacyguides.verifiedapps.play">
+            <img height="80" alt="Get it on Google Play" src="https://github.com/user-attachments/assets/d8c4a73b-32b9-428b-a039-8c2c62944002" /></a>
 
             Google Play builds are now available for open testing: <https://play.google.com/apps/testing/org.privacyguides.verifiedapps.play>
 
@@ -333,4 +358,3 @@ jobs:
             org.privacyguides.verifiedapps.play
             E8:58:37:5B:7C:45:CF:C1:D4:E4:F5:1B:4A:D6:59:73:5B:38:2C:82:4F:E2:24:48:36:A8:14:AD:7A:F3:00:61
             ```
-
