@@ -1,0 +1,4 @@
+Add button to submit cases of debug-signed apps in the wild.
+Add banner displaying the verification status of the source of shared APKs.
+Link to our F-Droid repo inside the app.
+Database update.
