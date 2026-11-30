@@ -244,10 +244,12 @@ fun VerifyAppScreen(
                 }
             }
 
+            // A debug key says nothing about who built the app, so it is reported, not submitted.
+            val reportsDebugCertificate = databaseStatus == InternalDatabaseStatus.DEBUG_SIGNED ||
+                databaseStatus == InternalDatabaseStatus.DEBUG_IN_THE_WILD
             val showGitHubSubmit = when {
-                // A debug key says nothing about who built the app, so it is not worth submitting.
-                databaseStatus == null || databaseStatus == InternalDatabaseStatus.DEBUG_SIGNED -> false
-                alwaysShowGitHubSubmit -> true
+                databaseStatus == null -> false
+                reportsDebugCertificate || alwaysShowGitHubSubmit -> true
                 databaseStatus in listOf(
                     InternalDatabaseStatus.NOMATCH,
                     InternalDatabaseStatus.NOMATCH_OTHER_SOURCE,
@@ -301,9 +303,13 @@ fun VerifyAppScreen(
                         )
                     }
                     if (showGitHubSubmit) {
-                        if (databaseStatus == InternalDatabaseStatus.NOT_FOUND) {
+                        when (databaseStatus) {
+                            InternalDatabaseStatus.NOT_FOUND -> R.string.not_found_submit_message
+                            InternalDatabaseStatus.DEBUG_SIGNED -> R.string.debug_signed_report_message
+                            else -> null
+                        }?.let {
                             Text(
-                                text = stringResource(R.string.not_found_submit_message),
+                                text = stringResource(it),
                                 modifier = Modifier.fillMaxWidth(),
                                 style = MaterialTheme.typography.bodyMedium,
                             )
@@ -317,6 +323,7 @@ fun VerifyAppScreen(
                                     appLabel = name,
                                     hashes = hashes,
                                     installSource = internalDatabaseInfo?.installSource?.takeIf { isApkFile },
+                                    debugCertificate = reportsDebugCertificate,
                                 )
                                 if (isGitHubAppInstalled(context.packageManager)) {
                                     pendingGitHubSubmissionUri = issueUri
@@ -325,9 +332,18 @@ fun VerifyAppScreen(
                                 }
                             },
                         ) {
-                            Text(stringResource(R.string.submit_on_github))
+                            Text(
+                                stringResource(
+                                    if (reportsDebugCertificate) {
+                                        R.string.report_on_github
+                                    } else {
+                                        R.string.submit_on_github
+                                    },
+                                ),
+                            )
                         }
-                        if (showCodebergSubmit) {
+                        // The Codeberg button opens the submission form, which is not for debug certificates.
+                        if (showCodebergSubmit && !reportsDebugCertificate) {
                             Button(
                                 modifier = Modifier.fillMaxWidth(),
                                 onClick = {

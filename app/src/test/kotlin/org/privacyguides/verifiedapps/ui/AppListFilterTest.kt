@@ -69,12 +69,14 @@ class AppListFilterTest {
             InternalDatabaseStatus.KEY_NEWER,
             InternalDatabaseStatus.NOMATCH_OTHER_SOURCE,
             InternalDatabaseStatus.KEY_OLDER,
+            InternalDatabaseStatus.DEBUG_IN_THE_WILD,
             InternalDatabaseStatus.DEBUG_SIGNED,
         ).map(::entry)
         assertEquals(ordered, ordered.reversed().sortedWith { a, b -> compareAppListEntries(a, b, AppListSort.STATUS) })
         for (status in listOf(
             InternalDatabaseStatus.KEY_NEWER,
             InternalDatabaseStatus.KEY_OLDER,
+            InternalDatabaseStatus.DEBUG_IN_THE_WILD,
             InternalDatabaseStatus.DEBUG_SIGNED,
         )) {
             AppListFilter.entries.forEach { filter ->

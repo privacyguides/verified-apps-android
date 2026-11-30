@@ -192,7 +192,8 @@ fun AboutScreen(
                     )
                 }
             }
-            listOf(
+            val playBuild = booleanResource(R.bool.play_build)
+            listOfNotNull(
                 AboutRow(
                     R.string.donation_setting_name,
                     R.string.donation_setting_description,
@@ -205,6 +206,18 @@ fun AboutScreen(
                     Icons.AutoMirrored.Filled.ExitToApp,
                     { openExternalLink(context, "https://github.com/privacyguides/verified-apps") },
                 ),
+                // Play policy: no pointing users at another update channel.
+                AboutRow(
+                    R.string.fdroid_repo_setting_name,
+                    R.string.fdroid_repo_setting_description,
+                    Icons.AutoMirrored.Filled.ExitToApp,
+                    {
+                        openExternalLink(
+                            context,
+                            "https://fdroid.link/#https://103.17.154.77/fdroid/privacyguides/fdroid/repo?fingerprint=14E81B3EB0D5682C6E822D2840E89685B2419E9188FC643C072433DCFA5C69B7",
+                        )
+                    },
+                ).takeUnless { playBuild },
                 AboutRow(
                     R.string.view_source_code_setting_name,
                     R.string.view_source_code_setting_description,

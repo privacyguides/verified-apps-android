@@ -75,6 +75,7 @@ SPDX-License-Identifier: ISC AND MIT
     <string name="app_list_status_verified_other_source">Verified from another source</string>
     <string name="app_list_status_source_not_in_database">Install source not in database</string>
     <string name="app_list_status_debug_signed">Signed with a debug certificate</string>
+    <string name="app_list_status_debug_in_the_wild">Debug certificate in the wild</string>
     <string name="app_list_status_key_newer">Newer key than in database</string>
     <string name="app_list_status_key_older">Older key than in database</string>
     <string name="apk_failed_to_parse_title">APK failed to parse</string>
@@ -93,6 +94,8 @@ SPDX-License-Identifier: ISC AND MIT
     <string name="donation_setting_description">Help Privacy Guides by making a donation in your web browser to support our non-profit mission</string>
     <string name="database_setting_name">Database</string>
     <string name="database_setting_description">View the crowdsourced database repository on the GitHub website in your web browser</string>
+    <string name="fdroid_repo_setting_name">Add our F-Droid Repo</string>
+    <string name="fdroid_repo_setting_description">If you haven\'t already, add our F-Droid repo to receive direct updates for this app</string>
     <string name="advanced">Advanced</string>
     <string name="has_multiple_signers_debug">hasMultipleSigners: %1$s</string>
     <string name="show_hasmultiplesigners_setting_name">Show hasMultipleSigners</string>
@@ -101,11 +104,14 @@ SPDX-License-Identifier: ISC AND MIT
     <string name="show_sharing_tools_setting_description">Shows share and copy verification info buttons on the app verification screen</string>
     <string name="not_found_submit_message">We don\'t have a record of this app (yet). Please submit the signing information below to our issue tracker. Our team will investigate the legitimacy of your submission, we\'ll let you know our findings, and you\'ll help contribute to our crowdsourced database!</string>
     <string name="status_explanation_debug_signed">This app is signed with a debug certificate, which is not secure. It may also indicate the app is not genuine, especially if you are not a developer. Please investigate further!</string>
+    <string name="debug_signed_report_message">If you are not the developer of this app, please report it to our issue tracker. We are surveying how often apps signed with debug certificates are distributed to the public.</string>
+    <string name="status_explanation_debug_in_the_wild">This app is signed with a debug certificate, which is not secure. Our sources say this matches what the developer distributes online, but the trust model of this app is compromised.</string>
     <string name="status_explanation_nomatch_other_source">This app doesn\'t match what we have in our database, but we also don\'t have a database entry for this app from the place you installed it. This app may not be genuine, or we may need you to submit it so we know the store this key comes from. Please make a submission to our database!</string>
     <string name="status_explanation_key_newer">This app appears to have a key that was rotated past the key we have in our database. This could mean the app is not genuine, but it more likely means our database is older than the app you have installed. Please make a submission to our database!</string>
     <string name="status_explanation_key_older">Our database has a key rotation recorded for this app, but your install isn\'t signed with the new key. This usually means the developer has updated their key, but you haven\'t updated your app. Please update this app! If you are on the latest update and this status hasn\'t changed, please submit this to our database for us to take a look.</string>
     <string name="status_explanation_nomatch">This app doesn\'t match the information we have. This app may be non-genuine, but it could also be outdated, or our database could be outdated. Please treat this app with suspicion and open an app submission on our issue tracker immediately!</string>
     <string name="submit_on_github">Submit on GitHub</string>
+    <string name="report_on_github">Report on GitHub</string>
     <string name="github_app_submission_warning_title">GitHub app installed</string>
     <string name="github_app_submission_warning_message">You have the GitHub app installed, which does not preserve the prefilled issue form fields. We\'ll try to open the form in your browser, but some browsers may still open GitHub links in the GitHub app, which can create a blank issue. If that happens you will need to stop your default browser from opening links in apps, or uninstall GitHub, before this button will work. And tell GitHub to fix their broken app!</string>
     <string name="github_app_submission_warning_continue">Open anyway</string>

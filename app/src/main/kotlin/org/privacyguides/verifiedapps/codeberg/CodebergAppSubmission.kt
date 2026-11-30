@@ -32,7 +32,7 @@ object CodebergAppSubmission {
             .appendQueryParameter("template", TEMPLATE)
             .appendQueryParameter("title", title)
             .appendQueryParameter("verificationInfo", verificationInfo)
-            .appendQueryParameter("verifierSource", GitHubAppSubmission.VERIFIER_SOURCE_VERIFIED_APPS)
+            .appendQueryParameter("verifier", GitHubAppSubmission.VERIFIER_VERIFIED_APPS)
             .build()
     }
 }

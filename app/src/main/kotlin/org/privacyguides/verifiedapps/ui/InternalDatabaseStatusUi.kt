@@ -38,6 +38,7 @@ fun InternalDatabaseStatus.labelRes(): Int = when (this) {
     InternalDatabaseStatus.NOMATCH_OTHER_SOURCE -> R.string.app_list_status_source_not_in_database
     InternalDatabaseStatus.NOT_FOUND -> R.string.app_list_status_unknown
     InternalDatabaseStatus.DEBUG_SIGNED -> R.string.app_list_status_debug_signed
+    InternalDatabaseStatus.DEBUG_IN_THE_WILD -> R.string.app_list_status_debug_in_the_wild
     InternalDatabaseStatus.KEY_NEWER -> R.string.app_list_status_key_newer
     InternalDatabaseStatus.KEY_OLDER -> R.string.app_list_status_key_older
 }
@@ -50,6 +51,7 @@ fun InternalDatabaseStatus.explanationRes(): Int? = when (this) {
     InternalDatabaseStatus.NOT_FOUND,
     -> null
     InternalDatabaseStatus.DEBUG_SIGNED -> R.string.status_explanation_debug_signed
+    InternalDatabaseStatus.DEBUG_IN_THE_WILD -> R.string.status_explanation_debug_in_the_wild
     InternalDatabaseStatus.NOMATCH_OTHER_SOURCE -> R.string.status_explanation_nomatch_other_source
     InternalDatabaseStatus.KEY_NEWER -> R.string.status_explanation_key_newer
     InternalDatabaseStatus.KEY_OLDER -> R.string.status_explanation_key_older
@@ -63,7 +65,9 @@ fun InternalDatabaseStatus.statusIcon(): ImageVector = when (this) {
     InternalDatabaseStatus.NOMATCH -> Icons.Default.Report
     InternalDatabaseStatus.NOMATCH_OTHER_SOURCE -> Icons.Default.Warning
     InternalDatabaseStatus.NOT_FOUND -> Icons.AutoMirrored.Filled.HelpOutline
-    InternalDatabaseStatus.DEBUG_SIGNED -> ImageVector.vectorResource(R.drawable.ic_settings_alert)
+    InternalDatabaseStatus.DEBUG_SIGNED,
+    InternalDatabaseStatus.DEBUG_IN_THE_WILD,
+    -> ImageVector.vectorResource(R.drawable.ic_settings_alert)
     InternalDatabaseStatus.KEY_NEWER -> Icons.Default.Update
     InternalDatabaseStatus.KEY_OLDER -> Icons.Default.History
 }
@@ -90,5 +94,6 @@ fun InternalDatabaseStatus.contentColor(): Color = when (this) {
     InternalDatabaseStatus.NOT_FOUND -> MaterialTheme.colorScheme.outline
     InternalDatabaseStatus.NOMATCH_OTHER_SOURCE,
     InternalDatabaseStatus.KEY_OLDER,
+    InternalDatabaseStatus.DEBUG_IN_THE_WILD,
     -> if (isSystemInDarkTheme()) WarningOrangeDark else WarningOrange
 }

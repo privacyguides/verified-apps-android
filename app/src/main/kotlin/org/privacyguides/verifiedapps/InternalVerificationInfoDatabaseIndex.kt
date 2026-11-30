@@ -59,7 +59,10 @@ internal fun internalDatabaseInfoFor(
         return InternalDatabaseInfo(status, listOf(Source.NONE), verificationInfo.installSource)
     }
     val sources = matching.flatMap { it.sources }.distinct()
-    val status = if (installSources.isEmpty() ||
+    val status = if (verificationInfo.debugSigned) {
+        // The entry records what is distributed, so the debug key is in use outside development.
+        InternalDatabaseStatus.DEBUG_IN_THE_WILD
+    } else if (installSources.isEmpty() ||
         sources.any {
             it in installSources || it == Source.HTTPS_VERIFIED_DOMAIN || it == Source.DNS_VERIFIED_DOMAIN
         }

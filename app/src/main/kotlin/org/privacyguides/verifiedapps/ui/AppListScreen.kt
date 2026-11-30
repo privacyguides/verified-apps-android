@@ -88,6 +88,7 @@ import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.privacyguides.verifiedapps.R
+import org.privacyguides.verifiedapps.Source
 import org.privacyguides.verifiedapps.data.Hashes
 import org.privacyguides.verifiedapps.data.InternalDatabaseInfo
 import org.privacyguides.verifiedapps.internalVerificationInfoDatabaseByPackage
@@ -537,7 +538,8 @@ private fun AppListEntriesBody(
                                         .flatMap { it.sources }
                                         .distinct()
                                         .joinToString { it.displayName }
-                                } else if (entry.matchesStatusFilter(AppListFilter.VERIFIED)) {
+                                } else if (Source.NONE !in info.sources) {
+                                    // Only a status with a matching entry carries real sources.
                                     pluralStringResource(
                                         R.plurals.app_list_matches,
                                         info.sources.size,

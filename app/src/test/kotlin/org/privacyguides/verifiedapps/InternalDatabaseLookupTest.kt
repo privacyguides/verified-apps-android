@@ -120,10 +120,10 @@ class InternalDatabaseLookupTest {
     }
 
     @Test
-    fun debugSigned_onlyForAbsentPackages() {
+    fun debugSigned_neverHidesAMismatch() {
         for ((packageName, fingerprints, status) in listOf(
             Triple("com.other", listOf(fingerprint), InternalDatabaseStatus.DEBUG_SIGNED),
-            Triple(entry.packageName, listOf(fingerprint), InternalDatabaseStatus.MATCH),
+            Triple(entry.packageName, listOf(fingerprint), InternalDatabaseStatus.DEBUG_IN_THE_WILD),
             Triple(entry.packageName, listOf("DD:EE:FF"), InternalDatabaseStatus.NOMATCH),
         )) {
             val result = internalDatabaseInfoFor(

@@ -8,9 +8,10 @@ import android.net.Uri
 import org.privacyguides.verifiedapps.data.Hashes
 
 /**
- * Builds a GitHub "new issue" URL that opens [app-submission.yml] with prefilled form fields.
+ * Builds a GitHub "new issue" URL that opens [app-submission.yml] or [app-debug-in-wild.yml] with
+ * prefilled form fields.
  *
- * Field IDs match https://github.com/privacyguides/verified-apps/blob/main/.github/ISSUE_TEMPLATE/app-submission.yml
+ * Field IDs match the forms in https://github.com/privacyguides/verified-apps/tree/main/.github/ISSUE_TEMPLATE
  */
 object GitHubAppSubmission {
 
@@ -18,9 +19,10 @@ object GitHubAppSubmission {
         "https://github.com/privacyguides/verified-apps/issues/new"
 
     private const val TEMPLATE = "app-submission.yml"
+    private const val DEBUG_CERTIFICATE_TEMPLATE = "app-debug-in-wild.yml"
 
-    /** Dropdown option text must match the issue form exactly. */
-    const val VERIFIER_SOURCE_VERIFIED_APPS = "N/A - I'm using Verified Apps from PrivacyGuides"
+    /** Dropdown option text must match the issue forms exactly. */
+    const val VERIFIER_VERIFIED_APPS = "Verified Apps (@privacyguides)"
 
     fun newIssueUri(
         packageManager: PackageManager,
@@ -29,25 +31,27 @@ object GitHubAppSubmission {
         hashes: Hashes,
         /** The source an APK file was checked against; null for an installed app, whose source is detected here. */
         installSource: String?,
+        /** Opens the debug certificate report form instead of the submission form. */
+        debugCertificate: Boolean = false,
     ): Uri {
         val verificationInfo = buildVerificationInfo(packageName, hashes)
-        val title = buildTitle(appLabel, packageName)
+        val title = buildTitle(appLabel, packageName, debugCertificate)
         val appSource = installSource ?: AppInstallSource.detectAppSource(packageManager, packageName)
 
         return Uri.parse(NEW_ISSUE_URI).buildUpon()
-            .appendQueryParameter("template", TEMPLATE)
+            .appendQueryParameter("template", if (debugCertificate) DEBUG_CERTIFICATE_TEMPLATE else TEMPLATE)
             .appendQueryParameter("title", title)
             .appendQueryParameter("verificationInfo", verificationInfo)
             .appendQueryParameter("appSource", appSource)
-            .appendQueryParameter("verifierSource", VERIFIER_SOURCE_VERIFIED_APPS)
+            .appendQueryParameter("verifier", VERIFIER_VERIFIED_APPS)
             .build()
     }
 
     fun buildVerificationInfo(packageName: String, hashes: Hashes): String =
         "$packageName\n${hashes.hashes.joinToString("\n")}"
 
-    fun buildTitle(appLabel: String, packageName: String): String {
+    fun buildTitle(appLabel: String, packageName: String, debugCertificate: Boolean = false): String {
         val name = appLabel.trim().ifEmpty { packageName.trim() }
-        return "[New]: $name"
+        return "${if (debugCertificate) "[Debug Cert]" else "[New]"}: $name"
     }
 }
