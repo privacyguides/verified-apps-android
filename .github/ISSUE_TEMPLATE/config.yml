@@ -1,0 +1,4 @@
+contact_links:
+  - name: Submit an app
+    url: https://github.com/privacyguides/verified-apps/issues
+    about: Please submit apps in the privacyguides/verified-apps repo instead of here
