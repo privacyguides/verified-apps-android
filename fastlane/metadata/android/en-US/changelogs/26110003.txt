@@ -1,0 +1,7 @@
+New statuses: apps signed with a newer or older key from our database are now told apart from mismatches, and apps signed with a debug certificate are flagged in red.
+A missing install source is now orange, and uncommon statuses are explained on the Verify App screen.
+The app list rescans when you return to the app.
+Apps with several signers can now match the database.
+Verified marks stay green with dynamic color.
+Fixes a crash and several APK-sharing bugs.
+Database update.
