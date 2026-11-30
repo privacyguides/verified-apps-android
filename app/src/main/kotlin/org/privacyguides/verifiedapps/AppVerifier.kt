@@ -74,6 +74,8 @@ import org.privacyguides.verifiedapps.ui.VerifyAppViewModel
 enum class AppVerifierScreens {
     MainTabs,
     VerifyApp,
+    /** The app that sent the APK on [VerifyApp], opened from there. */
+    VerifyAppSender,
     License,
     PrivacyPolicy,
     Credits,
@@ -109,6 +111,8 @@ fun AppVerifierApp(
     LaunchedEffect(newIntent, backStackEntry != null) {
         if (newIntent?.apkUri() != null && backStackEntry != null) {
             navController.navigate(AppVerifierScreens.VerifyApp.name) {
+                // The previous APK's sender, if open, goes with it.
+                popUpTo(AppVerifierScreens.VerifyAppSender.name) { inclusive = true }
                 launchSingleTop = true
             }
         }
@@ -320,7 +324,41 @@ fun AppVerifierApp(
                     preferencesUiState.value.showCodebergSubmit,
                     verifyAppUiState.value.isSystemApp,
                     verifyAppUiState.value.isApkFile,
+                    verifyAppUiState.value.sender,
+                    onSenderClick = {
+                        navController.navigate(AppVerifierScreens.VerifyAppSender.name) { launchSingleTop = true }
+                    },
                 )
+            }
+            composableWithDefaultSlideTransitions(route = AppVerifierScreens.VerifyAppSender) {
+                val leave = fun() {
+                    // A second tap lands during the exit animation, when the screen below is already current.
+                    if (navController.currentDestination?.route == AppVerifierScreens.VerifyAppSender.name) {
+                        navController.popBackStack()
+                    }
+                }
+                // The sender belongs to the APK below: it is gone while that one loads again after process death.
+                val sender = verifyAppUiState.value.sender
+                if (sender == null) {
+                    LaunchedEffect(Unit) { leave() }
+                } else {
+                    VerifyAppScreen(
+                        onNavigateUp = leave,
+                        sender.icon,
+                        sender.name,
+                        sender.packageName,
+                        sender.hashes,
+                        leave,
+                        sender.internalDatabaseInfo,
+                        sender.apkFailedToParse,
+                        preferencesUiState.value.showHasMultipleSigners,
+                        preferencesUiState.value.showSharingTools,
+                        preferencesUiState.value.alwaysShowGitHubSubmit,
+                        preferencesUiState.value.showCodebergSubmit,
+                        sender.isSystemApp,
+                        sender.isApkFile,
+                    )
+                }
             }
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.License) {
                 TextScreen(R.string.license, R.string.full_license, onNavigateUp = { navController.navigateUp() })

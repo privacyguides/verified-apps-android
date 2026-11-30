@@ -50,6 +50,9 @@ class VerifyAppViewModel(
     /** The APK whose result is on screen, kept across process death so it can be loaded again. */
     val shownApkUri: Uri? get() = savedState[SHOWN_APK_URI]
 
+    /** The package that sent [shownApkUri], kept with it: a recreated activity only knows its first sender. */
+    val shownApkSender: String? get() = savedState[SHOWN_APK_SENDER]
+
     fun setAppVerificationInfo(
         name: String,
         packageName: String,
@@ -70,6 +73,7 @@ class VerifyAppViewModel(
                 // Clear any stale parse failure from a previous verification; this
                 // ViewModel is activity-scoped and reused across verifications.
                 apkFailedToParse = false,
+                sender = null,
             )
         }
     }
@@ -108,22 +112,47 @@ class VerifyAppViewModel(
         contentResolver: ContentResolver,
         uri: Uri,
         packageManager: PackageManager,
+        /** The package that sent the APK, when another app did. */
+        senderPackage: String? = null,
     ) {
         apkLoad?.cancel()
         savedState[SHOWN_APK_URI] = uri
+        savedState[SHOWN_APK_SENDER] = senderPackage
         // No part of the previous app may show while this one loads.
         _uiState.value = VerifyAppUiState(isApkFile = true, internalDatabaseInfo = null)
         apkLoad = viewModelScope.launch {
             // Written on the main thread, so a newer request's cancel cannot land between the check and the write.
             _uiState.value = try {
                 // Copying and parsing an APK (potentially hundreds of MB) must never run on the main thread.
-                withContext(Dispatchers.IO) { readApk(contentResolver, uri, packageManager) }
+                withContext(Dispatchers.IO) {
+                    readApk(contentResolver, uri, packageManager)
+                        ?.copy(sender = senderPackage?.let { installedAppState(packageManager, it) })
+                }
             } catch (@Suppress("TooGenericExceptionCaught") _: Exception) {
                 // The URI comes from another app: a missing grant or its provider can throw anything.
                 ensureActive()
                 null
             } ?: VerifyAppUiState(apkFailedToParse = true, isApkFile = true, internalDatabaseInfo = null)
         }
+    }
+
+    /** An installed app's own result, as its app list entry opens it. Null when it is not installed. */
+    private fun installedAppState(packageManager: PackageManager, packageName: String): VerifyAppUiState? {
+        val packageInfo = try {
+            packageManager.getPackageInfo(packageName, PackageManager.GET_SIGNING_CERTIFICATES)
+        } catch (_: PackageManager.NameNotFoundException) {
+            return null
+        }
+        val entry = buildAppListEntries(listOf(packageInfo), packageManager, getApplication<Application>().packageName)
+            .singleOrNull() ?: return null
+        return VerifyAppUiState(
+            name = entry.name,
+            packageName = entry.packageName,
+            hashes = entry.hashes,
+            icon = AppIconCache.get(packageManager, entry.packageName),
+            isSystemApp = packageManager.isInstalledSystemPackage(entry.packageName),
+            internalDatabaseInfo = entry.internalDatabaseInfo,
+        )
     }
 
     /** Null when the APK cannot be read or has no signing info. */
@@ -185,6 +214,7 @@ class VerifyAppViewModel(
 }
 
 private const val SHOWN_APK_URI = "shownApkUri"
+private const val SHOWN_APK_SENDER = "shownApkSender"
 
 /** Format a digest as upper-case, colon-separated hex (the fingerprint form people compare). */
 internal fun ByteArray.toUpperColonHex(): String =

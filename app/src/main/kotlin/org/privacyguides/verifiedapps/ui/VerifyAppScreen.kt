@@ -36,6 +36,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -45,6 +46,8 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -60,6 +63,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.Clipboard
 import androidx.compose.ui.platform.LocalClipboard
@@ -76,6 +80,7 @@ import org.privacyguides.verifiedapps.Source
 import org.privacyguides.verifiedapps.data.Hashes
 import org.privacyguides.verifiedapps.data.InternalDatabaseInfo
 import org.privacyguides.verifiedapps.data.InternalDatabaseStatus
+import org.privacyguides.verifiedapps.data.VerifyAppUiState
 import org.privacyguides.verifiedapps.codeberg.CodebergAppSubmission
 import org.privacyguides.verifiedapps.github.AppInstallSource
 import org.privacyguides.verifiedapps.github.GitHubAppSubmission
@@ -100,6 +105,9 @@ fun VerifyAppScreen(
     showCodebergSubmit: Boolean,
     isSystemApp: Boolean,
     isApkFile: Boolean,
+    /** The app that sent this APK, if another app did. */
+    sender: VerifyAppUiState? = null,
+    onSenderClick: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val clipboard = LocalClipboard.current
@@ -161,6 +169,45 @@ fun VerifyAppScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+        val senderInfo = sender?.internalDatabaseInfo
+        if (sender != null && senderInfo != null) {
+            val senderStatus = senderInfo.internalDatabaseStatus
+            Card(
+                onClick = onSenderClick,
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.large,
+            ) {
+                ListItem(
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    leadingContent = {
+                        Icon(
+                            imageVector = senderInfo.statusIcon(),
+                            // The supporting text states the status.
+                            contentDescription = null,
+                            tint = senderStatus.contentColor(),
+                        )
+                    },
+                    headlineContent = { Text(stringResource(R.string.shared_from, sender.name)) },
+                    supportingContent = {
+                        Text(
+                            text = if (senderStatus == InternalDatabaseStatus.MATCH) {
+                                stringResource(R.string.sender_status_verified, sender.name)
+                            } else {
+                                stringResource(
+                                    R.string.sender_status_other,
+                                    sender.name,
+                                    stringResource(senderStatus.labelRes()),
+                                )
+                            },
+                            color = senderStatus.contentColor(),
+                        )
+                    },
+                    trailingContent = {
+                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+                    },
+                )
+            }
+        }
         if (apkFailedToParse) {
             Card(
                 modifier = Modifier.fillMaxWidth(),

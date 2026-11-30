@@ -22,6 +22,8 @@ data class VerifyAppUiState(
         InternalDatabaseStatus.NOT_FOUND,
         listOf(Source.NONE),
     ),
+    /** The installed app that sent this APK, with its own result from when the APK arrived. Null when unknown. */
+    val sender: VerifyAppUiState? = null,
 )
 
 data class InternalDatabaseInfo(

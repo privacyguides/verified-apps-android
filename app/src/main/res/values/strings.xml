@@ -45,6 +45,9 @@ SPDX-License-Identifier: ISC AND MIT
     </string>
     <string name="verify_app">Verify App</string>
     <string name="verify_internal_database_status">Internal database status</string>
+    <string name="shared_from">You shared this from %1$s</string>
+    <string name="sender_status_verified">%1$s\'s own signing certificate matches our database.</string>
+    <string name="sender_status_other">%1$s\'s own status: %2$s</string>
     <string name="app_list">App List</string>
     <string name="app_list_search">Search apps</string>
     <string name="app_list_search_hint">Search apps</string>

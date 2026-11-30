@@ -37,15 +37,28 @@ class MainActivity : ComponentActivity() {
     private var latestIntent by mutableStateOf<Intent?>(null)
     private val verifyAppViewModel: VerifyAppViewModel by viewModels()
 
-    private fun loadApk(uri: Uri?) {
+    private fun loadApk(uri: Uri?, sender: String?) {
         uri ?: return
-        verifyAppViewModel.setApkVerificationInfoAndInternalDatabaseStatusFromUri(contentResolver, uri, packageManager)
+        verifyAppViewModel.setApkVerificationInfoAndInternalDatabaseStatusFromUri(
+            contentResolver,
+            uri,
+            packageManager,
+            sender,
+        )
+    }
+
+    /** The package that sent the current intent, as the system recorded it. Only right while it is delivered. */
+    private fun senderPackage(): String? {
+        // getReferrer() prefers these extras, which any sender can set.
+        intent.removeExtra(Intent.EXTRA_REFERRER)
+        intent.removeExtra(Intent.EXTRA_REFERRER_NAME)
+        return referrer?.takeIf { it.scheme == "android-app" }?.host
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        loadApk(intent.apkUri())
+        loadApk(intent.apkUri(), senderPackage())
         latestIntent = intent
     }
 
@@ -53,10 +66,11 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         when {
-            savedInstanceState == null -> loadApk(intent.apkUri())
+            savedInstanceState == null -> loadApk(intent.apkUri(), senderPackage())
             // Process death: the launch intent may be an older APK, so reload the one on screen, if any.
             // A rotation keeps the view model, and with it the loaded state.
-            verifyAppViewModel.uiState.value == VerifyAppUiState() -> loadApk(verifyAppViewModel.shownApkUri)
+            verifyAppViewModel.uiState.value == VerifyAppUiState() ->
+                loadApk(verifyAppViewModel.shownApkUri, verifyAppViewModel.shownApkSender)
         }
 
         setContent {
