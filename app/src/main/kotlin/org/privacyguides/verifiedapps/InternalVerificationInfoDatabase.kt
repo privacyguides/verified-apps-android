@@ -6,7 +6,7 @@ import org.privacyguides.verifiedapps.data.Hashes
 
 
 enum class Source(val displayName: String) {
-    NONE("NONE"), // DO NOT USE IN DATABASE ENTRIES.
+    NONE("NONE"), // Never in database entries.
     ACCRESCENT("Accrescent"),
     APPVERIFIER("AppVerifier"),
     APP_FDROID_REPO("App's F-Droid Repo"),
@@ -37,78 +37,13 @@ enum class Source(val displayName: String) {
     WEBSITE("App's Website"),
 }
 
-/**
- * The package name is the app's package name.
- *
- * The hashesList is a list of Hashes, which itself contains a list of hashes.
- *
- * The hasMultipleSigners (the true or false) is whether it has multiple signers or not.
- * hasMultipleSigners can be viewed from the app by turning on the relevant setting.
- *
- * There should be one Hashes for each signing configuration an app has.
- * The Hashes has a sources value.
- * For example, if those Hashes are from both GitHub and the Google Play Store (you checked and both have the same
- * hashes),
- * then the database entry would be:
- *
- * ```
- * InternalDatabaseVerificationInfo(
- *     "com.example.app",
- *     listOf(
- *         Hashes(
- *             listOf(
- *                 Source.GITHUB,
- *                 Source.GOOGLE_PLAY_STORE
- *             ),
- *             listOf(
- *                 "SOME HASH HERE",
- *                 "ANOTHER HASH HERE"
- *             ),
- *             false
- *         )
- *     )
- * ),
- * ```
- *
- * If for example the Google Play Store one has different hashes then it gets its own Hashes
- * with sources that has only Google Play Store like below:
- *
- * ```
- * InternalDatabaseVerificationInfo(
- *     "com.example.app",
- *     listOf(
- *         Hashes(
- *             listOf(
- *                 Source.GITHUB
- *             ),
- *             listOf(
- *                 "SOME HASH HERE",
- *                 "ANOTHER HASH HERE"
- *             ),
- *             false
- *         )
- *         Hashes(
- *             listOf(
- *                 Source.GOOGLE_PLAY_STORE
- *             ),
- *             listOf(
- *                 "SOME DIFFERENT HASH HERE",
- *                 "ANOTHER DIFFERENT HASH HERE"
- *             ),
- *             false
- *         )
- *     )
- * ),
- * ```
- */
+/** One app's entry: one [Hashes] per signing configuration, each listing every source that serves it. */
 data class InternalDatabaseVerificationInfo(
     val packageName: String,
     val hashesList: List<Hashes>
 )
 
 /**
- * The internal verification info database.
- *
  * Generated from https://github.com/privacyguides/verified-apps/blob/main/data.yml
  * in chunks, because the JVM caps each initializer at 64 KB of bytecode.
  */
@@ -144,7 +79,7 @@ val internalVerificationInfoDatabase = listOf(
     DatabaseChunk28.entries,
     DatabaseChunk29.entries,
     DatabaseChunk30.entries
-).flatten().toSet()
+).flatten()
 
 private object DatabaseChunk0 {
     val entries = listOf(
