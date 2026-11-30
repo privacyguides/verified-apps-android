@@ -25,9 +25,10 @@ local.properties
 __pycache__
 .kotlin
 
-# Play publishing secrets — never commit
+# Signing keystores and Play publishing secrets — never commit
 play-service-account*.json
-*upload*.keystore
+*.keystore
+*.jks
 
 # fastlane run artifacts
 fastlane/report.xml

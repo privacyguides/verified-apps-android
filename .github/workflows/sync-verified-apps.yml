@@ -12,14 +12,16 @@ permissions:
   contents: read
   attestations: read
 
+env:
+  DATABASE: app/src/main/kotlin/org/privacyguides/verifiedapps/InternalVerificationInfoDatabase.kt
+
 jobs:
-  sync:
+  # Runs no build code, so the commit job can trust the hash this job reports.
+  generate:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      attestations: read
     outputs:
       changed: ${{ steps.changes.outputs.changed }}
+      sha256: ${{ steps.changes.outputs.sha256 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -45,48 +47,91 @@ jobs:
       - name: Check for database changes
         id: changes
         run: |
-          if git diff --quiet -- app/src/main/kotlin/org/privacyguides/verifiedapps/InternalVerificationInfoDatabase.kt; then
+          if git diff --quiet -- "$DATABASE"; then
             echo "No database changes to commit."
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "sha256=$(sha256sum "$DATABASE" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      - name: Upload database
         if: steps.changes.outputs.changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: internal-database
+          path: ${{ env.DATABASE }}
+
+  # Gradle runs plugins and libraries from the internet, so the tests get their
+  # own job, whose token cannot write to the repository.
+  test:
+    needs: generate
+    if: needs.generate.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download database
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: internal-database
+          path: app/src/main/kotlin/org/privacyguides/verifiedapps
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: 17
 
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
-        if: steps.changes.outputs.changed == 'true'
         with:
           validate-wrappers: true
 
       - name: Run unit tests
-        if: steps.changes.outputs.changed == 'true'
         run: ./gradlew :app:testDebugUnitTest
 
+  # Runs no build code. Skipped when the test job fails or is skipped.
+  commit:
+    needs: [generate, test]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download database
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: internal-database
+          path: app/src/main/kotlin/org/privacyguides/verifiedapps
+
+      # Any job in a run can replace an artifact, so this must be the file the generate job made.
+      - name: Check database hash
+        env:
+          SHA256: ${{ needs.generate.outputs.sha256 }}
+        run: echo "$SHA256  $DATABASE" | sha256sum -c
+
       - name: Commit database
-        if: steps.changes.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add app/src/main/kotlin/org/privacyguides/verifiedapps/InternalVerificationInfoDatabase.kt
+          git add "$DATABASE"
           git commit \
             -m "Sync internal database from privacyguides/verified-apps" \
             -m "Replace InternalVerificationInfoDatabase.kt with data from privacyguides/verified-apps main/data.yml (attestation-verified)." \
             -m "Co-authored-by: Privacy Guides [bot] <github-bot@privacyguides.net>"
 
       - name: Push
-        if: steps.changes.outputs.changed == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
 
+  # Skipped with the commit job when the database did not change.
   mirror:
-    needs: sync
-    if: needs.sync.outputs.changed == 'true'
+    needs: commit
     uses: ./.github/workflows/sync-mirrors.yml
     secrets:
       ACTIONS_SSH_KEY: ${{ secrets.ACTIONS_SSH_KEY }}
