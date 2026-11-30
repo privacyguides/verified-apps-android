@@ -10,6 +10,9 @@ on:
   push:
   delete:
   workflow_call:
+    secrets:
+      ACTIONS_SSH_KEY:
+        required: true
 
 concurrency:
   group: git-mirror
