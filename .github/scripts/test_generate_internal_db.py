@@ -12,6 +12,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import generate_internal_db as gen  # noqa: E402
 
+FP = ":".join(["AB"] * 32)
+
 
 class SourceNameToEnumTests(unittest.TestCase):
     def test_normalizes_punctuation_and_case(self):
@@ -23,7 +25,12 @@ class SourceNameToEnumTests(unittest.TestCase):
 
 class ValidationTests(unittest.TestCase):
     def test_accepts_valid_fingerprint(self):
-        gen.validate_fingerprint("06:7A:40:C4:19")  # does not raise
+        gen.validate_fingerprint(FP)  # does not raise
+
+    def test_rejects_short_or_lower_case_fingerprint(self):
+        for fingerprint in ["06:7A:40:C4:19", FP.lower()]:
+            with self.subTest(fingerprint=fingerprint), self.assertRaises(ValueError):
+                gen.validate_fingerprint(fingerprint)
 
     def test_rejects_fingerprint_with_quote(self):
         with self.assertRaises(ValueError):
@@ -40,21 +47,76 @@ class ValidationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             gen.validate_package('com.evil") { drop() } //')
 
+    def test_rejects_source_names_that_are_not_plain_text(self):
+        for name in ["${evil()}", 'Evil"); drop() //', "Evil\nSource"]:
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                gen.build_display_to_enum(
+                    [{"package": "a.b", "signature": [{"sources": [{"name": name}]}]}]
+                )
+
+
+class SchemaTests(unittest.TestCase):
+    def test_accepts_schema_4_with_packages(self):
+        gen.check_schema({"schema": 4, "packages": []})  # does not raise
+
+    def test_rejects_other_shapes(self):
+        for raw in [
+            [],
+            {"packages": []},
+            {"schema": 5, "packages": []},
+            {"schema": 4},
+            {"schema": 4, "packages": None},
+        ]:
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                gen.check_schema(raw)
+
+
+class ShrinkTests(unittest.TestCase):
+    def _kotlin(self, count):
+        data = [
+            {
+                "package": f"com.example.app{i}",
+                "signature": [{"fingerprint": FP, "sources": [{"name": "GitHub"}]}],
+            }
+            for i in range(count)
+        ]
+        return gen.generate_kotlin(data)
+
+    def test_allows_losing_up_to_10_percent(self):
+        gen.check_shrink(self._kotlin(10), self._kotlin(9))  # does not raise
+
+    def test_refuses_losing_more_than_10_percent(self):
+        with self.assertRaises(ValueError):
+            gen.check_shrink(self._kotlin(10), self._kotlin(8))
+
+
+class SourceEnumTests(unittest.TestCase):
+    def test_source_named_none_does_not_reuse_none(self):
+        display_to_enum = gen.build_display_to_enum(
+            [{"package": "a.b", "signature": [{"sources": [{"name": "None"}]}]}]
+        )
+        self.assertEqual(display_to_enum["None"], "NONE_1")
+
+    def test_always_emits_the_verified_domain_constants(self):
+        source_enum = gen.format_source_enum(gen.build_display_to_enum([]))
+        self.assertIn('HTTPS_VERIFIED_DOMAIN("HTTPS Verified Domain")', source_enum)
+        self.assertIn('DNS_VERIFIED_DOMAIN("DNS Verified Domain")', source_enum)
+
 
 class FormatEntryTests(unittest.TestCase):
     DISPLAY_TO_ENUM = {"GitHub": "GITHUB"}
 
     def _sig(self, fingerprint, source="GitHub"):
-        return {"fingerprint": fingerprint, "source": source}
+        return {"fingerprint": fingerprint, "sources": [{"name": source}]}
 
     def test_emits_package_and_fingerprint(self):
         entry = gen.format_entry(
             "com.example.app",
-            [self._sig("AA:BB:CC")],
+            [self._sig(FP.lower())],
             self.DISPLAY_TO_ENUM,
         )
         self.assertIn('"com.example.app"', entry)
-        self.assertIn('"AA:BB:CC"', entry)
+        self.assertIn(f'"{FP}"', entry)
         self.assertIn("Source.GITHUB", entry)
 
     def test_rejects_malicious_fingerprint(self):
@@ -75,7 +137,7 @@ class IssueTests(unittest.TestCase):
     DISPLAY_TO_ENUM = {"GitHub": "GITHUB", "F-Droid": "FDROID"}
 
     def _entry(self, sources):
-        sig = {"fingerprint": "AA:BB", "sources": sources}
+        sig = {"fingerprint": FP, "sources": sources}
         return gen.format_entry("com.example.app", [sig], self.DISPLAY_TO_ENUM)
 
     def test_emits_issues_aligned_with_sorted_sources(self):
@@ -107,7 +169,7 @@ class ChunkingTests(unittest.TestCase):
         data = [
             {
                 "package": f"com.example.app{i}",
-                "signature": [{"fingerprint": "AA:BB", "source": "GitHub"}],
+                "signature": [{"fingerprint": FP, "sources": [{"name": "GitHub"}]}],
             }
             for i in range(count)
         ]

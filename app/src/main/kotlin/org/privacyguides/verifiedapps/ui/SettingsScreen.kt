@@ -27,12 +27,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.launch
 import org.privacyguides.verifiedapps.R
 import org.privacyguides.verifiedapps.preferences.PreferencesUiState
 import org.privacyguides.verifiedapps.preferences.PreferencesViewModel
@@ -43,17 +41,14 @@ fun SettingsScreen(
     preferencesViewModel: PreferencesViewModel,
 ) {
     val preferencesUiState by preferencesViewModel.uiState.collectAsState()
-    val coroutineScope = rememberCoroutineScope()
     val dynamicColorAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     var showCodebergSubmitDialog by remember { mutableStateOf(false) }
 
     fun setShowCodebergSubmit(enabled: Boolean) {
-        coroutineScope.launch {
-            preferencesViewModel.setPreference(
-                PreferencesUiState.Keys.SHOW_CODEBERG_SUBMIT,
-                enabled,
-            )
-        }
+        preferencesViewModel.setPreference(
+            PreferencesUiState.Keys.SHOW_CODEBERG_SUBMIT,
+            enabled,
+        )
     }
 
     if (showCodebergSubmitDialog) {
@@ -105,12 +100,7 @@ fun SettingsScreen(
                         value = preferencesUiState.dynamicColor,
                         enabled = dynamicColorAvailable,
                         onValueChange = {
-                            coroutineScope.launch {
-                                preferencesViewModel.setPreference(
-                                    PreferencesUiState.Keys.DYNAMIC_COLOR,
-                                    it,
-                                )
-                            }
+                            preferencesViewModel.togglePreference(PreferencesUiState.Keys.DYNAMIC_COLOR)
                         },
                     ),
                     headlineContent = {
@@ -139,12 +129,7 @@ fun SettingsScreen(
                     modifier = Modifier.toggleable(
                         value = preferencesUiState.pitchBlackBackground,
                         onValueChange = {
-                            coroutineScope.launch {
-                                preferencesViewModel.setPreference(
-                                    PreferencesUiState.Keys.PITCH_BLACK_BACKGROUND,
-                                    it,
-                                )
-                            }
+                            preferencesViewModel.togglePreference(PreferencesUiState.Keys.PITCH_BLACK_BACKGROUND)
                         },
                     ),
                     headlineContent = {
@@ -173,12 +158,7 @@ fun SettingsScreen(
                     modifier = Modifier.toggleable(
                         value = preferencesUiState.showSystemApps,
                         onValueChange = {
-                            coroutineScope.launch {
-                                preferencesViewModel.setPreference(
-                                    PreferencesUiState.Keys.SHOW_SYSTEM_APPS,
-                                    it,
-                                )
-                            }
+                            preferencesViewModel.togglePreference(PreferencesUiState.Keys.SHOW_SYSTEM_APPS)
                         },
                     ),
                     headlineContent = { Text(stringResource(R.string.show_system_apps_setting_name)) },
@@ -194,12 +174,7 @@ fun SettingsScreen(
                     modifier = Modifier.toggleable(
                         value = preferencesUiState.showHasMultipleSigners,
                         onValueChange = {
-                            coroutineScope.launch {
-                                preferencesViewModel.setPreference(
-                                    PreferencesUiState.Keys.SHOW_HAS_MULTIPLE_SIGNERS,
-                                    it,
-                                )
-                            }
+                            preferencesViewModel.togglePreference(PreferencesUiState.Keys.SHOW_HAS_MULTIPLE_SIGNERS)
                         },
                     ),
                     headlineContent = { Text(stringResource(R.string.show_hasmultiplesigners_setting_name)) },
@@ -215,12 +190,7 @@ fun SettingsScreen(
                     modifier = Modifier.toggleable(
                         value = preferencesUiState.showSharingTools,
                         onValueChange = {
-                            coroutineScope.launch {
-                                preferencesViewModel.setPreference(
-                                    PreferencesUiState.Keys.SHOW_SHARING_TOOLS,
-                                    it,
-                                )
-                            }
+                            preferencesViewModel.togglePreference(PreferencesUiState.Keys.SHOW_SHARING_TOOLS)
                         },
                     ),
                     headlineContent = { Text(stringResource(R.string.show_sharing_tools_setting_name)) },
@@ -236,12 +206,7 @@ fun SettingsScreen(
                     modifier = Modifier.toggleable(
                         value = preferencesUiState.alwaysShowGitHubSubmit,
                         onValueChange = {
-                            coroutineScope.launch {
-                                preferencesViewModel.setPreference(
-                                    PreferencesUiState.Keys.ALWAYS_SHOW_GITHUB_SUBMIT,
-                                    it,
-                                )
-                            }
+                            preferencesViewModel.togglePreference(PreferencesUiState.Keys.ALWAYS_SHOW_GITHUB_SUBMIT)
                         },
                     ),
                     headlineContent = { Text(stringResource(R.string.always_show_github_submit_setting_name)) },

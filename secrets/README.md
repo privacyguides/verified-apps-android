@@ -16,7 +16,8 @@ secret, since it's GitHub-specific and not part of this store.
 | File | Keys | Consumed by |
 | --- | --- | --- |
 | `android-signing.yaml` | `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | `release.yml` (GitHub APK signing) |
-| `google-play.yaml` | `PLAY_SERVICE_ACCOUNT_JSON`, `PLAY_UPLOAD_KEYSTORE_BASE64`, `PLAY_UPLOAD_KEYSTORE_PASSWORD`, `PLAY_UPLOAD_KEY_ALIAS`, `PLAY_UPLOAD_KEY_PASSWORD` | `release-play.yml` |
+| `google-play.yaml` | `PLAY_UPLOAD_KEYSTORE_BASE64`, `PLAY_UPLOAD_KEYSTORE_PASSWORD`, `PLAY_UPLOAD_KEY_ALIAS`, `PLAY_UPLOAD_KEY_PASSWORD` | `release-play.yml` (Play App Bundle signing) |
+| `google-play.yaml` | `PLAY_SERVICE_ACCOUNT_JSON` | `play-upload.yml` (Play upload) |
 | `codeberg.yaml` | `CB_SYNC_TOKEN` | `sync-releases.yml` |
 
 Top-level YAML keys are the exact env var names the build expects;

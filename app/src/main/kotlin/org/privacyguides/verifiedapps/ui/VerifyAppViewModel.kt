@@ -12,6 +12,7 @@ import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import org.privacyguides.verifiedapps.Source
 import org.privacyguides.verifiedapps.data.Hashes
@@ -21,23 +22,33 @@ import org.privacyguides.verifiedapps.data.VerifyAppUiState
 import org.privacyguides.verifiedapps.github.AppInstallSource
 import org.privacyguides.verifiedapps.internalDatabaseInfoFor
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
-import java.io.IOException
 import java.security.MessageDigest
 import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
 import java.util.UUID
 
-class VerifyAppViewModel(application: Application) : AndroidViewModel(application) {
+class VerifyAppViewModel(
+    application: Application,
+    private val savedState: SavedStateHandle,
+) : AndroidViewModel(application) {
 
     private val _uiState = MutableStateFlow(VerifyAppUiState())
     val uiState: StateFlow<VerifyAppUiState> = _uiState.asStateFlow()
+
+    private var apkLoad: Job? = null
+
+    /** The APK whose result is on screen, kept across process death so it can be loaded again. */
+    val shownApkUri: Uri? get() = savedState[SHOWN_APK_URI]
 
     fun setAppVerificationInfo(
         name: String,
@@ -46,6 +57,8 @@ class VerifyAppViewModel(application: Application) : AndroidViewModel(applicatio
         internalDatabaseInfo: InternalDatabaseInfo?,
         isSystemApp: Boolean = false,
     ) {
+        apkLoad?.cancel()
+        savedState[SHOWN_APK_URI] = null
         _uiState.update {
             it.copy(
                 name = name,
@@ -53,6 +66,7 @@ class VerifyAppViewModel(application: Application) : AndroidViewModel(applicatio
                 hashes = hashes,
                 internalDatabaseInfo = internalDatabaseInfo,
                 isSystemApp = isSystemApp,
+                isApkFile = false,
                 // Clear any stale parse failure from a previous verification; this
                 // ViewModel is activity-scoped and reused across verifications.
                 apkFailedToParse = false,
@@ -64,106 +78,136 @@ class VerifyAppViewModel(application: Application) : AndroidViewModel(applicatio
         _uiState.update { it.copy(icon = icon) }
     }
 
-    fun getHashesFromPackageInfo(packageInfo: PackageInfo): Hashes {
-        val signingInfo = packageInfo.signingInfo
-            ?: throw IllegalStateException(
-                "PackageInfo.signingInfo is null for package ${packageInfo.packageName}"
-            )
-        val hasMultipleSigners = signingInfo.hasMultipleSigners()
-
-        // For multiple signers, every current signer must be present; otherwise the
-        // full single-key rotation history is what identifies the app.
-        val signatures = if (hasMultipleSigners) {
-            signingInfo.apkContentsSigners
-        } else {
-            signingInfo.signingCertificateHistory
-        }.map { signature ->
-            MessageDigest.getInstance("SHA-256").digest(signature.toByteArray()).toUpperColonHex()
+    /**
+     * Reads the shown package again, as the app list would. False when an installed app is gone;
+     * a database app that is still not installed keeps its screen.
+     */
+    fun refreshInstalledApp(): Boolean {
+        val state = _uiState.value
+        val application = getApplication<Application>()
+        val packageManager = application.packageManager
+        val packageInfo = try {
+            packageManager.getPackageInfo(state.packageName, PackageManager.GET_SIGNING_CERTIFICATES)
+        } catch (_: PackageManager.NameNotFoundException) {
+            return state.internalDatabaseInfo == null
         }
-
-        return Hashes(listOf(Source.NONE), signatures, hasMultipleSigners)
+        val entry = buildAppListEntries(listOf(packageInfo), packageManager, application.packageName)
+            .singleOrNull() ?: return false
+        setAppVerificationInfo(
+            entry.name,
+            entry.packageName,
+            entry.hashes,
+            entry.internalDatabaseInfo,
+            isSystemApp = state.isSystemApp,
+        )
+        setAppIcon(AppIconCache.get(packageManager, entry.packageName))
+        return true
     }
-
-    fun setApkFailedToParse(b: Boolean) {
-        _uiState.update { it.copy(apkFailedToParse = b) }
-    }
-
-    fun getInternalDatabaseInfoFromVerificationInfo(
-        verificationInfo: VerificationInfo,
-    ): InternalDatabaseInfo = internalDatabaseInfoFor(verificationInfo)
 
     fun setApkVerificationInfoAndInternalDatabaseStatusFromUri(
         contentResolver: ContentResolver,
         uri: Uri,
         packageManager: PackageManager,
     ) {
-        // Copying and parsing an APK (potentially hundreds of MB) must never run on
-        // the main thread. State updates flow back through StateFlow, which Compose
-        // collects on the main thread.
-        viewModelScope.launch(Dispatchers.IO) {
-            // A unique cache file per verification avoids concurrent overwrite/delete races.
-            val tempFile = File(
-                getApplication<Application>().cacheDir,
-                "pending-verification-${UUID.randomUUID()}.apk"
+        apkLoad?.cancel()
+        savedState[SHOWN_APK_URI] = uri
+        // No part of the previous app may show while this one loads.
+        _uiState.value = VerifyAppUiState(isApkFile = true, internalDatabaseInfo = null)
+        apkLoad = viewModelScope.launch {
+            // Written on the main thread, so a newer request's cancel cannot land between the check and the write.
+            _uiState.value = try {
+                // Copying and parsing an APK (potentially hundreds of MB) must never run on the main thread.
+                withContext(Dispatchers.IO) { readApk(contentResolver, uri, packageManager) }
+            } catch (@Suppress("TooGenericExceptionCaught") _: Exception) {
+                // The URI comes from another app: a missing grant or its provider can throw anything.
+                ensureActive()
+                null
+            } ?: VerifyAppUiState(apkFailedToParse = true, isApkFile = true, internalDatabaseInfo = null)
+        }
+    }
+
+    /** Null when the APK cannot be read or has no signing info. */
+    private fun readApk(
+        contentResolver: ContentResolver,
+        uri: Uri,
+        packageManager: PackageManager,
+    ): VerifyAppUiState? {
+        // A unique cache file per verification avoids concurrent overwrite/delete races.
+        val tempFile = File(
+            getApplication<Application>().cacheDir,
+            "pending-verification-${UUID.randomUUID()}.apk"
+        )
+        try {
+            val copied = contentResolver.openInputStream(uri)?.use { input ->
+                tempFile.outputStream().use { output -> input.copyTo(output) }
+                true
+            } ?: false
+            if (!copied) return null
+
+            // Android 9 only collects an archive's certificates when GET_SIGNATURES
+            // is set; without it signingInfo comes back null there.
+            @Suppress("DEPRECATION")
+            val packageInfo = packageManager.getPackageArchiveInfo(
+                tempFile.path,
+                PackageManager.GET_SIGNING_CERTIFICATES or PackageManager.GET_SIGNATURES
             )
-            try {
-                val copied = contentResolver.openInputStream(uri)?.use { input ->
-                    tempFile.outputStream().use { output -> input.copyTo(output) }
-                    true
-                } ?: false
-                if (!copied) {
-                    setApkFailedToParse(true)
-                    return@launch
-                }
+            // No signing info means we cannot produce fingerprints to compare.
+            if (packageInfo?.signingInfo == null) return null
 
-                // Android 9 only collects an archive's certificates when GET_SIGNATURES
-                // is set; without it signingInfo comes back null there.
-                @Suppress("DEPRECATION")
-                val packageInfo = packageManager.getPackageArchiveInfo(
-                    tempFile.path,
-                    PackageManager.GET_SIGNING_CERTIFICATES or PackageManager.GET_SIGNATURES
-                )
-                // No signing info means we cannot produce fingerprints to compare.
-                if (packageInfo?.signingInfo == null) {
-                    setApkFailedToParse(true)
-                    return@launch
-                }
+            val applicationInfo = packageInfo.applicationInfo ?: ApplicationInfo()
+            applicationInfo.sourceDir = tempFile.path
+            applicationInfo.publicSourceDir = tempFile.path
 
-                val applicationInfo = packageInfo.applicationInfo ?: ApplicationInfo()
-                applicationInfo.sourceDir = tempFile.path
-                applicationInfo.publicSourceDir = tempFile.path
+            val packageName = packageInfo.packageName
+            val hashes = packageInfo.signingHashes()
 
-                val packageName = packageInfo.packageName
-                val hashes = getHashesFromPackageInfo(packageInfo)
-
-                setAppVerificationInfo(
-                    packageManager.getApplicationLabel(applicationInfo).toString(),
-                    packageName,
-                    hashes,
-                    getInternalDatabaseInfoFromVerificationInfo(
-                        // An APK file is a direct download wherever it is opened from.
-                        VerificationInfo(
-                            packageName,
-                            hashes,
-                            AppInstallSource.APP_SOURCE_DEV_WEBSITE,
-                            packageInfo.isDebugSigned(),
-                        ),
+            return VerifyAppUiState(
+                name = packageManager.getApplicationLabel(applicationInfo).toString(),
+                packageName = packageName,
+                hashes = hashes,
+                icon = packageManager.getApplicationIcon(applicationInfo),
+                isSystemApp = packageManager.isInstalledSystemPackage(packageName),
+                isApkFile = true,
+                internalDatabaseInfo = internalDatabaseInfoFor(
+                    // An APK file is a direct download wherever it is opened from.
+                    VerificationInfo(
+                        packageName,
+                        hashes,
+                        AppInstallSource.APP_SOURCE_DEV_WEBSITE,
+                        packageInfo.isDebugSigned(),
                     ),
-                    isSystemApp = packageManager.isInstalledSystemPackage(packageName),
-                )
-                setAppIcon(packageManager.getApplicationIcon(applicationInfo))
-            } catch (_: IOException) {
-                setApkFailedToParse(true)
-            } finally {
-                tempFile.delete()
-            }
+                ),
+            )
+        } finally {
+            tempFile.delete()
         }
     }
 }
 
-/** Format a digest as upper-case, colon-separated hex (the fingerprint form users compare). */
+private const val SHOWN_APK_URI = "shownApkUri"
+
+/** Format a digest as upper-case, colon-separated hex (the fingerprint form people compare). */
 internal fun ByteArray.toUpperColonHex(): String =
     joinToString(":") { "%02x".format(it) }.uppercase()
+
+/** The app's signing fingerprints, as the database records them. */
+internal fun PackageInfo.signingHashes(): Hashes {
+    val signingInfo = signingInfo
+        ?: throw IllegalStateException("PackageInfo.signingInfo is null for package $packageName")
+    val hasMultipleSigners = signingInfo.hasMultipleSigners()
+
+    // For multiple signers, every current signer must be present; otherwise the
+    // full single-key rotation history is what identifies the app.
+    val signatures = if (hasMultipleSigners) {
+        signingInfo.apkContentsSigners
+    } else {
+        signingInfo.signingCertificateHistory
+    }.map { signature ->
+        MessageDigest.getInstance("SHA-256").digest(signature.toByteArray()).toUpperColonHex()
+    }
+
+    return Hashes(listOf(Source.NONE), signatures, hasMultipleSigners)
+}
 
 /** Whether a current signer is the Android SDK debug certificate. */
 internal fun PackageInfo.isDebugSigned(): Boolean {

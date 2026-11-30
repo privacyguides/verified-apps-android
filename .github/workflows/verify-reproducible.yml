@@ -26,34 +26,27 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
-          if [ -z "$INPUT_TAG" ]; then
-            TAG=$(curl -sL \
-              -H "Authorization: Bearer $GH_TOKEN" \
-              "https://api.github.com/repos/$REPO/releases?per_page=1" \
-              | python3 -c "import sys,json; print(json.load(sys.stdin)[0]['tag_name'])" 2>/dev/null || true)
-            if [ -z "$TAG" ]; then
-              echo "::error::No tag provided and no releases found."
-              exit 1
-            fi
-            echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          if [ -n "$INPUT_TAG" ]; then
+            TAG="$INPUT_TAG"
           else
-            echo "tag=$INPUT_TAG" >> "$GITHUB_OUTPUT"
+            TAG=$(gh release view --repo "$REPO" --json tagName -q .tagName 2>/dev/null || true)
           fi
+          if [ -z "$TAG" ]; then
+            echo "::error::No tag provided and no releases found."
+            exit 1
+          fi
+          # Checked before the checkout uses it as a ref; also keeps the output single-line.
+          if ! [[ "$TAG" =~ ^[0-9]{2}\.[0-9]{1,2}\.[0-9]+$ ]]; then
+            echo "::error::Tag '${TAG}' is not a CalVer YY.MM.PATCH release tag."
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
 
       - name: List recent releases
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-        run: |
-          echo "Recent releases:"
-          curl -sL \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            "https://api.github.com/repos/$REPO/releases?per_page=5" \
-            | python3 -c "
-          import sys, json
-          for r in json.load(sys.stdin):
-            print(f'  {r[\"tag_name\"]}')
-          "
+        run: gh release list --repo "$REPO" --limit 5
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -84,22 +77,16 @@ jobs:
         with:
           validate-wrappers: true
 
-      - name: Grant execute permission to gradlew
-        run: chmod +x gradlew
-
       - name: Rebuild APK from tag
         run: |
-          TAG="${{ steps.tag.outputs.tag }}"
-          if [[ ! "$TAG" =~ ^[0-9][0-9]\.[0-9]+\.[0-9]+$ ]]; then
-            echo "Unrecognized tag format: $TAG (expected CalVer YY.MM.PATCH, e.g. 26.6.0)"
-            exit 1
-          fi
-          # The version is baked into app/build.gradle.kts at this tag, so no
-          # version override is needed — just rebuild from the checked-out source.
+          # app/build.gradle.kts at the tag already has the release version.
           SOURCE_DATE_EPOCH=$(git log -1 --format=%ct) \
             ./gradlew :app:assembleRelease --rerun-tasks
 
       - name: Compare APKs
+        shell: bash
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
         run: |
           ORIGINAL=$(ls /tmp/original/*.apk 2>/dev/null || true)
           REBUILT=$(ls app/build/outputs/apk/release/*.apk 2>/dev/null || true)
@@ -109,22 +96,19 @@ jobs:
             echo "Missing original or rebuilt APK" >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
-          RESULT=$(python3 .github/scripts/compare_apks.py "$ORIGINAL" "$REBUILT")
-          echo "$RESULT"
           {
             echo "## Verify Result"
             echo ""
-            echo "**Tag:** ${{ steps.tag.outputs.tag }}"
+            echo "**Tag:** ${TAG}"
             echo ""
             echo "**Original:** $(basename "$ORIGINAL") ($(stat --format=%s "$ORIGINAL") bytes)"
             echo "**Rebuilt:**  $(basename "$REBUILT") ($(stat --format=%s "$REBUILT") bytes)"
             echo ""
             echo '```'
-            echo "$RESULT"
-            echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-          if echo "$RESULT" | grep -q "All non-signature files match"; then
-            echo "### ✅ Reproducible — all non-signature files match!" >> "$GITHUB_STEP_SUMMARY"
+          if python3 .github/scripts/compare_apks.py "$ORIGINAL" "$REBUILT" | tee -a "$GITHUB_STEP_SUMMARY"; then
+            printf '%s\n' '```' "### ✅ Reproducible — all non-signature files match!" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "### ❌ NOT reproducible — files differ" >> "$GITHUB_STEP_SUMMARY"
+            printf '%s\n' '```' "### ❌ NOT reproducible — files differ" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
           fi

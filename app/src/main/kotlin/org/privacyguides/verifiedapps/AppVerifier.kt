@@ -7,14 +7,13 @@ package org.privacyguides.verifiedapps
 import android.content.Intent
 import android.graphics.drawable.Drawable
 import android.net.Uri
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideIn
@@ -40,6 +39,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -48,36 +48,35 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.core.content.IntentCompat
-import androidx.navigation.NamedNavArgument
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavBackStackEntry
-import androidx.navigation.NavDeepLink
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
-import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import kotlinx.coroutines.launch
 import org.privacyguides.verifiedapps.data.Hashes
 import org.privacyguides.verifiedapps.data.InternalDatabaseInfo
 import org.privacyguides.verifiedapps.preferences.PreferencesViewModel
 import org.privacyguides.verifiedapps.ui.AppListSort
+import org.privacyguides.verifiedapps.ui.AppListViewModel
 import org.privacyguides.verifiedapps.ui.defaultStatusFilterMask
 import org.privacyguides.verifiedapps.ui.BottomNavPage
 import org.privacyguides.verifiedapps.ui.CreditsScreen
-import org.privacyguides.verifiedapps.ui.MainPagerLayout
-import org.privacyguides.verifiedapps.ui.LicenseScreen
+import org.privacyguides.verifiedapps.ui.TextScreen
 import org.privacyguides.verifiedapps.ui.MainTabsScreen
-import org.privacyguides.verifiedapps.ui.PrivacyPolicyScreen
 import org.privacyguides.verifiedapps.ui.VerifyAppScreen
 import org.privacyguides.verifiedapps.ui.VerifyAppViewModel
 
-enum class AppVerifierScreens(@param:StringRes val title: Int) {
-    MainTabs(title = R.string.app_name),
-    VerifyApp(title = R.string.verify_app),
-    License(title = R.string.license),
-    PrivacyPolicy(title = R.string.privacy_policy),
-    Credits(title = R.string.credits),
+enum class AppVerifierScreens {
+    MainTabs,
+    VerifyApp,
+    License,
+    PrivacyPolicy,
+    Credits,
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -87,6 +86,8 @@ fun AppVerifierApp(
     verifyAppViewModel: VerifyAppViewModel,
     preferencesViewModel: PreferencesViewModel,
     incomingIntent: Intent,
+    /** An intent delivered while the activity runs, which navigates once. */
+    newIntent: Intent?,
 ) {
     val preferencesUiState = preferencesViewModel.uiState.collectAsState()
 
@@ -102,22 +103,11 @@ fun AppVerifierApp(
     val isActionSend = incomingIntent.action == Intent.ACTION_SEND
     val isActionView = incomingIntent.action == Intent.ACTION_VIEW
 
-    LaunchedEffect(incomingIntent) {
-        val apkUri: Uri? = when {
-            isActionSend -> IntentCompat.getParcelableExtra(
-                incomingIntent,
-                Intent.EXTRA_STREAM,
-                Uri::class.java,
-            )
-            isActionView -> incomingIntent.data
-            else -> null
-        }
-        if (apkUri != null) {
-            verifyAppViewModel.setApkVerificationInfoAndInternalDatabaseStatusFromUri(
-                context.contentResolver,
-                apkUri,
-                context.packageManager,
-            )
+    // MainActivity starts the load, so the screen never composes with the previous app's state.
+    // A launch intent is already the start destination, and a recreated activity keeps its back stack.
+    // The NavHost composes inside the Scaffold, after the first effects run: wait for its back stack.
+    LaunchedEffect(newIntent, backStackEntry != null) {
+        if (newIntent?.apkUri() != null && backStackEntry != null) {
             navController.navigate(AppVerifierScreens.VerifyApp.name) {
                 launchSingleTop = true
             }
@@ -126,9 +116,36 @@ fun AppVerifierApp(
 
     val showSystemApps = preferencesUiState.value.showSystemApps
 
+    val appListViewModel: AppListViewModel = viewModel()
+    // Saved, so a return that recreates the activity (dark mode, language) still rescans.
+    var stopped by rememberSaveable { mutableStateOf(false) }
+    val activity = LocalActivity.current
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
+        if (activity?.isChangingConfigurations != true) stopped = true
+    }
+    var detailRefreshDue by remember { mutableStateOf(false) }
+    LifecycleEventEffect(Lifecycle.Event.ON_START) {
+        if (!stopped) return@LifecycleEventEffect
+        stopped = false
+        appListViewModel.refresh(preferencesViewModel.uiState.value.showSystemApps)
+        detailRefreshDue = true
+    }
+    // After a recreation, ON_START and the first composition come before the restored entry has a route.
+    LaunchedEffect(detailRefreshDue, currentRoute != null) {
+        if (!detailRefreshDue || currentRoute == null) return@LaunchedEffect
+        detailRefreshDue = false
+        // The app may have been updated or removed meanwhile.
+        if (currentRoute == AppVerifierScreens.VerifyApp.name &&
+            !verifyAppViewModel.uiState.value.isApkFile &&
+            !verifyAppViewModel.refreshInstalledApp()
+        ) {
+            navController.popBackStack(AppVerifierScreens.MainTabs.name, inclusive = false)
+        }
+    }
+
     val pagerState = rememberPagerState(
         initialPage = 0,
-        pageCount = { MainPagerLayout.pages.size },
+        pageCount = { BottomNavPage.entries.size },
     )
 
     val openApkFileLauncher =
@@ -148,7 +165,7 @@ fun AppVerifierApp(
     var appListSortOrdinal by rememberSaveable { mutableIntStateOf(AppListSort.NAME_ASC.ordinal) }
     var appListStatusFilterMask by rememberSaveable { mutableIntStateOf(defaultStatusFilterMask()) }
 
-    val onAppListTab = pagerState.currentPage == MainPagerLayout.pagerIndexFor(BottomNavPage.AppList)
+    val onAppListTab = pagerState.currentPage == BottomNavPage.AppList.ordinal
     val hideBottomBarForSearch =
         currentRoute == AppVerifierScreens.MainTabs.name && onAppListTab && appListSearchActive
     val showMainTabsBottomBar =
@@ -159,7 +176,7 @@ fun AppVerifierApp(
             if (currentRoute != AppVerifierScreens.MainTabs.name) {
                 navController.popBackStack(AppVerifierScreens.MainTabs.name, inclusive = false)
             }
-            pagerState.animateScrollToPage(MainPagerLayout.pagerIndexFor(page))
+            pagerState.animateScrollToPage(page.ordinal)
         }
     }
 
@@ -170,7 +187,7 @@ fun AppVerifierApp(
             if (currentRoute == AppVerifierScreens.MainTabs.name && !hideBottomBarForSearch) {
                 NavigationBar {
                     NavigationBarItem(
-                        selected = pagerState.currentPage == MainPagerLayout.pagerIndexFor(BottomNavPage.About),
+                        selected = pagerState.currentPage == BottomNavPage.About.ordinal,
                         onClick = { navigateToTab(BottomNavPage.About) },
                         icon = {
                             Icon(
@@ -181,7 +198,7 @@ fun AppVerifierApp(
                         label = { Text(stringResource(R.string.about)) },
                     )
                     NavigationBarItem(
-                        selected = pagerState.currentPage == MainPagerLayout.pagerIndexFor(BottomNavPage.AppList),
+                        selected = pagerState.currentPage == BottomNavPage.AppList.ordinal,
                         onClick = { navigateToTab(BottomNavPage.AppList) },
                         icon = {
                             Icon(
@@ -192,7 +209,7 @@ fun AppVerifierApp(
                         label = { Text(stringResource(R.string.app_list)) },
                     )
                     NavigationBarItem(
-                        selected = pagerState.currentPage == MainPagerLayout.pagerIndexFor(BottomNavPage.OpenApk),
+                        selected = pagerState.currentPage == BottomNavPage.OpenApk.ordinal,
                         onClick = { navigateToTab(BottomNavPage.OpenApk) },
                         icon = {
                             Icon(
@@ -203,7 +220,7 @@ fun AppVerifierApp(
                         label = { Text(stringResource(R.string.nav_open_apk)) },
                     )
                     NavigationBarItem(
-                        selected = pagerState.currentPage == MainPagerLayout.pagerIndexFor(BottomNavPage.Settings),
+                        selected = pagerState.currentPage == BottomNavPage.Settings.ordinal,
                         onClick = { navigateToTab(BottomNavPage.Settings) },
                         icon = {
                             Icon(
@@ -254,13 +271,9 @@ fun AppVerifierApp(
                         navController.navigate(AppVerifierScreens.VerifyApp.name)
                     },
                     onQueryChange = { searchQuery = it },
-                    onSearch = { },
                     onSearchActiveChange = { appListSearchActive = it },
-                    getHashesFromPackageInfo = { verifyAppViewModel.getHashesFromPackageInfo(it) },
-                    getInternalDatabaseInfoFromVerificationInfo = {
-                        verifyAppViewModel.getInternalDatabaseInfoFromVerificationInfo(it)
-                    },
                     showSystemApps = showSystemApps,
+                    appListViewModel = appListViewModel,
                     onOpenApkFile = {
                         openApkFileLauncher.launch(
                             arrayOf("application/vnd.android.package-archive"),
@@ -280,13 +293,25 @@ fun AppVerifierApp(
                 )
             }
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.VerifyApp) {
+                // Opened by Share or "Open with", this screen is the whole back stack: go to the tabs instead.
+                val navigateUpOrToTabs = fun() {
+                    // A second tap lands during the exit animation, when the screen below is already current.
+                    if (navController.currentDestination?.route != AppVerifierScreens.VerifyApp.name) return
+                    if (navController.previousBackStackEntry != null) {
+                        navController.navigateUp()
+                    } else {
+                        navController.navigate(AppVerifierScreens.MainTabs.name) {
+                            popUpTo(AppVerifierScreens.VerifyApp.name) { inclusive = true }
+                        }
+                    }
+                }
                 VerifyAppScreen(
-                    onNavigateUp = { navController.navigateUp() },
+                    onNavigateUp = navigateUpOrToTabs,
                     verifyAppUiState.value.icon,
                     verifyAppUiState.value.name,
                     verifyAppUiState.value.packageName,
                     verifyAppUiState.value.hashes,
-                    { navController.navigateUp() },
+                    navigateUpOrToTabs,
                     verifyAppUiState.value.internalDatabaseInfo,
                     verifyAppUiState.value.apkFailedToParse,
                     preferencesUiState.value.showHasMultipleSigners,
@@ -294,13 +319,14 @@ fun AppVerifierApp(
                     preferencesUiState.value.alwaysShowGitHubSubmit,
                     preferencesUiState.value.showCodebergSubmit,
                     verifyAppUiState.value.isSystemApp,
+                    verifyAppUiState.value.isApkFile,
                 )
             }
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.License) {
-                LicenseScreen(onNavigateUp = { navController.navigateUp() })
+                TextScreen(R.string.license, R.string.full_license, onNavigateUp = { navController.navigateUp() })
             }
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.PrivacyPolicy) {
-                PrivacyPolicyScreen(onNavigateUp = { navController.navigateUp() })
+                TextScreen(R.string.privacy_policy, R.string.full_privacy_policy, onNavigateUp = { navController.navigateUp() })
             }
             composableWithDefaultSlideTransitions(route = AppVerifierScreens.Credits) {
                 CreditsScreen(onNavigateUp = { navController.navigateUp() })
@@ -309,128 +335,34 @@ fun AppVerifierApp(
     }
 }
 
-fun getStateDestinationRoute(state: NavBackStackEntry): AppVerifierScreens? {
-    state.destination.route?.let { return AppVerifierScreens.valueOf(it) }
-    return null
+/** The APK a Share or "Open with" intent carries, if any. */
+fun Intent.apkUri(): Uri? = when (action) {
+    Intent.ACTION_SEND -> IntentCompat.getParcelableExtra(this, Intent.EXTRA_STREAM, Uri::class.java)
+    Intent.ACTION_VIEW -> data
+    else -> null
 }
 
-fun getEnterTransition(
-    initialState: NavBackStackEntry,
-    targetState: NavBackStackEntry,
-): EnterTransition {
-    val initialNavBarRoute = getStateDestinationRoute(initialState)
-    val targetNavBarRoute = getStateDestinationRoute(targetState)
+private fun NavBackStackEntry.screen() = AppVerifierScreens.valueOf(requireNotNull(destination.route))
 
-    return if ((initialNavBarRoute != null) && (targetNavBarRoute != null)) {
-        slideIn {
-            IntOffset(
-                if (initialNavBarRoute.ordinal > targetNavBarRoute.ordinal) {
-                    -it.width
-                } else {
-                    it.width
-                }, 0
-            )
-        } + fadeIn()
-    } else {
-        EnterTransition.None
-    }
-}
-
-fun getExitTransition(
-    initialState: NavBackStackEntry,
-    targetState: NavBackStackEntry,
-): ExitTransition {
-    val initialNavBarRoute = getStateDestinationRoute(initialState)
-    val targetNavBarRoute = getStateDestinationRoute(targetState)
-
-    return if ((initialNavBarRoute != null) && (targetNavBarRoute != null)) {
-        slideOut {
-            IntOffset(
-                if (initialNavBarRoute.ordinal > targetNavBarRoute.ordinal) {
-                    it.width
-                } else {
-                    -it.width
-                }, 0
-            )
-        } + fadeOut()
-    } else {
-        ExitTransition.None
-    }
-}
-
+/** A screen later in [AppVerifierScreens] slides in from the right, an earlier one from the left. */
 fun NavGraphBuilder.composableWithDefaultSlideTransitions(
     route: AppVerifierScreens,
-    arguments: List<NamedNavArgument> = emptyList(),
-    deepLinks: List<NavDeepLink> = emptyList(),
-    enterTransition: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition?)? = null,
-    exitTransition: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition?)? = null,
-    popEnterTransition: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition?)? = enterTransition,
-    popExitTransition: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition?)? = exitTransition,
-    sizeTransform: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> SizeTransform?)? = null,
     content: @Composable (AnimatedContentScope.(NavBackStackEntry) -> Unit),
 ) {
-    composable(route.name, arguments, deepLinks, if (enterTransition == null) {
-        {
-            getEnterTransition(initialState, targetState)
-        }
-    } else {
-        null
-    }, if (exitTransition == null) {
-        {
-            getExitTransition(initialState, targetState)
-        }
-    } else {
-        null
-    }, if (popEnterTransition == null) {
-        {
-            getEnterTransition(initialState, targetState)
-        }
-    } else {
-        null
-    }, if (popExitTransition == null) {
-        {
-            getExitTransition(initialState, targetState)
-        }
-    } else {
-        null
-    }, sizeTransform, content)
-}
-
-fun NavGraphBuilder.navigationWithDefaultSlideTransitions(
-    startDestination: String,
-    route: AppVerifierScreens,
-    arguments: List<NamedNavArgument> = emptyList(),
-    deepLinks: List<NavDeepLink> = emptyList(),
-    enterTransition: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition?)? = null,
-    exitTransition: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition?)? = null,
-    popEnterTransition: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition?)? = enterTransition,
-    popExitTransition: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition?)? = exitTransition,
-    sizeTransform: (@JvmSuppressWildcards AnimatedContentTransitionScope<NavBackStackEntry>.() -> SizeTransform?)? = null,
-    builder: NavGraphBuilder.() -> Unit,
-) {
-    navigation(startDestination, route.name, arguments, deepLinks, if (enterTransition == null) {
-        {
-            getEnterTransition(initialState, targetState)
-        }
-    } else {
-        null
-    }, if (exitTransition == null) {
-        {
-            getExitTransition(initialState, targetState)
-        }
-    } else {
-        null
-    }, if (popEnterTransition == null) {
-        {
-            getEnterTransition(initialState, targetState)
-        }
-    } else {
-        null
-    }, if (popExitTransition == null) {
-        {
-            getExitTransition(initialState, targetState)
-        }
-    } else {
-        null
-    }, sizeTransform, builder)
+    val enter: AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition = {
+        val direction = if (initialState.screen() > targetState.screen()) -1 else 1
+        slideIn { IntOffset(direction * it.width, 0) } + fadeIn()
+    }
+    val exit: AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition = {
+        val direction = if (initialState.screen() > targetState.screen()) 1 else -1
+        slideOut { IntOffset(direction * it.width, 0) } + fadeOut()
+    }
+    composable(
+        route.name,
+        enterTransition = enter,
+        exitTransition = exit,
+        popEnterTransition = enter,
+        popExitTransition = exit,
+        content = content,
+    )
 }

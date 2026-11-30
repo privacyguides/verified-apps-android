@@ -6,7 +6,6 @@
 
 package org.privacyguides.verifiedapps.ui
 
-import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
 import androidx.compose.foundation.Image
@@ -81,16 +80,16 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.privacyguides.verifiedapps.R
 import org.privacyguides.verifiedapps.data.Hashes
 import org.privacyguides.verifiedapps.data.InternalDatabaseInfo
-import org.privacyguides.verifiedapps.data.VerificationInfo
 import org.privacyguides.verifiedapps.internalVerificationInfoDatabaseByPackage
 
 @Composable
@@ -109,15 +108,12 @@ fun AppListScreen(
         isSystemApp: Boolean,
     ) -> Unit,
     onQueryChange: (query: String) -> Unit,
-    onSearch: (query: String) -> Unit,
     onSearchActiveChange: (active: Boolean) -> Unit,
-    getHashesFromPackageInfo: (packageInfo: PackageInfo) -> Hashes,
-    getInternalDatabaseInfoFromVerificationInfo: (verification: VerificationInfo) -> InternalDatabaseInfo,
     showSystemApps: Boolean,
+    appListViewModel: AppListViewModel,
 ) {
     val context = LocalContext.current
     val packageManager: PackageManager = context.packageManager
-    val appListViewModel: AppListViewModel = viewModel()
     val appListUiState by appListViewModel.uiState.collectAsState()
 
     val coroutineScope = rememberCoroutineScope()
@@ -133,7 +129,6 @@ fun AppListScreen(
 
     fun closeSearch() {
         onQueryChange("")
-        onSearch("")
         searchFieldVisible = false
     }
 
@@ -166,38 +161,17 @@ fun AppListScreen(
             }
     }
 
-    val selfPackageName = context.packageName
-
-    LaunchedEffect(getHashesFromPackageInfo, getInternalDatabaseInfoFromVerificationInfo) {
-        appListViewModel.ensureUserEntriesLoaded(
-            selfPackageName = selfPackageName,
-            getHashesFromPackageInfo = getHashesFromPackageInfo,
-            getInternalDatabaseInfoFromVerificationInfo = getInternalDatabaseInfoFromVerificationInfo,
-        )
+    LaunchedEffect(Unit) {
+        appListViewModel.ensureUserEntriesLoaded()
     }
 
-    LaunchedEffect(
-        showSystemApps,
-        getHashesFromPackageInfo,
-        getInternalDatabaseInfoFromVerificationInfo,
-    ) {
+    LaunchedEffect(showSystemApps) {
         if (showSystemApps) {
-            appListViewModel.ensureSystemEntriesLoaded(
-                selfPackageName = selfPackageName,
-                getHashesFromPackageInfo = getHashesFromPackageInfo,
-                getInternalDatabaseInfoFromVerificationInfo = getInternalDatabaseInfoFromVerificationInfo,
-            )
+            appListViewModel.ensureSystemEntriesLoaded()
         }
     }
 
-    val onRefresh: () -> Unit = {
-        appListViewModel.refresh(
-            showSystemApps = showSystemApps,
-            selfPackageName = selfPackageName,
-            getHashesFromPackageInfo = getHashesFromPackageInfo,
-            getInternalDatabaseInfoFromVerificationInfo = getInternalDatabaseInfoFromVerificationInfo,
-        )
-    }
+    val onRefresh: () -> Unit = { appListViewModel.refresh(showSystemApps) }
 
     val userVisibleEntries = remember(
         appListUiState.userEntries,
@@ -251,10 +225,7 @@ fun AppListScreen(
                         SearchBarDefaults.InputField(
                             query = searchQuery,
                             onQueryChange = onQueryChange,
-                            onSearch = { query ->
-                                onSearch(query)
-                                searchFieldVisible = false
-                            },
+                            onSearch = { searchFieldVisible = false },
                             expanded = true,
                             onExpandedChange = { expanded ->
                                 if (!expanded) {
@@ -299,6 +270,7 @@ fun AppListScreen(
                             ) {
                                 AppListSort.entries.forEach { option ->
                                     DropdownMenuItem(
+                                        modifier = Modifier.semantics { selected = sortOrder == option },
                                         text = { Text(appListSortLabel(option)) },
                                         onClick = {
                                             onSortOrdinalChange(option.ordinal)
@@ -534,8 +506,7 @@ private fun AppListEntriesBody(
                                 entry.name,
                                 entry.packageName,
                                 entry.hashes,
-                                // getApplicationIcon throws for a package that is not installed.
-                                info?.let { AppIconCache.get(packageManager, entry.packageName) },
+                                AppIconCache.get(packageManager, entry.packageName),
                                 info,
                                 isSystemApp,
                             )

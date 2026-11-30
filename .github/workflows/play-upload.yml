@@ -4,112 +4,103 @@
 # Uploads the attested App Bundle to Google Play when a maintainer publishes
 # the GitHub release (draft → published). Tag builds attach the AAB as a
 # release asset; this workflow downloads it and uploads to Play. A failure here
-# can't affect the already-published release; retry by dispatching the
-# 'Build & Publish to Google Play' workflow for the tag.
+# can't affect the already-published release. To retry, dispatch this workflow
+# with the tag: it uploads the same attested bundle from the release again.
+# A retry reads the changelog, Fastfile and secrets from the branch it is
+# dispatched from (normally main), so fixes made after the tag apply.
 
 name: Upload to Google Play on Release
 
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "CalVer tag of the published release to upload (YY.MM.PATCH)."
+        required: true
+        type: string
 
 permissions:
   contents: read
+
+concurrency:
+  group: play-upload-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
 
 jobs:
   play-upload:
     runs-on: ubuntu-latest
     steps:
-      - name: Check for Play App Bundle asset
-        id: asset
+      - name: Resolve tag
+        id: tag
         env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.event.release.tag_name }}
-          REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
         run: |
-          AAB=$(gh release view "$TAG" --repo "$REPO" --json assets \
-            -q '.assets[].name' | grep -E '\-play\.aab$' | head -1 || true)
-          if [ -z "$AAB" ]; then
-            echo "No Play App Bundle on release ${TAG}; skipping Play upload."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "Found Play App Bundle: ${AAB}"
-            echo "asset=${AAB}" >> "$GITHUB_OUTPUT"
-            echo "skip=false" >> "$GITHUB_OUTPUT"
+          if ! [[ "$TAG" =~ ^[0-9]{2}\.[0-9]{1,2}\.[0-9]+$ ]]; then
+            echo "::error::Tag '${TAG}' is not a CalVer YY.MM.PATCH release tag."
+            exit 1
           fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "aab=VerifiedApps-${TAG}-play.aab" >> "$GITHUB_OUTPUT"
 
       - name: Checkout
-        if: steps.asset.outputs.skip != 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.release.tag_name }}
 
       - name: Install sops
-        if: steps.asset.outputs.skip != 'true'
         run: bash scripts/ci/install-sops.sh
 
-      - name: Load Play secrets
-        if: steps.asset.outputs.skip != 'true'
-        env:
-          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
-        run: bash scripts/ci/sops-env.sh secrets/google-play.yaml PLAY_SERVICE_ACCOUNT_JSON
-
       - name: Set up Ruby & fastlane
-        if: steps.asset.outputs.skip != 'true'
         uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
         with:
           ruby-version: "3.3"
           bundler-cache: true
 
-      - name: Download Play App Bundle from release
-        if: steps.asset.outputs.skip != 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.event.release.tag_name }}
-          REPO: ${{ github.repository }}
-          AAB: ${{ steps.asset.outputs.asset }}
-        run: gh release download "$TAG" --repo "$REPO" --pattern "$AAB" --dir .
-
-      - name: Prepare Play service account
+      # Straight to a file, so the key is never in the environment of other steps.
+      - name: Decrypt Play service account
         id: secrets
-        if: steps.asset.outputs.skip != 'true'
+        env:
+          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
         run: |
           umask 077
           JSON_PATH="${{ runner.temp }}/play-service-account.json"
-          printf '%s' "$PLAY_SERVICE_ACCOUNT_JSON" > "$JSON_PATH"
+          sops decrypt --extract '["PLAY_SERVICE_ACCOUNT_JSON"]' secrets/google-play.yaml > "$JSON_PATH"
+          # Unmasked, so a malformed key must not reach fastlane's JSON error message.
+          if ! jq -e '.type == "service_account" and (.private_key | length > 0)' "$JSON_PATH" > /dev/null; then
+            echo "::error::PLAY_SERVICE_ACCOUNT_JSON in secrets/google-play.yaml is not a service account key."
+            exit 1
+          fi
           echo "json=${JSON_PATH}" >> "$GITHUB_OUTPUT"
+
+      - name: Download Play App Bundle from release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+          REPO: ${{ github.repository }}
+          AAB: ${{ steps.tag.outputs.aab }}
+        run: gh release download "$TAG" --repo "$REPO" --pattern "$AAB" --dir .
 
       # Lets the upload lane treat an already-uploaded versionCode as success,
       # so re-running a tag after a partial failure isn't rejected by Play.
       - name: Compute version code
         id: vc
-        if: steps.asset.outputs.skip != 'true'
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        # release.yml fails any tag that differs from the Gradle version.
         run: |
-          CODE=$(awk '
-            /releaseVersionYear =/{ y=$NF }
-            /releaseVersionMonth =/{ m=$NF }
-            /releaseVersionPatch =/{ p=$NF; sub(/,.*/, "", p) }
-            END { if (y && m && p != "") printf "%d", y * 1000000 + m * 10000 + p }
-          ' app/build.gradle.kts)
-          if ! [[ "$CODE" =~ ^[0-9]+$ ]]; then
-            echo "::error::Could not derive versionCode from app/build.gradle.kts (got '${CODE}')."
-            exit 1
-          fi
-          echo "code=${CODE}" >> "$GITHUB_OUTPUT"
-          echo "versionCode ${CODE}"
+          IFS=. read -r YY MM PATCH <<<"$TAG"
+          echo "code=$((10#$YY * 1000000 + 10#$MM * 10000 + 10#$PATCH))" | tee -a "$GITHUB_OUTPUT"
 
-      # Same track/status as release-play.yml defaults: draft on the beta
-      # track, so a human still confirms rollout.
+      # A draft on the beta track, so a human still confirms rollout.
       - name: Upload App Bundle to Google Play
-        if: steps.asset.outputs.skip != 'true'
         env:
           PLAY_JSON_KEY_FILE: ${{ steps.secrets.outputs.json }}
-          PLAY_AAB_PATH: ${{ steps.asset.outputs.asset }}
+          PLAY_AAB_PATH: ${{ steps.tag.outputs.aab }}
           PLAY_TRACK: beta
           PLAY_RELEASE_STATUS: draft
           PLAY_VERSION_CODE: ${{ steps.vc.outputs.code }}
         run: bundle exec fastlane internal
 
       - name: Remove decrypted Play secrets
-        if: always() && steps.asset.outputs.skip != 'true'
+        if: always()
         run: rm -f "${{ runner.temp }}/play-service-account.json"

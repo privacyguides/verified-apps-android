@@ -10,8 +10,8 @@ import org.privacyguides.verifiedapps.github.GitHubAppSubmission
 /**
  * Builds a Codeberg "new issue" URL for [app-submission.yml].
  *
- * Codeberg currently only applies the `title` query parameter; the other fields are
- * included for forward compatibility if form prefills are added later.
+ * Codeberg applies only the `title` query parameter. The other fields are sent too, so they fill
+ * in the form if Codeberg starts reading them.
  */
 object CodebergAppSubmission {
 

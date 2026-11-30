@@ -4,33 +4,31 @@
 
 *.iml
 .gradle
-/local.properties
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
 /.idea/workspace.xml
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
+/.idea/compiler.xml
+/.idea/deviceManager.xml
+/.idea/kotlinc.xml
+/.idea/markdown.xml
+/.idea/migrations.xml
+/.idea/misc.xml
+/.idea/planningMode.xml
+/.idea/studiobot.xml
 /.idea/deploymentTargetDropDown.xml
 /build
 /captures
-.externalNativeBuild
-.cxx
 local.properties
-/app/release/app-release.aab
-/app/release/VerifiedApps-release.apks
-/app/release/output-metadata.json
-/app/release/app-release.apk
-/app/release/VerifiedApps-app-release.apks
-/app/release/apk/release/app-release.apk
-/app/release/apk/release/output-metadata.json
-/app/release/bundletool-all-1.15.6.jar
 __pycache__
 .kotlin
 
-# Play publishing secrets — never commit
+# Signing keystores and Play publishing secrets — never commit
 play-service-account*.json
-*upload*.keystore
+*.keystore
+*.jks
 
 # fastlane run artifacts
 fastlane/report.xml
@@ -41,4 +39,3 @@ fastlane/README.md
 age-key*.txt
 keys.txt
 secrets/*.plain*
-sops-migration-export/

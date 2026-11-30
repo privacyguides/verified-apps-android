@@ -9,10 +9,11 @@ permissions:
 on:
   push:
   delete:
-  create:
   workflow_call:
+    secrets:
+      ACTIONS_SSH_KEY:
+        required: true
 
-# Ensures that only one mirror task will run at a time.
 concurrency:
   group: git-mirror
 

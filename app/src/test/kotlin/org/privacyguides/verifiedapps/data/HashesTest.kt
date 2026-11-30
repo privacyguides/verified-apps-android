@@ -28,10 +28,18 @@ class HashesTest {
     }
 
     @Test
-    fun doesNotMatch_whenMultipleSignersFlagDiffers() {
+    fun matches_whenOnlyMultipleSignersFlagDiffers() {
+        assertTrue(
+            hashes(listOf("A", "B"), multipleSigners = true)
+                .matchesSigningFingerprints(hashes(listOf("B", "A"), multipleSigners = false)),
+        )
+    }
+
+    @Test
+    fun doesNotMatch_whenOneOfMultipleSignersIsMissing() {
         assertFalse(
-            hashes(listOf("A"), multipleSigners = true)
-                .matchesSigningFingerprints(hashes(listOf("A"), multipleSigners = false)),
+            hashes(listOf("A", "B"), multipleSigners = true)
+                .matchesSigningFingerprints(hashes(listOf("A"))),
         )
     }
 

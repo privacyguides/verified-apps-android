@@ -27,10 +27,16 @@ jobs:
   sync:
     name: Mirror release to Codeberg
     runs-on: ubuntu-latest
-    # Drafts stay GitHub-only; only mirror real (published) releases.
+    # Drafts stay GitHub-only.
     if: >-
       github.event_name == 'workflow_dispatch' ||
       github.event.release.draft == false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      RELEASE_JSON: release.json
+      CODEBERG_REPO_API: https://codeberg.org/api/v1/repos/privacyguides/verified-apps-android
 
     steps:
       # Pinned to main so secrets/ and scripts/ resolve regardless of the tag.
@@ -47,66 +53,44 @@ jobs:
           SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
         run: bash scripts/ci/sops-env.sh secrets/codeberg.yaml CB_SYNC_TOKEN
 
-      - name: Mirror GitHub release to Codeberg
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
-          CODEBERG_API_BASE: https://codeberg.org/api/v1
-          CODEBERG_OWNER: privacyguides
-          CODEBERG_REPO: verified-apps-android
+      - name: Read GitHub release
+        id: github
         run: |
-          set -euo pipefail
-
-          if [[ -z "${CB_SYNC_TOKEN:-}" ]]; then
-            echo "CB_SYNC_TOKEN is not configured." >&2
-            exit 1
-          fi
-          if [[ -z "${RELEASE_TAG:-}" ]]; then
-            echo "No release tag to sync." >&2
-            exit 1
-          fi
-
-          # Forgejo API call: body to $API_BODY, HTTP status to stdout.
-          API_BODY="$(mktemp)"
-          trap 'rm -f "$API_BODY"' EXIT
-          api() {
-            curl -sS -o "$API_BODY" -w '%{http_code}' \
-              -H "Authorization: token ${CB_SYNC_TOKEN}" \
-              -H "Accept: application/json" \
-              "$@"
-          }
-
-          # Log only the .message field, never the raw body (it could echo auth).
-          api_err() {
-            if ! jq -r '"Codeberg said: " + (.message // "(no message field in error body)")' "$API_BODY" >&2 2>/dev/null; then
-              echo "Codeberg error body was not JSON; withheld from logs." >&2
-            fi
-          }
-
-          urlencode() { jq -rn --arg x "$1" '$x | @uri'; }
-
-          base="${CODEBERG_API_BASE}/repos/${CODEBERG_OWNER}/${CODEBERG_REPO}"
-
-          # --- Read the GitHub release (source of truth) ----------------------------
-          release_json=$(gh release view "$RELEASE_TAG" --repo "$GH_REPO" \
-            --json tagName,name,body,isDraft,isPrerelease)
-
-          if [[ "$(jq -r '.isDraft' <<<"$release_json")" == "true" ]]; then
+          gh release view "$RELEASE_TAG" --repo "$GH_REPO" \
+            --json name,body,isDraft,isPrerelease,assets > "$RELEASE_JSON"
+          draft=$(jq -r '.isDraft' "$RELEASE_JSON")
+          if [[ "$draft" == "true" ]]; then
             echo "GitHub release $RELEASE_TAG is a draft; drafts stay GitHub-only. Skipping."
-            exit 0
+          fi
+          echo "draft=$draft" >> "$GITHUB_OUTPUT"
+
+      # Uploaded files only, no source archives.
+      - name: Download GitHub release assets
+        if: steps.github.outputs.draft == 'false'
+        run: |
+          mkdir -p release-assets
+          if [[ "$(jq '.assets | length' "$RELEASE_JSON")" -gt 0 ]]; then
+            gh release download "$RELEASE_TAG" --repo "$GH_REPO" --dir release-assets --clobber
+          else
+            echo "No assets on the GitHub release; nothing to upload."
           fi
 
-          rel_name=$(jq -r '.name // ""' <<<"$release_json")
-          rel_body=$(jq -r '.body // ""' <<<"$release_json")
-          rel_prerelease=$(jq -r '.isPrerelease' <<<"$release_json")
+      - name: Create or update Codeberg release
+        id: codeberg
+        if: steps.github.outputs.draft == 'false'
+        shell: bash
+        run: |
+          source scripts/ci/codeberg-api.sh
+
+          rel_name=$(jq -r '.name // ""' "$RELEASE_JSON")
+          rel_body=$(jq -r '.body // ""' "$RELEASE_JSON")
+          rel_prerelease=$(jq -r '.isPrerelease' "$RELEASE_JSON")
           [[ -n "$rel_name" ]] || rel_name="$RELEASE_TAG"
 
           # Lets Forgejo create the tag if the git mirror hasn't pushed it yet.
           target_sha=$(gh api "repos/${GH_REPO}/commits/${RELEASE_TAG}" --jq '.sha' 2>/dev/null || true)
 
-          # --- Find or create the Codeberg release ----------------------------------
-          http=$(api "${base}/releases/tags/$(urlencode "$RELEASE_TAG")")
+          http=$(api "${CODEBERG_REPO_API}/releases/tags/$(urlencode "$RELEASE_TAG")")
           case "$http" in
             200) release_id=$(jq -r '.id' "$API_BODY") ;;
             404) release_id="" ;;
@@ -120,7 +104,7 @@ jobs:
               --argjson prerelease "$rel_prerelease" \
               '{name: $name, body: $body, draft: false, prerelease: $prerelease}')
             http=$(api -X PATCH -H "Content-Type: application/json" \
-              --data-binary "$payload" "${base}/releases/${release_id}")
+              --data-binary "$payload" "${CODEBERG_REPO_API}/releases/${release_id}")
             if [[ "$http" != "200" ]]; then
               echo "Codeberg update-release failed (HTTP $http):" >&2
               api_err
@@ -137,7 +121,7 @@ jobs:
               '{tag_name: $tag, name: $name, body: $body, draft: false, prerelease: $prerelease}
                 + (if $target != "" then {target_commitish: $target} else {} end)')
             http=$(api -X POST -H "Content-Type: application/json" \
-              --data-binary "$payload" "${base}/releases")
+              --data-binary "$payload" "${CODEBERG_REPO_API}/releases")
             if [[ "$http" != "201" ]]; then
               echo "Codeberg create-release failed (HTTP $http):" >&2
               api_err
@@ -146,14 +130,18 @@ jobs:
             release_id=$(jq -r '.id' "$API_BODY")
             echo "Created Codeberg release for $RELEASE_TAG (id $release_id)."
           fi
+          echo "id=$release_id" >> "$GITHUB_OUTPUT"
 
-          # --- Download GitHub assets (uploaded files only, no source archives) ------
-          mkdir -p release-assets
-          gh release download "$RELEASE_TAG" --repo "$GH_REPO" --dir release-assets --clobber \
-            || echo "No downloadable assets on the GitHub release; nothing to upload."
+      # Create-only: assets already on the Codeberg release are left alone.
+      - name: Upload new assets to Codeberg
+        if: steps.github.outputs.draft == 'false'
+        shell: bash
+        env:
+          RELEASE_ID: ${{ steps.codeberg.outputs.id }}
+        run: |
+          source scripts/ci/codeberg-api.sh
 
-          # --- Upload assets not already attached (create-only) ---------------------
-          http=$(api "${base}/releases/${release_id}/assets")
+          http=$(api "${CODEBERG_REPO_API}/releases/${RELEASE_ID}/assets")
           if [[ "$http" != "200" ]]; then
             echo "Codeberg list-release-assets failed (HTTP $http):" >&2
             api_err
@@ -171,7 +159,7 @@ jobs:
             fi
             echo "Uploading $name to Codeberg release $RELEASE_TAG."
             http=$(api -X POST -F "attachment=@${file};filename=${name}" \
-              "${base}/releases/${release_id}/assets?name=$(urlencode "$name")")
+              "${CODEBERG_REPO_API}/releases/${RELEASE_ID}/assets?name=$(urlencode "$name")")
             if [[ "$http" != "201" ]]; then
               echo "Codeberg upload-asset failed for $name (HTTP $http):" >&2
               api_err

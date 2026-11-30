@@ -2,7 +2,8 @@
 # SPDX-FileCopyrightText: 2026 Jonah Aragon
 # SPDX-License-Identifier: MIT
 
-"""Compare two APKs file-by-file, excluding signatures."""
+"""Compare two APKs file-by-file, skipping JAR signature files in META-INF/."""
+import re
 import zipfile
 import hashlib
 import sys
@@ -13,8 +14,10 @@ rebuilt = sys.argv[2]
 a = zipfile.ZipFile(original)
 b = zipfile.ZipFile(rebuilt)
 
-a_names = sorted(n for n in a.namelist() if not n.startswith('META-INF/'))
-b_names = sorted(n for n in b.namelist() if not n.startswith('META-INF/'))
+SIGNATURE = re.compile(r'META-INF/(MANIFEST\.MF|[^/]+\.(SF|RSA|DSA|EC))')
+
+a_names = sorted(n for n in a.namelist() if not SIGNATURE.fullmatch(n))
+b_names = sorted(n for n in b.namelist() if not SIGNATURE.fullmatch(n))
 
 if a_names != b_names:
     print('--- Different file lists ---')
@@ -37,7 +40,7 @@ if diffs:
     for name, sa, sb, ha, hb in diffs:
         print(f'  {name}  orig={sa} rebuilt={sb}')
 else:
-    print('All non-signature files match!')
+    print('All files match (JAR signature files skipped).')
 
 a.close()
 b.close()

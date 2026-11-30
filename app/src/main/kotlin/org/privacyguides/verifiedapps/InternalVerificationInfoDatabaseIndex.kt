@@ -12,9 +12,9 @@ import org.privacyguides.verifiedapps.github.AppInstallSource
 /**
  * Package-name index over [internalVerificationInfoDatabase] for O(1) lookups.
  *
- * Keeping here rather than in InternalVerificationInfoDatabase.kt because that file is
- * regenerated wholesale by `.github/scripts/generate_internal_db.py` so should not carry
- * hand-written code. First entry wins on the (unexpected) chance of a duplicate package.
+ * It lives in this file because `.github/scripts/generate_internal_db.py` regenerates
+ * InternalVerificationInfoDatabase.kt wholesale. If a package appears twice, which should not
+ * happen, the first entry wins.
  */
 internal val internalVerificationInfoDatabaseByPackage: Map<String, InternalDatabaseVerificationInfo> by lazy {
     buildMap {
@@ -35,16 +35,10 @@ internal fun internalDatabaseInfoFor(
     verificationInfo: VerificationInfo,
     byPackage: Map<String, InternalDatabaseVerificationInfo> = internalVerificationInfoDatabaseByPackage,
 ): InternalDatabaseInfo {
-    if (verificationInfo.debugSigned) {
-        return InternalDatabaseInfo(
-            InternalDatabaseStatus.DEBUG_SIGNED,
-            listOf(Source.NONE),
-            verificationInfo.installSource,
-        )
-    }
     val matchedInfo = byPackage[verificationInfo.packageName]
         ?: return InternalDatabaseInfo(
-            InternalDatabaseStatus.NOT_FOUND,
+            // Anyone can name a key like the debug key, so it must never hide a database mismatch.
+            if (verificationInfo.debugSigned) InternalDatabaseStatus.DEBUG_SIGNED else InternalDatabaseStatus.NOT_FOUND,
             listOf(Source.NONE),
             verificationInfo.installSource,
         )

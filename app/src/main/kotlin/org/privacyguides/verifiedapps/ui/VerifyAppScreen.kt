@@ -41,6 +41,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -90,7 +91,7 @@ fun VerifyAppScreen(
     packageName: String,
     hashes: Hashes,
     onLaunchedEffectHashEmpty: () -> Unit,
-    /** Null for a database app that is not installed: there is nothing to verify. */
+    /** Null for a database app that is not installed (there is nothing to verify), and while an APK loads. */
     internalDatabaseInfo: InternalDatabaseInfo?,
     apkFailedToParse: Boolean,
     showHasMultipleSigners: Boolean,
@@ -98,6 +99,7 @@ fun VerifyAppScreen(
     alwaysShowGitHubSubmit: Boolean,
     showCodebergSubmit: Boolean,
     isSystemApp: Boolean,
+    isApkFile: Boolean,
 ) {
     val context = LocalContext.current
     val clipboard = LocalClipboard.current
@@ -178,6 +180,9 @@ fun VerifyAppScreen(
                     )
                 }
             }
+        } else if (packageName.isEmpty()) {
+            // An APK is still loading, or the screen is about to leave.
+            CircularProgressIndicator()
         } else {
             Card(
                 modifier = Modifier.fillMaxWidth(),
@@ -251,7 +256,7 @@ fun VerifyAppScreen(
                 ) -> true
                 else -> !isSystemApp && databaseStatus == InternalDatabaseStatus.NOT_FOUND
             }
-            if (databaseStatus != null) Card(
+            if (internalDatabaseInfo != null && databaseStatus != null) Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = MaterialTheme.shapes.large,
                 colors = CardDefaults.cardColors(
@@ -270,7 +275,7 @@ fun VerifyAppScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(
-                            imageVector = databaseStatus.statusIcon(),
+                            imageVector = internalDatabaseInfo.statusIcon(),
                             contentDescription = stringResource(databaseStatus.labelRes()),
                             tint = databaseStatus.contentColor(),
                             modifier = Modifier.size(24.dp),
@@ -311,6 +316,7 @@ fun VerifyAppScreen(
                                     packageName = packageName,
                                     appLabel = name,
                                     hashes = hashes,
+                                    installSource = internalDatabaseInfo?.installSource?.takeIf { isApkFile },
                                 )
                                 if (isGitHubAppInstalled(context.packageManager)) {
                                     pendingGitHubSubmissionUri = issueUri

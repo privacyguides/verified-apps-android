@@ -1,8 +1,10 @@
 # SPDX-FileCopyrightText: 2026 Jonah Aragon
 # SPDX-License-Identifier: MIT
 
-# Builds a signed release APK and publishes it to a GitHub Release.
-# Signing material is in secrets/android-signing.yaml; SOPS_AGE_KEY decrypts it.
+# Builds and attests the signed release APK and the Google Play App Bundle for
+# a tag, then creates a draft GitHub release with them. A maintainer publishes
+# the draft. Signing material is in secrets/android-signing.yaml; SOPS_AGE_KEY
+# decrypts it.
 
 name: Build Release
 
@@ -12,7 +14,7 @@ on:
       - "[0-9][0-9].[0-9]*.[0-9]*"
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
@@ -68,12 +70,28 @@ jobs:
           fi
           echo "Version ${GRADLE_VERSION} matches tag ${TAG}."
 
-      - name: Prepare release keystore
+      # The release is immutable and Play rejects notes over 500 characters, so
+      # a bad changelog must stop the tag here, not at the Play upload.
+      - name: Check Play changelog for this version
+        env:
+          TAG: ${{ github.ref_name }}
         run: |
-          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
-            echo "::error::Missing ANDROID_KEYSTORE_BASE64. Populate secrets/android-signing.yaml before publishing."
+          IFS=. read -r YY MM PATCH <<<"$TAG"
+          CODE=$((10#$YY * 1000000 + 10#$MM * 10000 + 10#$PATCH))
+          FILE="fastlane/metadata/android/en-US/changelogs/${CODE}.txt"
+          if [ ! -f "$FILE" ]; then
+            echo "::error::Missing ${FILE}. Google Play needs release notes for versionCode ${CODE}."
             exit 1
           fi
+          LENGTH=$(LC_ALL=C.UTF-8 wc -m < "$FILE")
+          if [ "$LENGTH" -gt 500 ]; then
+            echo "::error file=${FILE}::${FILE} has ${LENGTH} characters; Google Play allows 500."
+            exit 1
+          fi
+          echo "${FILE} has ${LENGTH} characters."
+
+      - name: Prepare release keystore
+        run: |
           umask 077
           KEYSTORE_PATH="${{ runner.temp }}/release.keystore"
           echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_PATH"
@@ -91,26 +109,10 @@ jobs:
         env:
           TAG: ${{ github.ref_name }}
         run: |
-          UNSIGNED="app/build/outputs/apk/release/app-release-unsigned.apk"
-          SIGNED="app/build/outputs/apk/release/app-release.apk"
-          IDSIG_SRC="app/build/outputs/apk/release/app-release.apk.idsig"
-          if [ -f "$SIGNED" ]; then
-            APK="$SIGNED"
-          elif [ -f "$UNSIGNED" ]; then
-            echo "::error::Release APK is unsigned. Check the values in secrets/android-signing.yaml and the signing config."
-            exit 1
-          else
-            echo "::error::No release APK found under app/build/outputs/apk/release/"
-            exit 1
-          fi
-          if [ ! -f "$IDSIG_SRC" ]; then
-            echo "::error::APK Signature Scheme v4 sidecar (.idsig) not found. Ensure enableV4Signing = true in the release signing config."
-            exit 1
-          fi
           APK_ASSET="VerifiedApps-${TAG}.apk"
           IDSIG_ASSET="VerifiedApps-${TAG}.apk.idsig"
-          cp "$APK" "$APK_ASSET"
-          cp "$IDSIG_SRC" "$IDSIG_ASSET"
+          cp app/build/outputs/apk/release/app-release.apk "$APK_ASSET"
+          cp app/build/outputs/apk/release/app-release.apk.idsig "$IDSIG_ASSET"
           echo "path=${APK_ASSET}" >> "$GITHUB_OUTPUT"
           echo "idsig=${IDSIG_ASSET}" >> "$GITHUB_OUTPUT"
 
@@ -158,23 +160,35 @@ jobs:
           docker logs mobsf
           exit 1
 
-      - name: Scan APK
+      - name: Upload APK to MobSF
+        id: upload
+        shell: bash
+        env:
+          APK: ${{ needs.build.outputs.path }}
         run: |
-          APK="${{ needs.build.outputs.path }}"
           echo "Scanning: $APK"
-
           HASH=$(curl -sf -F "file=@$APK" \
             -H "Authorization: $MOBSF_API_KEY" \
-            http://localhost:8000/api/v1/upload | jq -r .hash)
+            http://localhost:8000/api/v1/upload | jq -er .hash)
           echo "Upload hash: $HASH"
+          echo "hash=$HASH" >> "$GITHUB_OUTPUT"
 
+      - name: Run MobSF scan
+        env:
+          HASH: ${{ steps.upload.outputs.hash }}
+        run: |
           curl -sf -X POST --max-time 600 \
             -d "hash=$HASH" \
             -H "Authorization: $MOBSF_API_KEY" \
             http://localhost:8000/api/v1/scan > /dev/null
 
-          # Suppress two confirmed library-only false positives before pulling
-          # the scorecard. Non-fatal so an API change can't fail this job.
+      # Two confirmed library-only false positives, suppressed before the
+      # scorecard is fetched. Non-fatal so an API change can't fail this job.
+      - name: Suppress library-only findings
+        shell: bash
+        env:
+          HASH: ${{ steps.upload.outputs.hash }}
+        run: |
           for RULE in android_insecure_random android_hardcoded; do
             if curl -s -X POST \
               -d "hash=$HASH" \
@@ -188,22 +202,29 @@ jobs:
             fi
           done
 
+      - name: Fetch MobSF report and scorecard
+        env:
+          HASH: ${{ steps.upload.outputs.hash }}
+        run: |
           curl -sf -X POST \
             -d "hash=$HASH" \
             -H "Authorization: $MOBSF_API_KEY" \
             http://localhost:8000/api/v1/report_json > mobsf-report.json
-
           curl -sf -X POST \
             -d "hash=$HASH" \
             -H "Authorization: $MOBSF_API_KEY" \
             http://localhost:8000/api/v1/scorecard > mobsf-scorecard.json
 
-          echo "## MobSF AppSec Scorecard" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Security score: $(jq -r '.security_score // "N/A"' mobsf-scorecard.json)/100" >> "$GITHUB_STEP_SUMMARY"
-          echo "- High: $(jq -r '.high | length // 0' mobsf-scorecard.json)" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Warning: $(jq -r '.warning | length // 0' mobsf-scorecard.json)" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Info: $(jq -r '.info | length // 0' mobsf-scorecard.json)" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Suppressed false positives (library-only): \`android_insecure_random\`, \`android_hardcoded\`" >> "$GITHUB_STEP_SUMMARY"
+      - name: Write scorecard summary
+        run: |
+          {
+            echo "## MobSF AppSec Scorecard"
+            echo "- Security score: $(jq -r '.security_score // "N/A"' mobsf-scorecard.json)/100"
+            echo "- High: $(jq -r '.high | length // 0' mobsf-scorecard.json)"
+            echo "- Warning: $(jq -r '.warning | length // 0' mobsf-scorecard.json)"
+            echo "- Info: $(jq -r '.info | length // 0' mobsf-scorecard.json)"
+            echo "- Suppressed false positives (library-only): \`android_insecure_random\`, \`android_hardcoded\`"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Stop MobSF
         if: always()
@@ -228,27 +249,24 @@ jobs:
     uses: privacyguides/.github/.github/workflows/sign-artifact.yml@5c41b37a937aab5e50262f3ab672fc9b9438dbf9
     with:
       artifact-name: built-apk
-      # Attest both the APK and its .idsig sidecar.
       artifact-path: |
         ${{ needs.build.outputs.path }}
         ${{ needs.build.outputs.idsig }}
 
-  # Play variant; soft-skips when Play isn't configured. Scoped secrets, not
-  # `inherit`: the Play workflow only needs the SOPS key. Runs in parallel
-  # with build (it builds its own bundle from the tag); the release job
-  # gates on both. Build only — the upload to Play happens in
-  # play-upload.yml, after the GitHub release is published.
+  # Play variant. Scoped secrets, not `inherit`: the Play workflow only needs
+  # the SOPS key. Waits for build so a tag that fails the version check gets no
+  # bundle; it builds its own bundle from the tag. The upload to Play happens
+  # in play-upload.yml, after the GitHub release is published.
   play:
+    needs: build
     uses: ./.github/workflows/release-play.yml
     with:
       tag: ${{ github.ref_name }}
-      upload: false
     secrets:
       SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
 
   attest-play:
     needs: play
-    if: needs.play.outputs.configured == 'true'
     permissions:
       contents: read
       id-token: write
@@ -259,20 +277,11 @@ jobs:
       artifact-path: ${{ needs.play.outputs.asset_name }}
 
   release:
-    # attest-play must finish before the release publishes the AAB it covers
-    # (it's skipped, not failed, when Play isn't configured — hence the
-    # explicit result checks instead of plain `needs` semantics).
+    # attest-play must finish before the release publishes the AAB it covers.
     needs: [build, attest, play, attest-play]
-    if: >-
-      !cancelled() &&
-      needs.build.result == 'success' &&
-      needs.attest.result == 'success' &&
-      needs.play.result == 'success' &&
-      (needs.attest-play.result == 'success' || needs.attest-play.result == 'skipped')
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      id-token: write
 
     steps:
       - name: Download release APK
@@ -280,43 +289,18 @@ jobs:
         with:
           name: built-apk
 
-      # The artifact only exists when Play is configured, and then the
-      # immutable release must include the attested AAB — so this is skipped
-      # rather than continue-on-error, and a download failure is fatal.
       - name: Download Play App Bundle
-        if: needs.play.outputs.configured == 'true'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: built-play-aab
 
       # Immutable release: all assets must be present at creation.
-      - name: Collect release assets
-        id: assets
-        env:
-          MAIN_APK: ${{ needs.build.outputs.path }}
-          MAIN_IDSIG: ${{ needs.build.outputs.idsig }}
-          PLAY_AAB: ${{ needs.play.outputs.asset_name }}
-        run: |
-          LIST="${MAIN_APK},${MAIN_IDSIG}"
-          if [ -n "$PLAY_AAB" ]; then
-            if [ ! -f "$PLAY_AAB" ]; then
-              echo "::error::Play is configured but ${PLAY_AAB} is not present; refusing to publish the immutable release without it."
-              exit 1
-            fi
-            LIST="${LIST},${PLAY_AAB}"
-            echo "Including Play App Bundle: ${PLAY_AAB}"
-          else
-            echo "No Play App Bundle to include (Play not configured)."
-          fi
-          echo "artifacts=${LIST}" >> "$GITHUB_OUTPUT"
-
       - name: Create release notes
-        id: release
         uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1.21.0
         with:
-          artifacts: ${{ steps.assets.outputs.artifacts }}
+          artifacts: ${{ needs.build.outputs.path }},${{ needs.build.outputs.idsig }},${{ needs.play.outputs.asset_name }}
+          artifactErrorsFailBuild: true
           draft: true
-          prerelease: false
           body: |
             Verified Apps is an app signing certificate hash viewer and verifier. It checks your installed apps (or any APK file) against a built-in database of known-good app signing fingerprints.
 

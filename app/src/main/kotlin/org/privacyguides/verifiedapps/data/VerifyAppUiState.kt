@@ -10,11 +10,14 @@ import org.privacyguides.verifiedapps.Source
 data class VerifyAppUiState(
     val name: String = "",
     val packageName: String = "",
-    val hashes: Hashes = Hashes(listOf(Source.NONE), listOf(""), false),
+    /** Empty by default, so a screen restored without its app leaves instead of showing a verdict. */
+    val hashes: Hashes = Hashes(emptyList(), emptyList(), false),
     val icon: Drawable? = null,
     val apkFailedToParse: Boolean = false,
     val isSystemApp: Boolean = false,
-    /** Null for a database app that is not installed. */
+    /** An APK file's result cannot go stale; an installed app's can. */
+    val isApkFile: Boolean = false,
+    /** Null for a database app that is not installed, and while an APK loads. */
     val internalDatabaseInfo: InternalDatabaseInfo? = InternalDatabaseInfo(
         InternalDatabaseStatus.NOT_FOUND,
         listOf(Source.NONE),
@@ -35,7 +38,7 @@ enum class InternalDatabaseStatus {
     NOMATCH,
     /** Matches no entry, and no entry is from the source the app was installed from. */
     NOMATCH_OTHER_SOURCE,
-    /** Signed with the Android SDK debug certificate; wins over any database result. */
+    /** Not in the database, and signed with the Android SDK debug certificate. */
     DEBUG_SIGNED,
     /** Matches no entry, but an entry's history is part of the app's: the app rotated to a newer key. */
     KEY_NEWER,
@@ -47,19 +50,15 @@ data class Hashes(
     val sources: List<Source>,
     val hashes: List<String>,
     val hasMultipleSigners: Boolean,
-    /** Issue reference ("GH-123", "CB-45") of each of [sources], in order; empty in older databases. */
+    /** Issue reference ("GH-123", "CB-45") of each of [sources], in order; empty when the entry lists none. */
     val issues: List<String> = emptyList(),
 ) {
     /**
      * Whether [other] describes the same signing configuration as this entry.
      * Fingerprint lists are compared as sets so order does not matter (e.g. certificate history).
+     * [hasMultipleSigners] is not compared: the database does not record it.
      */
-    fun matchesSigningFingerprints(other: Hashes): Boolean {
-        if (hasMultipleSigners != other.hasMultipleSigners) {
-            return false
-        }
-        return hashes.toSet() == other.hashes.toSet()
-    }
+    fun matchesSigningFingerprints(other: Hashes): Boolean = hashes.toSet() == other.hashes.toSet()
 
     /** Whether this single-signer history is a proper, non-empty part of [other]'s, as after a key rotation. */
     fun isProperSubsetOf(other: Hashes): Boolean {

@@ -13,9 +13,11 @@ import org.privacyguides.verifiedapps.Source
  * Maps Android install metadata to [app-submission.yml] `appSource` dropdown values.
  *
  * Detection is best-effort: the installer-of-record can be missing, spoofed, or reported as the
- * system package installer (common for F-Droid). [detectKnownAppSource] only trusts exact
- * [INSTALLER_TO_APP_SOURCE] entries; [detectAppSource] also guesses from installer name substrings
- * and falls back to [APP_SOURCE_OTHER].
+ * system package installer (common for F-Droid). [detectKnownAppSource] trusts exact
+ * [INSTALLER_TO_APP_SOURCE] entries, and reports [APP_SOURCE_DEV_WEBSITE] when the system package
+ * installer installed the app, a browser started the install, or Android reports a local or
+ * downloaded file. [detectAppSource] also
+ * guesses from installer name substrings and falls back to [APP_SOURCE_OTHER].
  */
 object AppInstallSource {
 
@@ -32,17 +34,14 @@ object AppInstallSource {
         // Google Play and Play-related
         "com.android.vending" to APP_SOURCE_GOOGLE_PLAY,
         "com.google.android.feedback" to APP_SOURCE_GOOGLE_PLAY,
-        // Aurora Store
         "com.aurora.store" to APP_SOURCE_GOOGLE_PLAY,
         "com.aurora.store.nightly" to APP_SOURCE_GOOGLE_PLAY,
-        // F-Droid
         "org.fdroid.fdroid" to APP_SOURCE_F_DROID,
         "org.fdroid.basic" to APP_SOURCE_F_DROID,
         // F-Droid clients; in the form, Aurora Droid would otherwise hit the "aurora" fallback
         "com.aurora.adroid" to APP_SOURCE_F_DROID,
         "com.looker.droidify" to APP_SOURCE_F_DROID,
         "com.machiav3lli.fdroid" to APP_SOURCE_F_DROID,
-        // Accrescent
         "app.accrescent.client" to APP_SOURCE_ACCRESCENT,
         // Git hosting / release clients (when they remain installer of record)
         "com.github.android" to APP_SOURCE_GITHUB,

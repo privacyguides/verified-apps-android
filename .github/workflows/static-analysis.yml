@@ -11,18 +11,20 @@ on:
 
 permissions:
   contents: read
-  security-events: write
 
 jobs:
   semgrep:
     name: Semgrep
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # the semgrep-action wrapper is deprecated, so we will run natively :/
+      # The semgrep-action wrapper is deprecated, so Semgrep runs from pipx.
       - name: Install Semgrep
-        run: pipx install semgrep
+        run: pipx install semgrep==1.187.0
 
       # semgrep exits 0 on findings (SARIF still uploads), non-zero only on a
       # scan error. secrets/ excluded: its ciphertext trips p/secrets.
@@ -44,6 +46,9 @@ jobs:
   detekt:
     name: Detekt
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -56,7 +61,8 @@ jobs:
         with:
           validate-wrappers: true
 
-      # exit 0 for same reason as semgrep
+      # Findings don't fail this step (ignoreFailures = true in app/build.gradle.kts),
+      # so the SARIF still uploads.
       - name: Run Detekt
         run: ./gradlew :app:detekt
 
@@ -66,11 +72,18 @@ jobs:
         with:
           sarif_file: app/build/reports/detekt/detekt.sarif
 
-  # Fails the build if any secrets file no longer decrypts with the CI key.
   sops-decrypt-check:
     name: SOPS decrypt check
     runs-on: ubuntu-latest
     steps:
+      # The secrets context can't be used in a step `if:`. Fork PRs get no
+      # secrets, so the decrypt check then shows as skipped.
+      - name: Check for the CI age key
+        id: key
+        env:
+          HAS_KEY: ${{ secrets.SOPS_AGE_KEY != '' }}
+        run: echo "present=$HAS_KEY" >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Shell tracing could echo decrypted secrets before masking; forbid it.
@@ -88,13 +101,10 @@ jobs:
         run: bash scripts/ci/install-sops.sh
 
       - name: Verify every secrets file decrypts with the CI key
+        if: steps.key.outputs.present == 'true'
         env:
           SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
         run: |
-          if [ -z "$SOPS_AGE_KEY" ]; then
-            echo "::notice::SOPS_AGE_KEY not available (fork PR?); skipping decrypt check."
-            exit 0
-          fi
           status=0
           for f in secrets/*.yaml; do
             if sops decrypt "$f" > /dev/null 2>&1; then
@@ -124,6 +134,17 @@ jobs:
       - name: Run unit tests
         run: ./gradlew :app:testDebugUnitTest
 
+      - name: Run Android lint
+        run: ./gradlew :app:lintDebug
+
+      # Unsigned without the release keystore; this checks that R8 and the
+      # release config build before a tag does.
+      - name: Build release APK
+        run: ./gradlew :app:assembleRelease
+
+      - name: Build Play release APK
+        run: ./gradlew :app:assembleRelease -PplayBuild=true
+
   python-tests:
     name: Python script tests
     runs-on: ubuntu-latest
@@ -135,7 +156,26 @@ jobs:
           python-version: "3.x"
 
       - name: Install dependencies
-        run: pip install pyyaml
+        run: pip install pyyaml==6.0.4
 
       - name: Run database generator tests
         run: python -m unittest discover -s .github/scripts -p 'test_*.py' -v
+
+  play-changelogs:
+    name: Play changelog length
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Google Play rejects release notes over 500 characters at upload time.
+      - name: Check Play changelogs are at most 500 characters
+        run: |
+          status=0
+          for f in fastlane/metadata/android/*/changelogs/*.txt; do
+            n=$(LC_ALL=C.UTF-8 wc -m < "$f")
+            if [ "$n" -gt 500 ]; then
+              echo "::error file=$f::$f has $n characters; Google Play allows 500."
+              status=1
+            fi
+          done
+          exit "$status"

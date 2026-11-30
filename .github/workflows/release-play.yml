@@ -1,105 +1,50 @@
 # SPDX-FileCopyrightText: 2026 Jonah Aragon
 # SPDX-License-Identifier: MIT
 
-# Builds the Google Play variant and (optionally) uploads its App Bundle to
-# Play. Called by release.yml with upload=false (play-upload.yml handles
-# upload after publish); also dispatchable on its own as the retry path.
-# Soft-skips when Play isn't configured. Play values are in
-# secrets/google-play.yaml (SOPS_AGE_KEY decrypts them).
+# Builds and signs the Google Play App Bundle for a tag. Called by release.yml,
+# which attests the bundle and attaches it to the GitHub release;
+# play-upload.yml uploads it to Play once the release is published.
+# Play values are in secrets/google-play.yaml (SOPS_AGE_KEY decrypts them).
 
-name: Build & Publish to Google Play
+name: Build Google Play App Bundle
 
 on:
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: "CalVer tag to build (YY.MM.PATCH). Blank = latest release."
-        required: false
-        default: ""
-      track:
-        description: "Play track to publish to."
-        required: false
-        default: "beta"
-        type: choice
-        options: [internal, alpha, beta, production]
-      release_status:
-        description: "Play release status."
-        required: false
-        default: "draft"
-        type: choice
-        options: [draft, completed, halted, inProgress]
-      upload:
-        description: "Upload the bundle to Google Play after building."
-        required: false
-        default: true
-        type: boolean
   workflow_call:
     inputs:
       tag:
-        description: "CalVer tag to build. Blank = latest release."
-        required: false
-        default: ""
+        description: "CalVer tag to build (YY.MM.PATCH)."
+        required: true
         type: string
-      track:
-        required: false
-        default: "beta"
-        type: string
-      release_status:
-        required: false
-        default: "draft"
-        type: string
-      upload:
-        # Default false so a caller can't upload to Play before its own
-        # release gating runs unless it opts in explicitly.
-        required: false
-        default: false
-        type: boolean
     outputs:
-      configured:
-        description: "Whether Play secrets were present and the build ran."
-        value: ${{ jobs.play.outputs.configured }}
       asset_name:
-        description: "Filename of the produced -play.aab (empty if skipped)."
+        description: "Filename of the produced -play.aab."
         value: ${{ jobs.play.outputs.asset_name }}
     secrets:
       SOPS_AGE_KEY:
-        description: "age key for secrets/google-play.yaml. Optional: absent means soft-skip."
-        required: false
+        description: "age key for secrets/google-play.yaml."
+        required: true
 
 permissions:
   contents: read
 
 env:
   # SHA-256 certificate fingerprint of the Play upload key (keytool format,
-  # colon-separated uppercase hex). Not a secret — pinned in plaintext so a
-  # wrong keystore in secrets/google-play.yaml fails the build instead of
-  # signing with an unintended key. Update when rotating the upload keystore;
-  # see secrets/README.md.
+  # colon-separated uppercase hex). It is not a secret. Pinned here, it makes a
+  # bundle signed by any other keystore in secrets/google-play.yaml fail the
+  # build. Update it when rotating the upload keystore; see secrets/README.md.
   PLAY_UPLOAD_CERT_SHA256: "A8:8C:9D:24:0E:58:26:66:FB:E4:A0:E0:C1:A2:85:1A:84:F7:AE:21:5D:2F:95:52:65:94:0D:BE:39:B9:11:F3"
 
 jobs:
   play:
     runs-on: ubuntu-latest
     outputs:
-      configured: ${{ steps.cfg.outputs.configured }}
       asset_name: ${{ steps.aab.outputs.name }}
     steps:
       - name: Resolve tag
         id: tag
         env:
-          INPUT_TAG: ${{ inputs.tag }}
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
         run: |
-          if [ -n "$INPUT_TAG" ]; then
-            TAG="$INPUT_TAG"
-          else
-            TAG=$(gh release view --repo "$REPO" --json tagName -q .tagName 2>/dev/null || true)
-          fi
-          if [ -z "$TAG" ]; then
-            echo "::error::No tag provided and no releases found."
-            exit 1
-          fi
           # CalVer only: rejects arbitrary refs (this workflow runs with the
           # Play secrets) and keeps the output single-line.
           if ! [[ "$TAG" =~ ^[0-9]{2}\.[0-9]{1,2}\.[0-9]+$ ]]; then
@@ -117,107 +62,52 @@ jobs:
       - name: Install sops
         run: bash scripts/ci/install-sops.sh
 
-      # Soft-skip gate when Play isn't configured: all values unpopulated means
-      # not configured, a partial set is a misconfiguration and fails here
-      # rather than mid-build. Pipes to grep for an exit code rather than
-      # capturing plaintext into a variable.
-      - name: Check Play configuration
-        id: cfg
-        env:
-          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
-        run: |
-          populated() {
-            # decryptable, non-empty, and not the CHANGEME placeholder
-            sops decrypt --extract "[\"$1\"]" \
-              secrets/google-play.yaml 2>/dev/null | grep -q . || return 1
-            ! sops decrypt --extract "[\"$1\"]" \
-              secrets/google-play.yaml 2>/dev/null | grep -qxF 'CHANGEME'
-          }
-          if [ -z "$SOPS_AGE_KEY" ] || [ ! -f secrets/google-play.yaml ]; then
-            echo "::warning::SOPS_AGE_KEY or secrets/google-play.yaml missing; skipping Play build and upload."
-            echo "configured=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          # A key that can't decrypt the file is an error, not "unconfigured".
-          if ! sops decrypt secrets/google-play.yaml > /dev/null 2>&1; then
-            echo "::error::Cannot decrypt secrets/google-play.yaml. Does SOPS_AGE_KEY match a recipient in .sops.yaml?"
-            exit 1
-          fi
-          KEYS="PLAY_SERVICE_ACCOUNT_JSON PLAY_UPLOAD_KEYSTORE_BASE64 \
-            PLAY_UPLOAD_KEYSTORE_PASSWORD PLAY_UPLOAD_KEY_ALIAS PLAY_UPLOAD_KEY_PASSWORD"
-          MISSING=""
-          PRESENT=0
-          for key in $KEYS; do
-            if populated "$key"; then
-              PRESENT=$((PRESENT + 1))
-            else
-              MISSING="${MISSING} ${key}"
-            fi
-          done
-          if [ "$PRESENT" -eq 0 ]; then
-            echo "::warning::secrets/google-play.yaml is unpopulated; skipping Play build and upload."
-            echo "configured=false" >> "$GITHUB_OUTPUT"
-          elif [ -n "$MISSING" ]; then
-            echo "::error::secrets/google-play.yaml is partially populated; missing:${MISSING}. Populate every key or none."
-            exit 1
-          else
-            echo "configured=true" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Set up JDK
-        if: steps.cfg.outputs.configured == 'true'
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: 17
 
       - name: Set up Android SDK
-        if: steps.cfg.outputs.configured == 'true'
         uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
 
       - name: Set up Gradle
-        if: steps.cfg.outputs.configured == 'true'
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
           validate-wrappers: true
 
-      - name: Set up Ruby & fastlane
-        if: steps.cfg.outputs.configured == 'true'
-        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
-        with:
-          ruby-version: "3.3"
-          bundler-cache: true
-
       - name: Load Play secrets
-        if: steps.cfg.outputs.configured == 'true'
         env:
           SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
         run: |
           bash scripts/ci/sops-env.sh secrets/google-play.yaml \
-            PLAY_SERVICE_ACCOUNT_JSON \
             PLAY_UPLOAD_KEYSTORE_BASE64 \
             PLAY_UPLOAD_KEYSTORE_PASSWORD \
             PLAY_UPLOAD_KEY_ALIAS \
             PLAY_UPLOAD_KEY_PASSWORD
 
-      - name: Prepare Play upload keystore & service account
-        id: secrets
-        if: steps.cfg.outputs.configured == 'true'
+      # play-upload.yml reads this key only after the immutable release is
+      # public, so a bad key must fail the tag build here.
+      - name: Check Play service account key
+        shell: bash
+        env:
+          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
         run: |
-          if [ -z "$PLAY_UPLOAD_KEYSTORE_BASE64" ]; then
-            echo "::error::Missing PLAY_UPLOAD_KEYSTORE_BASE64 in secrets/google-play.yaml."
+          if ! sops decrypt --extract '["PLAY_SERVICE_ACCOUNT_JSON"]' secrets/google-play.yaml \
+            | jq -e '.type == "service_account" and (.private_key | length > 0)' > /dev/null; then
+            echo "::error::PLAY_SERVICE_ACCOUNT_JSON in secrets/google-play.yaml is not a service account key."
             exit 1
           fi
+
+      - name: Prepare Play upload keystore
+        id: secrets
+        run: |
           umask 077
           KEYSTORE_PATH="${{ runner.temp }}/play-upload.keystore"
-          JSON_PATH="${{ runner.temp }}/play-service-account.json"
           echo "$PLAY_UPLOAD_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_PATH"
-          printf '%s' "$PLAY_SERVICE_ACCOUNT_JSON" > "$JSON_PATH"
           echo "keystore=${KEYSTORE_PATH}" >> "$GITHUB_OUTPUT"
-          echo "json=${JSON_PATH}" >> "$GITHUB_OUTPUT"
 
       - name: Build Play App Bundle
-        if: steps.cfg.outputs.configured == 'true'
         env:
           PLAY_UPLOAD_KEYSTORE_PATH: ${{ steps.secrets.outputs.keystore }}
         # SOURCE_DATE_EPOCH pinned to the tag commit for reproducible builds.
@@ -225,18 +115,14 @@ jobs:
           SOURCE_DATE_EPOCH=$(git log -1 --format=%ct) \
             ./gradlew :app:bundleRelease -PplayBuild=true --no-daemon
 
-      - name: Package Play App Bundle
-        id: aab
-        if: steps.cfg.outputs.configured == 'true'
+      - name: Verify Play App Bundle signer
         env:
-          TAG: ${{ steps.tag.outputs.tag }}
+          AAB: app/build/outputs/bundle/release/app-release.aab
         run: |
-          AAB="app/build/outputs/bundle/release/app-release.aab"
           if [ ! -f "$AAB" ]; then
             echo "::error::No App Bundle found at $AAB"
             exit 1
           fi
-          # Verify the bundle is signed before publishing.
           if ! jarsigner -verify "$AAB" 2>&1 | grep -q "jar verified"; then
             echo "::error::Play App Bundle is unsigned. Check the PLAY_UPLOAD_* values in secrets/google-play.yaml."
             exit 1
@@ -249,57 +135,25 @@ jobs:
             echo "::error::Could not read the signer certificate from ${AAB}."
             exit 1
           fi
-          if [ "$PLAY_UPLOAD_CERT_SHA256" = "CHANGEME" ]; then
-            echo "::error::PLAY_UPLOAD_CERT_SHA256 is not pinned in release-play.yml. This bundle's signer is ${ACTUAL}; verify it against the upload keystore (keytool -list -v) before pinning."
-            exit 1
-          fi
           if [ "$ACTUAL" != "$PLAY_UPLOAD_CERT_SHA256" ]; then
             echo "::error::Bundle signer ${ACTUAL} does not match the pinned upload certificate ${PLAY_UPLOAD_CERT_SHA256}."
             exit 1
           fi
-          AAB_ASSET="VerifiedApps-${TAG}-play.aab"
-          cp "$AAB" "$AAB_ASSET"
-          echo "name=${AAB_ASSET}" >> "$GITHUB_OUTPUT"
 
-      # Lets the upload lane treat an already-uploaded versionCode as success,
-      # so re-running a tag after a partial failure isn't rejected by Play.
-      - name: Compute version code
-        id: vc
-        if: steps.cfg.outputs.configured == 'true' && inputs.upload
-        run: |
-          CODE=$(awk '
-            /releaseVersionYear =/{ y=$NF }
-            /releaseVersionMonth =/{ m=$NF }
-            /releaseVersionPatch =/{ p=$NF; sub(/,.*/, "", p) }
-            END { if (y && m && p != "") printf "%d", y * 1000000 + m * 10000 + p }
-          ' app/build.gradle.kts)
-          if ! [[ "$CODE" =~ ^[0-9]+$ ]]; then
-            echo "::error::Could not derive versionCode from app/build.gradle.kts (got '${CODE}')."
-            exit 1
-          fi
-          echo "code=${CODE}" >> "$GITHUB_OUTPUT"
-          echo "versionCode ${CODE}"
-
-      # Only on dispatch (the retry path) — release.yml calls this workflow
-      # with upload=false and uploads itself after the GitHub release is
-      # published, so a tag whose release fails never reaches Play.
-      - name: Upload App Bundle to Google Play
-        id: upload
-        if: steps.cfg.outputs.configured == 'true' && inputs.upload
+      - name: Package Play App Bundle
+        id: aab
         env:
-          PLAY_JSON_KEY_FILE: ${{ steps.secrets.outputs.json }}
-          PLAY_AAB_PATH: app/build/outputs/bundle/release/app-release.aab
-          PLAY_TRACK: ${{ inputs.track }}
-          PLAY_RELEASE_STATUS: ${{ inputs.release_status }}
-          PLAY_VERSION_CODE: ${{ steps.vc.outputs.code }}
-        run: bundle exec fastlane internal
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          AAB_ASSET="VerifiedApps-${TAG}-play.aab"
+          cp app/build/outputs/bundle/release/app-release.aab "$AAB_ASSET"
+          echo "name=${AAB_ASSET}" >> "$GITHUB_OUTPUT"
 
       - name: Remove decrypted Play secrets
         if: always()
-        run: rm -f "${{ runner.temp }}/play-upload.keystore" "${{ runner.temp }}/play-service-account.json"
+        run: rm -f "${{ runner.temp }}/play-upload.keystore"
 
       - name: Upload Play App Bundle artifact
-        if: steps.cfg.outputs.configured == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: built-play-aab
