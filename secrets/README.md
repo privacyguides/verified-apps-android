@@ -3,71 +3,62 @@ SPDX-FileCopyrightText: 2026 Jonah Aragon
 SPDX-License-Identifier: MIT
 -->
 
-# CI secrets (SOPS)
+# CI secrets (1Password)
 
-CI secrets live here as [SOPS](https://github.com/getsops/sops)-encrypted
-files, decrypted in CI by the `SOPS_AGE_KEY` GitHub secret (an [age](https://age-encryption.org)
-private key); everything else is reviewable ciphertext. The Codeberg mirror's
-deploy key is the one exception — it stays a plain `ACTIONS_SSH_KEY` GitHub
-secret, since it's GitHub-specific and not part of this store.
+CI secrets live in the `verified-apps-ci` 1Password vault. Workflows read them
+with the [1Password CLI](https://www.1password.dev/cli), authenticated by a
+[service account](https://www.1password.dev/service-accounts) whose token is the
+`OP_SERVICE_ACCOUNT_TOKEN` GitHub Actions secret. The Codeberg mirror's deploy
+key is the one exception: it stays a plain `ACTIONS_SSH_KEY` GitHub secret,
+since it's GitHub-specific and not part of this store.
 
 ## Inventory
 
-| File | Keys | Consumed by |
+| Item | Fields | Consumed by |
 | --- | --- | --- |
-| `android-signing.yaml` | `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | `release.yml` (GitHub APK signing) |
-| `google-play.yaml` | `PLAY_UPLOAD_KEYSTORE_BASE64`, `PLAY_UPLOAD_KEYSTORE_PASSWORD`, `PLAY_UPLOAD_KEY_ALIAS`, `PLAY_UPLOAD_KEY_PASSWORD` | `release-play.yml` (Play App Bundle signing) |
-| `google-play.yaml` | `PLAY_SERVICE_ACCOUNT_JSON` | `play-upload.yml` (Play upload) |
-| `codeberg.yaml` | `CB_SYNC_TOKEN` | `sync-releases.yml` |
+| `android-signing` | `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | `release.yml` (GitHub APK signing) |
+| `google-play` | `PLAY_UPLOAD_KEYSTORE_BASE64`, `PLAY_UPLOAD_KEYSTORE_PASSWORD`, `PLAY_UPLOAD_KEY_ALIAS`, `PLAY_UPLOAD_KEY_PASSWORD` | `release-play.yml` (Play App Bundle signing) |
+| `google-play` | `PLAY_SERVICE_ACCOUNT_JSON` | `play-upload.yml` (Play upload) |
+| `codeberg` | `CB_SYNC_TOKEN` | `sync-releases.yml` |
 
-Top-level YAML keys are the exact env var names the build expects;
-`scripts/ci/sops-env.sh` exports them verbatim.
+Field labels are the exact env var names the build expects;
+`scripts/ci/op-env.sh` exports them verbatim. Fields sit at the top level of
+the item, not in a section, so a reference is
+`op://verified-apps-ci/<item>/<FIELD>`.
 
-## Keys
+## Service account
 
-Files are encrypted to both recipients in [`.sops.yaml`](../.sops.yaml); either
-private key decrypts.
-
-- **CI key** — in the `SOPS_AGE_KEY` GitHub Actions secret and the MAGIC Grants
-  password manager. On a maintainer's machine sops finds it at
-  `~/Library/Application Support/sops/age/keys.txt` (macOS) or
-  `~/.config/sops/age/keys.txt` (Linux).
-- **Recovery key** — maintainer-held, never in CI; the fallback if the CI key
-  is lost.
+The service account has read-only access to the `verified-apps-ci` vault and
+nothing else. A service account's vault access can't be changed after it is
+created, so widening it means creating a new one.
 
 ## Editing
 
-```sh
-sops edit secrets/android-signing.yaml
-sops set secrets/codeberg.yaml '["CB_SYNC_TOKEN"]' '"new-value"'
-sops set secrets/android-signing.yaml \
-  '["ANDROID_KEYSTORE_BASE64"]' "\"$(base64 -i release.keystore)\""
-```
+Edit the item in the 1Password app. For a keystore:
 
-`static-analysis.yml` checks on every push that all files still decrypt.
+```sh
+op item edit android-signing --vault verified-apps-ci \
+  "ANDROID_KEYSTORE_BASE64[concealed]=$(base64 -i release.keystore)"
+```
 
 ## Adding a secret
 
-1. `sops edit` the relevant file (or add a new `secrets/*.yaml`).
-2. Add the key to the workflow's `sops-env.sh` call.
+1. Add the field to the relevant item (or create a new item in the vault).
+2. Add the field to the workflow's `op-env.sh` call.
 3. Update the inventory table above.
 
 ## Self-hosted / non-GitHub runners
 
-Provide the private key as the `SOPS_AGE_KEY` env var, or as a file pointed to
-by `SOPS_AGE_KEY_FILE`. Nothing else is GitHub-specific except `github.token`,
-which GitHub-compatible runners supply.
+Provide the token as the `OP_SERVICE_ACCOUNT_TOKEN` env var and have `op` on
+`PATH`. Set `OP_VAULT` if the vault has a different name. Nothing else is
+GitHub-specific except `github.token`, which GitHub-compatible runners supply.
 
 ## Rotating
 
-- **A value:** `sops edit` + commit, and revoke the old value at its issuer.
+- **A value:** edit it in 1Password and revoke the old value at its issuer.
 - **The Play upload keystore:** also update the pinned `PLAY_UPLOAD_CERT_SHA256`
   fingerprint in [`release-play.yml`](../.github/workflows/release-play.yml)
   (from `keytool -list -v -keystore <keystore>`, the certificate's SHA-256
   line), and register the new upload key with Google Play beforehand.
-- **An age key:** add the new recipient to `.sops.yaml`, run
-  `sops updatekeys --yes secrets/*.yaml`, update `SOPS_AGE_KEY` and the password
-  manager, then remove the old recipient and `updatekeys` again.
-
-Ciphertext stays in git history: treat a leaked age key as a compromise of
-every value ever encrypted to it, and rotate those values too.
+- **The service account token:** rotate it in 1Password and update the
+  `OP_SERVICE_ACCOUNT_TOKEN` GitHub secret.

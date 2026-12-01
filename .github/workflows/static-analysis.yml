@@ -27,14 +27,13 @@ jobs:
         run: pipx install semgrep==1.187.0
 
       # semgrep exits 0 on findings (SARIF still uploads), non-zero only on a
-      # scan error. secrets/ excluded: its ciphertext trips p/secrets.
+      # scan error.
       - name: Run Semgrep
         run: >-
           semgrep scan
           --config p/kotlin
           --config p/secrets
           --config p/owasp-top-ten
-          --exclude secrets
           --sarif --output semgrep.sarif
 
       - name: Upload results to code scanning
@@ -72,18 +71,10 @@ jobs:
         with:
           sarif_file: app/build/reports/detekt/detekt.sarif
 
-  sops-decrypt-check:
-    name: SOPS decrypt check
+  shell-tracing-check:
+    name: Shell tracing check
     runs-on: ubuntu-latest
     steps:
-      # The secrets context can't be used in a step `if:`. Fork PRs get no
-      # secrets, so the decrypt check then shows as skipped.
-      - name: Check for the CI age key
-        id: key
-        env:
-          HAS_KEY: ${{ secrets.SOPS_AGE_KEY != '' }}
-        run: echo "present=$HAS_KEY" >> "$GITHUB_OUTPUT"
-
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Shell tracing could echo decrypted secrets before masking; forbid it.
@@ -96,25 +87,6 @@ jobs:
             exit 1
           fi
           echo "No shell tracing in workflows or scripts."
-
-      - name: Install sops
-        run: bash scripts/ci/install-sops.sh
-
-      - name: Verify every secrets file decrypts with the CI key
-        if: steps.key.outputs.present == 'true'
-        env:
-          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
-        run: |
-          status=0
-          for f in secrets/*.yaml; do
-            if sops decrypt "$f" > /dev/null 2>&1; then
-              echo "OK: $f decrypts."
-            else
-              echo "::error::Cannot decrypt $f with the CI age key. Re-encrypt it to the recipient in .sops.yaml."
-              status=1
-            fi
-          done
-          exit "$status"
 
   unit-tests:
     name: Unit tests

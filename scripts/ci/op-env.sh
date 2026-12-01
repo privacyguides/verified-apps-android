@@ -2,19 +2,20 @@
 # SPDX-FileCopyrightText: 2026 Jonah Aragon
 # SPDX-License-Identifier: MIT
 
-# Decrypt named keys from a SOPS file and export them as masked env vars via
-# GITHUB_ENV for later steps. Fails on missing, empty, or CHANGEME values.
+# Read named fields from a 1Password item and export them as masked env vars
+# via GITHUB_ENV for later steps. Fails on missing, empty, or CHANGEME values.
+# Needs `op` on PATH and OP_SERVICE_ACCOUNT_TOKEN set. See secrets/README.md.
 #
-# Usage: sops-env.sh <sops-file> KEY [KEY ...]
+# Usage: op-env.sh <item> FIELD [FIELD ...]
 set -euo pipefail
 set +x  # never echo plaintext, even if xtrace is inherited
 
 if [ "$#" -lt 2 ]; then
-  echo "usage: $0 <sops-file> KEY [KEY ...]" >&2
+  echo "usage: $0 <item> FIELD [FIELD ...]" >&2
   exit 2
 fi
 
-FILE="$1"
+ITEM="op://${OP_VAULT:-verified-apps-ci}/$1"
 shift
 
 if [ -z "${GITHUB_ENV:-}" ]; then
@@ -22,18 +23,13 @@ if [ -z "${GITHUB_ENV:-}" ]; then
   exit 1
 fi
 
-if [ ! -f "$FILE" ]; then
-  echo "::error::Secrets file '$FILE' not found in this checkout." >&2
-  exit 1
-fi
-
 for key in "$@"; do
-  if ! value="$(sops decrypt --extract "[\"${key}\"]" "$FILE")"; then
-    echo "::error::Failed to decrypt '${key}' from ${FILE}. Is SOPS_AGE_KEY set and does it match .sops.yaml?" >&2
+  if ! value="$(op read "${ITEM}/${key}")"; then
+    echo "::error::Failed to read ${ITEM}/${key}. Is OP_SERVICE_ACCOUNT_TOKEN set and can it read the vault?" >&2
     exit 1
   fi
   if [ -z "$value" ] || [ "$value" = "CHANGEME" ] || [ "$value" = "null" ]; then
-    echo "::error::Secret '${key}' in ${FILE} is empty or still a placeholder. Populate it with: sops edit ${FILE}" >&2
+    echo "::error::${ITEM}/${key} is empty or still a placeholder. Populate it in 1Password." >&2
     exit 1
   fi
 
@@ -47,9 +43,9 @@ for key in "$@"; do
   done <<<"$value"
 
   # Random delimiter so a value can't terminate its own heredoc.
-  delim="SOPS_EOF_$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"
+  delim="OP_EOF_$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"
   while [ "${value#*"$delim"}" != "$value" ]; do
-    delim="SOPS_EOF_$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"
+    delim="OP_EOF_$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"
   done
   {
     printf '%s\n' "${key}<<${delim}"
@@ -58,4 +54,4 @@ for key in "$@"; do
   } >> "$GITHUB_ENV"
 done
 
-echo "Exported from ${FILE}: $*"
+echo "Exported from ${ITEM}: $*"

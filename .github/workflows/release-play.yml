@@ -4,7 +4,7 @@
 # Builds and signs the Google Play App Bundle for a tag. Called by release.yml,
 # which attests the bundle and attaches it to the GitHub release;
 # play-upload.yml uploads it to Play once the release is published.
-# Play values are in secrets/google-play.yaml (SOPS_AGE_KEY decrypts them).
+# Play values are in the 1Password google-play item; see secrets/README.md.
 
 name: Build Google Play App Bundle
 
@@ -20,8 +20,8 @@ on:
         description: "Filename of the produced -play.aab."
         value: ${{ jobs.play.outputs.asset_name }}
     secrets:
-      SOPS_AGE_KEY:
-        description: "age key for secrets/google-play.yaml."
+      OP_SERVICE_ACCOUNT_TOKEN:
+        description: "1Password service account token; see secrets/README.md."
         required: true
 
 permissions:
@@ -30,7 +30,7 @@ permissions:
 env:
   # SHA-256 certificate fingerprint of the Play upload key (keytool format,
   # colon-separated uppercase hex). It is not a secret. Pinned here, it makes a
-  # bundle signed by any other keystore in secrets/google-play.yaml fail the
+  # bundle signed by any other keystore in the 1Password google-play item fail the
   # build. Update it when rotating the upload keystore; see secrets/README.md.
   PLAY_UPLOAD_CERT_SHA256: "A8:8C:9D:24:0E:58:26:66:FB:E4:A0:E0:C1:A2:85:1A:84:F7:AE:21:5D:2F:95:52:65:94:0D:BE:39:B9:11:F3"
 
@@ -59,8 +59,10 @@ jobs:
         with:
           ref: ${{ steps.tag.outputs.tag }}
 
-      - name: Install sops
-        run: bash scripts/ci/install-sops.sh
+      - name: Install 1Password CLI
+        uses: 1password/install-cli-action@1a3160d5e9de1ae0803eaa08a88746f5ae3daa50 # v4.1.0
+        with:
+          version: 2.42.0
 
       - name: Set up JDK
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -78,9 +80,9 @@ jobs:
 
       - name: Load Play secrets
         env:
-          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
         run: |
-          bash scripts/ci/sops-env.sh secrets/google-play.yaml \
+          bash scripts/ci/op-env.sh google-play \
             PLAY_UPLOAD_KEYSTORE_BASE64 \
             PLAY_UPLOAD_KEYSTORE_PASSWORD \
             PLAY_UPLOAD_KEY_ALIAS \
@@ -91,11 +93,11 @@ jobs:
       - name: Check Play service account key
         shell: bash
         env:
-          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
         run: |
-          if ! sops decrypt --extract '["PLAY_SERVICE_ACCOUNT_JSON"]' secrets/google-play.yaml \
+          if ! op read "op://verified-apps-ci/google-play/PLAY_SERVICE_ACCOUNT_JSON" \
             | jq -e '.type == "service_account" and (.private_key | length > 0)' > /dev/null; then
-            echo "::error::PLAY_SERVICE_ACCOUNT_JSON in secrets/google-play.yaml is not a service account key."
+            echo "::error::PLAY_SERVICE_ACCOUNT_JSON in the 1Password google-play item is not a service account key."
             exit 1
           fi
 
@@ -124,7 +126,7 @@ jobs:
             exit 1
           fi
           if ! jarsigner -verify "$AAB" 2>&1 | grep -q "jar verified"; then
-            echo "::error::Play App Bundle is unsigned. Check the PLAY_UPLOAD_* values in secrets/google-play.yaml."
+            echo "::error::Play App Bundle is unsigned. Check the PLAY_UPLOAD_* values in the 1Password google-play item."
             exit 1
           fi
           # jarsigner only proves *a* valid signature; pin the signer to the

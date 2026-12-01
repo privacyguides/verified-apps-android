@@ -47,8 +47,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Install sops
-        run: bash scripts/ci/install-sops.sh
+      - name: Install 1Password CLI
+        uses: 1password/install-cli-action@1a3160d5e9de1ae0803eaa08a88746f5ae3daa50 # v4.1.0
+        with:
+          version: 2.42.0
 
       - name: Set up Ruby & fastlane
         uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
@@ -60,14 +62,14 @@ jobs:
       - name: Decrypt Play service account
         id: secrets
         env:
-          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
         run: |
           umask 077
           JSON_PATH="${{ runner.temp }}/play-service-account.json"
-          sops decrypt --extract '["PLAY_SERVICE_ACCOUNT_JSON"]' secrets/google-play.yaml > "$JSON_PATH"
+          op read "op://verified-apps-ci/google-play/PLAY_SERVICE_ACCOUNT_JSON" > "$JSON_PATH"
           # Unmasked, so a malformed key must not reach fastlane's JSON error message.
           if ! jq -e '.type == "service_account" and (.private_key | length > 0)' "$JSON_PATH" > /dev/null; then
-            echo "::error::PLAY_SERVICE_ACCOUNT_JSON in secrets/google-play.yaml is not a service account key."
+            echo "::error::PLAY_SERVICE_ACCOUNT_JSON in the 1Password google-play item is not a service account key."
             exit 1
           fi
           echo "json=${JSON_PATH}" >> "$GITHUB_OUTPUT"

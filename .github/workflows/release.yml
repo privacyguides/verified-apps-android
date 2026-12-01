@@ -3,8 +3,8 @@
 
 # Builds and attests the signed release APK and the Google Play App Bundle for
 # a tag, then creates a draft GitHub release with them. A maintainer publishes
-# the draft. Signing material is in secrets/android-signing.yaml; SOPS_AGE_KEY
-# decrypts it.
+# the draft. Signing material is in the 1Password android-signing item;
+# see secrets/README.md.
 
 name: Build Release
 
@@ -27,15 +27,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Install sops
-        run: bash scripts/ci/install-sops.sh
+      - name: Install 1Password CLI
+        uses: 1password/install-cli-action@1a3160d5e9de1ae0803eaa08a88746f5ae3daa50 # v4.1.0
+        with:
+          version: 2.42.0
 
       # First, so an unpopulated secrets store fails before toolchain setup.
       - name: Load signing secrets
         env:
-          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
         run: |
-          bash scripts/ci/sops-env.sh secrets/android-signing.yaml \
+          bash scripts/ci/op-env.sh android-signing \
             ANDROID_KEYSTORE_BASE64 \
             ANDROID_KEYSTORE_PASSWORD \
             ANDROID_KEY_ALIAS \
@@ -270,7 +272,7 @@ jobs:
         ${{ needs.build.outputs.idsig }}
 
   # Play variant. Scoped secrets, not `inherit`: the Play workflow only needs
-  # the SOPS key. Waits for build so a tag that fails the version check gets no
+  # the 1Password token. Waits for build so a tag that fails the version check gets no
   # bundle; it builds its own bundle from the tag. The upload to Play happens
   # in play-upload.yml, after the GitHub release is published.
   play:
@@ -279,7 +281,7 @@ jobs:
     with:
       tag: ${{ github.ref_name }}
     secrets:
-      SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
+      OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
 
   attest-play:
     needs: play

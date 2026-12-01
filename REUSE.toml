@@ -4,13 +4,12 @@
 version = 1
 
 # Files that cannot carry a comment header: lockfiles, store metadata, images,
-# SOPS-encrypted secrets (MAC-protected), and IDE-managed files.
+# and IDE-managed files.
 [[annotations]]
 path = [
   ".idea/.name",
   "Gemfile.lock",
   "fastlane/metadata/**",
-  "secrets/*.yaml",
 ]
 SPDX-FileCopyrightText = "2026 Jonah Aragon"
 SPDX-License-Identifier = "MIT"

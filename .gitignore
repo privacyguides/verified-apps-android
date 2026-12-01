@@ -34,8 +34,3 @@ play-service-account*.json
 fastlane/report.xml
 fastlane/README.md
 
-# SOPS / age — never commit plaintext secrets or private keys
-*.agekey
-age-key*.txt
-keys.txt
-secrets/*.plain*

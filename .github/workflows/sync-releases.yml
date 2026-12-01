@@ -39,19 +39,21 @@ jobs:
       CODEBERG_REPO_API: https://codeberg.org/api/v1/repos/privacyguides/verified-apps-android
 
     steps:
-      # Pinned to main so secrets/ and scripts/ resolve regardless of the tag.
+      # Pinned to main so scripts/ resolves regardless of the tag.
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
 
-      - name: Install sops
-        run: bash scripts/ci/install-sops.sh
+      - name: Install 1Password CLI
+        uses: 1password/install-cli-action@1a3160d5e9de1ae0803eaa08a88746f5ae3daa50 # v4.1.0
+        with:
+          version: 2.42.0
 
       - name: Load Codeberg API token
         env:
-          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
-        run: bash scripts/ci/sops-env.sh secrets/codeberg.yaml CB_SYNC_TOKEN
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+        run: bash scripts/ci/op-env.sh codeberg CB_SYNC_TOKEN
 
       - name: Read GitHub release
         id: github
