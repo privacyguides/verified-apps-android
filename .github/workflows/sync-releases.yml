@@ -45,15 +45,14 @@ jobs:
         with:
           ref: main
 
-      - name: Install 1Password CLI
-        uses: 1password/install-cli-action@1a3160d5e9de1ae0803eaa08a88746f5ae3daa50 # v4.1.0
-        with:
-          version: 2.42.0
-
       - name: Load Codeberg API token
+        uses: 1password/load-secrets-action@70062d7a876d3eb6334754fa26efd2fbd90c32f2 # v5.0.1
+        with:
+          export-env: true
+          version: 2.42.0
         env:
           OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
-        run: bash scripts/ci/op-env.sh codeberg CB_SYNC_TOKEN
+          CB_SYNC_TOKEN: op://verified-apps-ci/codeberg/CB_SYNC_TOKEN
 
       - name: Read GitHub release
         id: github

@@ -79,14 +79,16 @@ jobs:
           validate-wrappers: true
 
       - name: Load Play secrets
+        uses: 1password/load-secrets-action@70062d7a876d3eb6334754fa26efd2fbd90c32f2 # v5.0.1
+        with:
+          export-env: true
+          version: 2.42.0
         env:
           OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
-        run: |
-          bash scripts/ci/op-env.sh google-play \
-            PLAY_UPLOAD_KEYSTORE_BASE64 \
-            PLAY_UPLOAD_KEYSTORE_PASSWORD \
-            PLAY_UPLOAD_KEY_ALIAS \
-            PLAY_UPLOAD_KEY_PASSWORD
+          PLAY_UPLOAD_KEYSTORE_BASE64: op://verified-apps-ci/google-play/PLAY_UPLOAD_KEYSTORE_BASE64
+          PLAY_UPLOAD_KEYSTORE_PASSWORD: op://verified-apps-ci/google-play/PLAY_UPLOAD_KEYSTORE_PASSWORD
+          PLAY_UPLOAD_KEY_ALIAS: op://verified-apps-ci/google-play/PLAY_UPLOAD_KEY_ALIAS
+          PLAY_UPLOAD_KEY_PASSWORD: op://verified-apps-ci/google-play/PLAY_UPLOAD_KEY_PASSWORD
 
       # play-upload.yml reads this key only after the immutable release is
       # public, so a bad key must fail the tag build here.
