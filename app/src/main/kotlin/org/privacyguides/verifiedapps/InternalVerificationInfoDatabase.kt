@@ -544,13 +544,14 @@ private object DatabaseChunk0 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID
                     ),
                     listOf(
                         "AC:B5:ED:DB:B1:BB:C2:D3:CD:12:57:76:EE:BA:B3:45:C0:83:C9:2B:9D:B7:F4:A3:3E:55:F5:D1:39:DD:04:48"
                     ),
                     false,
-                    listOf("GH-8230")
+                    listOf("GH-5256", "GH-5256")
                 )
             )
         ),
@@ -1552,6 +1553,7 @@ private object DatabaseChunk0 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID,
                         Source.FDROID_IZZYONDROID
                     ),
@@ -1559,7 +1561,7 @@ private object DatabaseChunk0 {
                         "4A:3F:71:11:42:25:08:05:C7:BB:5C:0A:5A:32:87:63:1B:DB:94:88:16:E6:F4:AF:C9:52:4D:0E:B4:6B:6B:1B"
                     ),
                     false,
-                    listOf("GH-6105", "GH-6105")
+                    listOf("GH-5580", "GH-5580", "GH-6105")
                 )
             )
         ),
@@ -3429,6 +3431,7 @@ private object DatabaseChunk2 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID,
                         Source.FDROID_IZZYONDROID
                     ),
@@ -3436,7 +3439,7 @@ private object DatabaseChunk2 {
                         "CB:90:45:12:4F:6F:70:66:C7:0F:3B:85:C2:BC:FB:75:CC:22:93:BB:1B:4B:A1:C3:EC:40:E2:23:A5:CC:6A:35"
                     ),
                     false,
-                    listOf("GH-7014", "GH-7014")
+                    listOf("GH-2577", "GH-2577", "GH-7014")
                 )
             )
         ),
@@ -3748,13 +3751,14 @@ private object DatabaseChunk2 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID
                     ),
                     listOf(
                         "70:72:34:A8:AB:DA:C2:51:09:1C:A3:AA:71:DB:B8:62:10:75:DE:2E:05:4B:9F:7B:80:04:69:E5:9B:7F:DA:D2"
                     ),
                     false,
-                    listOf("GH-8186")
+                    listOf("GH-2732", "GH-2732")
                 )
             )
         ),
@@ -4163,13 +4167,14 @@ private object DatabaseChunk2 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID
                     ),
                     listOf(
                         "0B:DE:9D:3B:0E:E3:F5:66:17:D0:26:32:C8:43:B1:62:9B:F0:B2:FA:A4:56:0D:FF:5D:26:F6:51:DC:32:5F:19"
                     ),
                     false,
-                    listOf("GH-7500")
+                    listOf("GH-4565", "GH-4565")
                 )
             )
         ),
@@ -5241,13 +5246,14 @@ private object DatabaseChunk3 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID
                     ),
                     listOf(
                         "CF:86:0E:C3:45:A6:81:02:30:62:9E:24:A6:6A:DA:A5:8C:31:1E:F2:DA:E2:D7:7D:A0:2B:85:D4:02:2B:F6:08"
                     ),
                     false,
-                    listOf("GH-7707")
+                    listOf("GH-5808", "GH-7707")
                 )
             )
         ),
@@ -5317,6 +5323,7 @@ private object DatabaseChunk3 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID,
                         Source.FDROID_IZZYONDROID
                     ),
@@ -5324,7 +5331,7 @@ private object DatabaseChunk3 {
                         "DE:DA:86:75:D6:37:93:CB:0C:F7:BC:2D:EC:B6:A2:50:6B:16:B3:30:40:A1:FC:B1:D3:08:07:A5:11:E2:70:AC"
                     ),
                     false,
-                    listOf("GH-7396", "GH-7396")
+                    listOf("GH-5261", "GH-7396", "GH-7396")
                 )
             )
         ),
@@ -5439,13 +5446,14 @@ private object DatabaseChunk3 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID_IZZYONDROID
                     ),
                     listOf(
                         "B4:A4:ED:79:C2:8A:F4:44:B0:B0:9E:01:2C:88:E4:B2:07:B3:93:31:07:07:D4:B9:BB:41:8D:29:61:11:9C:46"
                     ),
                     false,
-                    listOf("GH-2015")
+                    listOf("GH-1383", "GH-2015")
                 )
             )
         ),
@@ -5704,13 +5712,14 @@ private object DatabaseChunk3 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID
                     ),
                     listOf(
                         "6D:ED:BD:D9:03:C5:43:AB:3A:00:BB:49:3B:4C:06:4D:10:CC:1E:5B:90:9E:48:D7:5C:E3:22:C3:ED:B7:0D:C9"
                     ),
                     false,
-                    listOf("GH-7129")
+                    listOf("GH-3469", "GH-3469")
                 )
             )
         ),
@@ -6654,13 +6663,14 @@ private object DatabaseChunk4 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID
                     ),
                     listOf(
                         "7A:83:68:D1:8A:D6:42:94:F9:AA:DF:4B:73:6A:DC:D1:5C:B0:CB:88:C6:B9:DC:2E:0B:D5:F1:E4:61:B8:3E:52"
                     ),
                     false,
-                    listOf("GH-5865")
+                    listOf("GH-2555", "GH-5865")
                 )
             )
         ),
@@ -8503,13 +8513,14 @@ private object DatabaseChunk5 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID
                     ),
                     listOf(
                         "B2:50:64:99:BE:A1:C5:A6:E6:58:F0:7B:E6:77:3F:E4:86:99:9D:C1:24:20:4C:65:22:AF:74:07:50:3A:C9:F9"
                     ),
                     false,
-                    listOf("GH-7192")
+                    listOf("GH-3735", "GH-3735")
                 )
             )
         ),
@@ -8928,13 +8939,14 @@ private object DatabaseChunk5 {
                 ),
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID_IZZYONDROID
                     ),
                     listOf(
                         "D7:B6:2E:97:1F:CE:13:67:8E:83:AE:54:83:37:42:7A:2B:8A:77:96:85:34:50:6F:F0:23:BA:C3:D7:3B:2D:B0"
                     ),
                     false,
-                    listOf("GH-8342")
+                    listOf("GH-6731", "GH-8342")
                 )
             )
         ),
@@ -9267,6 +9279,7 @@ private object DatabaseChunk5 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID,
                         Source.FDROID_IZZYONDROID
                     ),
@@ -9274,7 +9287,7 @@ private object DatabaseChunk5 {
                         "AB:F5:AD:29:11:FE:31:91:6F:4E:25:5C:17:33:A3:F6:BC:2C:AB:2F:28:16:C9:58:7D:E1:1A:41:58:71:AF:07"
                     ),
                     false,
-                    listOf("GH-7632", "GH-7632")
+                    listOf("CB-192", "CB-192", "CB-192")
                 )
             )
         ),
@@ -9456,13 +9469,14 @@ private object DatabaseChunk5 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID_IZZYONDROID
                     ),
                     listOf(
                         "D3:63:7D:88:C7:7A:F7:47:5F:20:5D:7E:50:08:FA:F8:9E:92:EF:74:CA:05:00:E3:C5:56:02:7E:55:C1:FF:BB"
                     ),
                     false,
-                    listOf("GH-6708")
+                    listOf("GH-5279", "GH-6708")
                 )
             )
         ),
@@ -10900,6 +10914,7 @@ private object DatabaseChunk6 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID,
                         Source.FDROID_IZZYONDROID
                     ),
@@ -10907,7 +10922,7 @@ private object DatabaseChunk6 {
                         "4A:F4:FF:A1:2C:E9:08:15:A1:77:5C:46:04:EA:16:C1:9F:5B:ED:2A:6E:09:AE:7C:3C:92:81:59:82:AF:05:2E"
                     ),
                     false,
-                    listOf("GH-6669", "GH-6669")
+                    listOf("GH-1654", "GH-6669", "GH-6669")
                 )
             )
         ),
@@ -11749,13 +11764,14 @@ private object DatabaseChunk7 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID_IZZYONDROID
                     ),
                     listOf(
                         "0B:82:77:C4:3F:AB:0E:D3:15:18:23:4A:33:43:58:83:FA:EC:5C:A1:9C:A7:6C:00:28:78:1C:5B:F8:06:52:37"
                     ),
                     false,
-                    listOf("GH-7698")
+                    listOf("GH-2582", "GH-7698")
                 )
             )
         ),
@@ -12562,13 +12578,14 @@ private object DatabaseChunk7 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID_IZZYONDROID
                     ),
                     listOf(
                         "B2:D8:A4:70:8B:05:94:73:D9:04:D0:F8:27:07:D7:1E:3E:72:58:6F:50:BA:2D:11:83:CC:FA:B1:DF:D8:45:C4"
                     ),
                     false,
-                    listOf("GH-7704")
+                    listOf("GH-4355", "GH-7704")
                 )
             )
         ),
@@ -12705,6 +12722,7 @@ private object DatabaseChunk7 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID,
                         Source.FDROID_IZZYONDROID
                     ),
@@ -12712,7 +12730,7 @@ private object DatabaseChunk7 {
                         "BD:CC:CA:30:AE:93:30:2C:46:46:DB:9C:F2:3F:4E:47:59:C1:D5:B6:0A:D5:72:8B:35:AE:0F:C0:FE:B7:94:02"
                     ),
                     false,
-                    listOf("GH-6764", "GH-6764")
+                    listOf("GH-3969", "GH-6764", "GH-6764")
                 )
             )
         ),
@@ -15305,13 +15323,14 @@ private object DatabaseChunk9 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID_IZZYONDROID
                     ),
                     listOf(
                         "35:7C:24:3C:84:DA:6B:10:B6:B3:4F:CD:CC:AB:B6:C9:F8:39:D8:CF:0F:7D:93:D4:F4:5F:02:13:FE:D6:BC:5E"
                     ),
                     false,
-                    listOf("GH-8036")
+                    listOf("GH-7002", "GH-8036")
                 ),
                 Hashes(
                     listOf(
@@ -16470,13 +16489,14 @@ private object DatabaseChunk10 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID
                     ),
                     listOf(
                         "4E:D2:01:42:CD:62:20:59:8A:57:3D:2D:F2:92:7B:5F:23:9D:B2:62:CE:2D:6C:84:CD:AC:50:7A:A5:B3:2C:5F"
                     ),
                     false,
-                    listOf("GH-6681")
+                    listOf("GH-2748", "GH-6681")
                 )
             )
         ),
@@ -17947,13 +17967,14 @@ private object DatabaseChunk10 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID_IZZYONDROID
                     ),
                     listOf(
                         "EA:71:95:CF:CE:63:8A:E6:B1:A8:00:2D:DC:0D:48:63:36:60:95:EA:5B:8D:95:C1:CD:5E:25:DB:0F:E2:E7:C3"
                     ),
                     false,
-                    listOf("GH-4604")
+                    listOf("GH-1556", "GH-4604")
                 )
             )
         ),
@@ -18757,6 +18778,7 @@ private object DatabaseChunk11 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID,
                         Source.FDROID_IZZYONDROID
                     ),
@@ -18764,7 +18786,7 @@ private object DatabaseChunk11 {
                         "9D:35:65:F7:C5:6E:00:AD:83:0B:E8:57:26:84:BB:95:B2:F2:A5:55:E1:C3:CA:40:3F:94:88:19:12:58:77:EA"
                     ),
                     false,
-                    listOf("GH-6109", "GH-6109")
+                    listOf("GH-2529", "GH-6109", "GH-6109")
                 )
             )
         ),
@@ -19511,6 +19533,7 @@ private object DatabaseChunk11 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID,
                         Source.FDROID_IZZYONDROID
                     ),
@@ -19518,7 +19541,7 @@ private object DatabaseChunk11 {
                         "94:73:22:96:44:5C:A0:C2:51:1F:AC:8A:6F:74:4B:87:FE:D6:7C:ED:37:D1:64:28:EF:88:98:5E:0B:A8:67:6A"
                     ),
                     false,
-                    listOf("GH-6262", "GH-6262")
+                    listOf("GH-4501", "GH-6262", "GH-4501")
                 )
             )
         ),
@@ -20981,6 +21004,7 @@ private object DatabaseChunk12 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID_IZZYONDROID,
                         Source.GOOGLE_PLAY_STORE
                     ),
@@ -20988,7 +21012,7 @@ private object DatabaseChunk12 {
                         "3E:02:DF:D7:16:10:F3:39:3E:0C:83:8A:03:5C:1D:9E:BC:A3:38:AD:03:78:7B:04:96:57:B9:ED:40:51:84:A9"
                     ),
                     false,
-                    listOf("GH-5970", "GH-5970")
+                    listOf("GH-1524", "GH-5970", "GH-5970")
                 ),
                 Hashes(
                     listOf(
@@ -22000,6 +22024,7 @@ private object DatabaseChunk13 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID,
                         Source.GOOGLE_PLAY_STORE
                     ),
@@ -22007,7 +22032,7 @@ private object DatabaseChunk13 {
                         "CF:89:91:3C:18:DC:8E:F3:0C:88:F0:95:7C:C4:92:EA:EA:04:20:20:44:FD:D4:26:0D:9C:CB:CA:97:9E:0F:FA"
                     ),
                     false,
-                    listOf("GH-8226", "GH-8226")
+                    listOf("GH-2700", "GH-8226", "GH-8226")
                 )
             )
         ),
@@ -24727,13 +24752,14 @@ private object DatabaseChunk15 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID
                     ),
                     listOf(
                         "01:1E:E1:A6:E4:E5:EC:D6:75:F6:7F:BF:3D:78:AD:82:61:4A:7A:7A:3F:24:ED:71:CC:9C:41:71:54:A0:F0:FD"
                     ),
                     false,
-                    listOf("GH-2272")
+                    listOf("GH-1541", "GH-1541")
                 )
             )
         ),
@@ -28132,6 +28158,7 @@ private object DatabaseChunk17 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID,
                         Source.FDROID_IZZYONDROID
                     ),
@@ -28139,7 +28166,7 @@ private object DatabaseChunk17 {
                         "5D:FE:06:DA:0F:E3:B0:81:3F:3F:3D:C5:30:56:99:C2:DB:B9:DF:DB:AB:13:49:DA:7C:41:C5:9D:2F:CF:31:9C"
                     ),
                     false,
-                    listOf("GH-6707", "GH-6707")
+                    listOf("GH-4974", "GH-6707", "GH-6707")
                 )
             )
         ),
@@ -29278,13 +29305,14 @@ private object DatabaseChunk17 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID_IZZYONDROID
                     ),
                     listOf(
                         "B5:02:E2:F0:F3:CB:78:08:0F:85:08:B4:46:0B:C6:59:58:79:8A:10:D9:70:29:CD:59:45:A6:57:75:48:87:5B"
                     ),
                     false,
-                    listOf("GH-2282")
+                    listOf("GH-1481", "GH-2282")
                 )
             )
         )
@@ -30887,13 +30915,14 @@ private object DatabaseChunk18 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID
                     ),
                     listOf(
                         "17:6F:CB:25:25:57:3E:5B:E8:E1:CB:3A:49:6D:D9:7B:13:7E:81:CA:5B:88:7A:1D:32:CB:89:4B:4E:57:17:B4"
                     ),
                     false,
-                    listOf("GH-7430")
+                    listOf("GH-1540", "GH-7430")
                 )
             )
         )
@@ -31245,6 +31274,7 @@ private object DatabaseChunk19 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID,
                         Source.FDROID_IZZYONDROID
                     ),
@@ -31252,7 +31282,7 @@ private object DatabaseChunk19 {
                         "00:47:2F:56:42:FD:F6:CC:01:F8:4D:C3:43:38:37:F6:E4:D6:83:98:C0:74:1E:2F:6C:FC:3F:45:3C:73:F1:86"
                     ),
                     false,
-                    listOf("GH-6755", "GH-6755")
+                    listOf("GH-5056", "GH-6755", "GH-6755")
                 )
             )
         ),
@@ -31287,6 +31317,7 @@ private object DatabaseChunk19 {
                 ),
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID,
                         Source.FDROID_IZZYONDROID
                     ),
@@ -31294,7 +31325,7 @@ private object DatabaseChunk19 {
                         "C2:D0:AA:86:BC:B6:B6:20:90:56:1A:41:BB:E3:36:E9:8B:78:C2:D0:21:0A:49:8D:C8:85:F2:8E:13:48:CF:17"
                     ),
                     false,
-                    listOf("GH-5607", "GH-5607")
+                    listOf("GH-4798", "GH-5607", "GH-5607")
                 )
             )
         ),
@@ -34397,13 +34428,14 @@ private object DatabaseChunk21 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID
                     ),
                     listOf(
                         "09:79:46:B3:2C:37:5A:8C:C8:1F:CD:F1:98:5D:60:1C:06:13:4B:29:61:3D:9D:86:32:F5:91:78:08:5A:F1:20"
                     ),
                     false,
-                    listOf("GH-8071")
+                    listOf("GH-7220", "GH-7220")
                 )
             )
         ),
@@ -37160,13 +37192,14 @@ private object DatabaseChunk22 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID_IZZYONDROID
                     ),
                     listOf(
                         "E0:4B:94:11:C5:F1:20:1B:3C:07:81:EE:23:D1:A8:E4:C5:F0:AA:74:CE:B6:43:B1:F7:4C:C5:B4:02:11:CD:DD"
                     ),
                     false,
-                    listOf("GH-7700")
+                    listOf("GH-5195", "GH-7700")
                 )
             )
         ),
@@ -39476,6 +39509,7 @@ private object DatabaseChunk24 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID,
                         Source.FDROID_IZZYONDROID
                     ),
@@ -39483,7 +39517,7 @@ private object DatabaseChunk24 {
                         "DC:42:17:20:3A:72:84:BD:15:9D:7B:86:3B:79:90:62:00:69:C7:92:9D:6F:5A:51:F5:9A:32:1E:77:F1:8D:4C"
                     ),
                     false,
-                    listOf("GH-6107", "GH-6107")
+                    listOf("GH-5084", "GH-6107", "GH-5084")
                 )
             )
         ),
@@ -39737,13 +39771,14 @@ private object DatabaseChunk24 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID
                     ),
                     listOf(
                         "A9:FB:AC:6C:49:8F:7A:D8:E7:C5:68:49:AF:E4:38:81:96:6B:ED:2E:D2:BC:1D:D1:C7:3D:0F:FE:0B:9E:BE:BA"
                     ),
                     false,
-                    listOf("GH-6788")
+                    listOf("GH-5712", "GH-6788")
                 )
             )
         ),
@@ -41600,6 +41635,7 @@ private object DatabaseChunk25 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID,
                         Source.FDROID_IZZYONDROID
                     ),
@@ -41607,7 +41643,7 @@ private object DatabaseChunk25 {
                         "ED:3F:4D:85:AF:06:E1:FE:0A:B4:87:DF:5A:12:CE:9B:C9:DF:0B:DC:75:22:9C:B9:2C:F5:C0:EC:C8:20:CF:E1"
                     ),
                     false,
-                    listOf("GH-7859", "GH-7859")
+                    listOf("GH-5501", "GH-7859", "GH-7859")
                 )
             )
         ),
@@ -41616,6 +41652,7 @@ private object DatabaseChunk25 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID,
                         Source.FDROID_IZZYONDROID,
                         Source.GOOGLE_PLAY_STORE
@@ -41624,7 +41661,7 @@ private object DatabaseChunk25 {
                         "0A:26:40:31:7C:43:27:21:88:C3:E1:31:94:C1:54:60:69:1F:12:C3:9E:A1:9B:BA:72:7D:D6:7F:B5:62:89:D4"
                     ),
                     false,
-                    listOf("GH-2585", "GH-2585", "GH-2585")
+                    listOf("GH-1380", "GH-2585", "GH-1380", "GH-1380")
                 )
             )
         ),
@@ -43139,13 +43176,14 @@ private object DatabaseChunk26 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID
                     ),
                     listOf(
                         "D3:77:B8:AE:9A:31:76:86:58:10:76:74:EB:DB:F6:BF:2D:58:59:27:7A:0A:95:2A:B4:4D:E0:83:76:13:D2:04"
                     ),
                     false,
-                    listOf("GH-6851")
+                    listOf("GH-5552", "GH-5552")
                 )
             )
         ),
@@ -43936,13 +43974,14 @@ private object DatabaseChunk26 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID
                     ),
                     listOf(
                         "E7:62:FF:C1:5D:2F:8D:E8:AB:19:1D:F5:3E:A5:A5:25:F9:0D:3F:F3:79:56:FC:D4:E3:04:E0:34:0B:AF:BA:BA"
                     ),
                     false,
-                    listOf("GH-7635")
+                    listOf("GH-6236", "GH-6236")
                 )
             )
         ),
@@ -46981,6 +47020,7 @@ private object DatabaseChunk28 {
                 ),
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID_IZZYONDROID,
                         Source.GOOGLE_PLAY_STORE
                     ),
@@ -46988,7 +47028,7 @@ private object DatabaseChunk28 {
                         "C9:A4:06:BD:8E:61:4C:72:BB:DD:24:2D:56:79:5F:7A:5C:E1:3C:0C:F1:4B:AC:22:AE:C9:80:30:A7:1B:E4:86"
                     ),
                     false,
-                    listOf("GH-2721", "GH-2721")
+                    listOf("GH-1656", "GH-1656", "GH-1656")
                 )
             )
         ),
@@ -47238,6 +47278,7 @@ private object DatabaseChunk28 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID,
                         Source.FDROID_IZZYONDROID
                     ),
@@ -47245,7 +47286,7 @@ private object DatabaseChunk28 {
                         "AF:FD:B1:24:D3:F4:72:0C:2F:98:DB:CA:9E:AC:BA:05:14:FB:A4:30:6E:20:A2:78:6C:86:1C:3C:0D:6F:F2:92"
                     ),
                     false,
-                    listOf("GH-8064", "GH-8064")
+                    listOf("GH-5259", "GH-5259", "GH-8064")
                 )
             )
         ),
@@ -47840,13 +47881,14 @@ private object DatabaseChunk29 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID
                     ),
                     listOf(
                         "D8:81:79:6E:D2:A6:7F:F6:EF:9F:67:68:28:72:3C:6B:1F:A1:8E:09:38:89:62:CB:A4:AB:C4:A5:94:A6:91:31"
                     ),
                     false,
-                    listOf("GH-5585")
+                    listOf("GH-4623", "GH-4623")
                 )
             )
         ),
@@ -51210,13 +51252,14 @@ private object DatabaseChunk31 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID
                     ),
                     listOf(
                         "48:14:1B:F3:AF:68:FE:42:73:79:5E:E9:28:69:35:33:0A:3A:31:5C:76:9C:E3:90:8E:2F:77:EF:22:86:EA:94"
                     ),
                     false,
-                    listOf("GH-8337")
+                    listOf("GH-3872", "GH-8337")
                 )
             )
         ),
@@ -52023,6 +52066,7 @@ private object DatabaseChunk31 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID,
                         Source.FDROID_IZZYONDROID
                     ),
@@ -52030,7 +52074,7 @@ private object DatabaseChunk31 {
                         "F0:2B:66:E8:E6:18:37:04:C3:FD:6A:E0:63:2F:62:40:DE:8E:EC:0D:6B:DB:E9:17:73:1C:41:AB:8C:7D:9A:AB"
                     ),
                     false,
-                    listOf("GH-1990", "GH-1990")
+                    listOf("CB-71", "CB-71", "CB-71")
                 )
             )
         ),
@@ -53146,13 +53190,14 @@ private object DatabaseChunk32 {
             listOf(
                 Hashes(
                     listOf(
+                        Source.DIRECT_APK_LINK,
                         Source.FDROID
                     ),
                     listOf(
                         "D5:34:FA:17:3D:BC:64:0E:44:86:CF:C0:56:65:EE:82:39:59:08:54:2B:45:E2:5D:5C:C0:56:2E:4C:CA:55:3B"
                     ),
                     false,
-                    listOf("GH-8072")
+                    listOf("GH-2442", "GH-8072")
                 )
             )
         )
