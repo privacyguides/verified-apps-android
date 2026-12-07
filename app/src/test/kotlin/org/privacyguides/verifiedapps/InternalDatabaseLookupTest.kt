@@ -74,6 +74,7 @@ class InternalDatabaseLookupTest {
     @Test
     fun match_whenMatchingEntryIsFromInstallSource() {
         assertEquals(InternalDatabaseStatus.MATCH, statusFor(fingerprint, AppInstallSource.APP_SOURCE_DEV_WEBSITE))
+        assertEquals(InternalDatabaseStatus.MATCH, statusFor(fingerprint, AppInstallSource.APP_SOURCE_OBTAINIUM))
     }
 
     @Test

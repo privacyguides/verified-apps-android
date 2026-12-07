@@ -96,7 +96,7 @@ This is a fork of [AppVerifier](https://github.com/soupslurpr/AppVerifier), but 
 > [!IMPORTANT]
 > We maintain and release this app and our dataset in good faith and on a best-effort basis. We are not committing to perfect security, immediate bug fixes, or comprehensive app coverage in our dataset. As always with security tools like this, you must consider your own threat model and plan accordingly. We cannot advise you personally on the appropriate security measures for your specific situation. Your use of this app is at your own risk, and you may not hold any contributors liable for any adverse events which may occur.
 
-Verified Apps checks two things about each app: its signing fingerprint, and where the app was installed from (Google Play, F-Droid, Accrescent, or a directly downloaded APK file) when Android can tell us. Many apps are signed with a different certificate depending on where you get them, so you will see one of these results:
+Verified Apps checks two things about each app: its signing fingerprint, and where the app was installed from (Google Play, F-Droid, Accrescent, Triplebit Apps, Obtainium, or a directly downloaded APK file) when Android can tell us. An app installed by Obtainium counts as a direct download. Many apps are signed with a different certificate depending on where you get them, so you will see one of these results:
 
 - **Verified in database** (green check): the fingerprint matches one of our entries. The check becomes a badge when one of the matching sources is a verified domain.
 - **Verified from another source** (green info icon): the fingerprint matches one of our entries, but not one from the source you installed the app from.

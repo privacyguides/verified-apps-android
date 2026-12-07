@@ -101,6 +101,8 @@ class SourceEnumTests(unittest.TestCase):
         source_enum = gen.format_source_enum(gen.build_display_to_enum([]))
         self.assertIn('HTTPS_VERIFIED_DOMAIN("HTTPS Verified Domain")', source_enum)
         self.assertIn('DNS_VERIFIED_DOMAIN("DNS Verified Domain")', source_enum)
+        # AppInstallSource.databaseSources finds this one by its display name.
+        self.assertIn('TRIPLEBIT_APPS("Triplebit Apps")', source_enum)
 
 
 class FormatEntryTests(unittest.TestCase):

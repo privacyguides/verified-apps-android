@@ -24,6 +24,8 @@ object AppInstallSource {
     const val APP_SOURCE_GOOGLE_PLAY = "Google Play / Aurora Store"
     const val APP_SOURCE_F_DROID = "F-Droid"
     const val APP_SOURCE_ACCRESCENT = "Accrescent"
+    const val APP_SOURCE_TRIPLEBIT_APPS = "Triplebit Apps"
+    const val APP_SOURCE_OBTAINIUM = "Obtainium"
     const val APP_SOURCE_GITHUB = "GitHub"
     const val APP_SOURCE_GITLAB = "GitLab"
     const val APP_SOURCE_CODEBERG = "Codeberg"
@@ -43,12 +45,13 @@ object AppInstallSource {
         "com.looker.droidify" to APP_SOURCE_F_DROID,
         "com.machiav3lli.fdroid" to APP_SOURCE_F_DROID,
         "app.accrescent.client" to APP_SOURCE_ACCRESCENT,
+        "org.triplebit.apps" to APP_SOURCE_TRIPLEBIT_APPS,
         // Git hosting / release clients (when they remain installer of record)
         "com.github.android" to APP_SOURCE_GITHUB,
         "com.gitlab.android" to APP_SOURCE_GITLAB,
-        // Obtainium downloads release APKs directly; in the form, its F-Droid build must not hit "fdroid"
-        "dev.imranr.obtainium" to APP_SOURCE_DEV_WEBSITE,
-        "dev.imranr.obtainium.fdroid" to APP_SOURCE_DEV_WEBSITE,
+        // In the form, Obtainium's F-Droid build must not hit the "fdroid" fallback
+        "dev.imranr.obtainium" to APP_SOURCE_OBTAINIUM,
+        "dev.imranr.obtainium.fdroid" to APP_SOURCE_OBTAINIUM,
     )
 
     /** The installer of record for APK files opened by hand; as initiator it says nothing. */
@@ -133,8 +136,10 @@ object AppInstallSource {
         // F-Droid clients don't expose which repository an app came from.
         APP_SOURCE_F_DROID -> Source.entries.filterTo(HashSet()) { "F-Droid" in it.displayName }
         APP_SOURCE_ACCRESCENT -> setOf(Source.ACCRESCENT)
-        // Android can't say which site a sideloaded APK came from.
-        APP_SOURCE_GITHUB, APP_SOURCE_GITLAB, APP_SOURCE_CODEBERG, APP_SOURCE_DEV_WEBSITE ->
+        // Matched by name: the generated Source enum gains this entry at the next database sync.
+        APP_SOURCE_TRIPLEBIT_APPS -> Source.entries.filterTo(HashSet()) { it.displayName == appSource }
+        // Android can't say which site a sideloaded APK came from, nor where Obtainium fetched one.
+        APP_SOURCE_OBTAINIUM, APP_SOURCE_GITHUB, APP_SOURCE_GITLAB, APP_SOURCE_CODEBERG, APP_SOURCE_DEV_WEBSITE ->
             setOf(Source.DIRECT_APK_LINK, Source.WEBSITE, Source.GITHUB, Source.GITLAB, Source.CODEBERG)
         else -> emptySet()
     }

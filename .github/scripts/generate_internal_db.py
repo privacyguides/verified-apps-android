@@ -20,6 +20,7 @@ KOTLIN_SOURCE_FILE = (
 
 SOURCE_MAP = {
     "Accrescent": "ACCRESCENT",
+    "Triplebit Apps": "TRIPLEBIT_APPS",
     "Google Play": "GOOGLE_PLAY_STORE",
     "Google Play Store": "GOOGLE_PLAY_STORE",
     "F-Droid": "FDROID",

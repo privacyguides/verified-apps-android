@@ -26,6 +26,10 @@ class AppInstallSourceTest {
             AppInstallSource.APP_SOURCE_ACCRESCENT,
             AppInstallSource.mapInstaller("app.accrescent.client"),
         )
+        assertEquals(
+            AppInstallSource.APP_SOURCE_TRIPLEBIT_APPS,
+            AppInstallSource.mapInstaller("org.triplebit.apps"),
+        )
     }
 
     @Test
@@ -51,9 +55,9 @@ class AppInstallSourceTest {
     fun exactInstallerEntriesWinOverSubstringFallbacks() {
         assertEquals(AppInstallSource.APP_SOURCE_F_DROID, AppInstallSource.mapInstaller("com.aurora.adroid"))
         assertEquals(AppInstallSource.APP_SOURCE_F_DROID, AppInstallSource.mapInstaller("com.looker.droidify"))
-        assertEquals(AppInstallSource.APP_SOURCE_DEV_WEBSITE, AppInstallSource.mapInstaller("dev.imranr.obtainium"))
+        assertEquals(AppInstallSource.APP_SOURCE_OBTAINIUM, AppInstallSource.mapInstaller("dev.imranr.obtainium"))
         assertEquals(
-            AppInstallSource.APP_SOURCE_DEV_WEBSITE,
+            AppInstallSource.APP_SOURCE_OBTAINIUM,
             AppInstallSource.mapInstaller("dev.imranr.obtainium.fdroid"),
         )
     }
@@ -159,6 +163,7 @@ class AppInstallSourceTest {
         val expected = setOf(Source.DIRECT_APK_LINK, Source.WEBSITE, Source.GITHUB, Source.GITLAB, Source.CODEBERG)
         assertEquals(expected, AppInstallSource.databaseSources(AppInstallSource.APP_SOURCE_DEV_WEBSITE))
         assertEquals(expected, AppInstallSource.databaseSources(AppInstallSource.APP_SOURCE_GITHUB))
+        assertEquals(expected, AppInstallSource.databaseSources(AppInstallSource.APP_SOURCE_OBTAINIUM))
     }
 
     @Test
