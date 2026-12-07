@@ -1,0 +1,3 @@
+Detect apps installed by Obtainium, and match them against our entries from GitHub, GitLab, Codeberg and direct downloads.
+Detect apps installed from Triplebit Apps.
+Database update.
