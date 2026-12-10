@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
 
       - name: Download and verify verified-apps database
-        uses: privacyguides/verified-apps@07e8c098700d30cda21d01a661215134cf9a0e88
+        uses: privacyguides/verified-apps@e8e915b0166931513a379d05f55a547ea3395567
         with:
           source: main
           fallback: commit
