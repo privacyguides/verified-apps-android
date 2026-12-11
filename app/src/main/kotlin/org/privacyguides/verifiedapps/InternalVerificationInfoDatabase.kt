@@ -1818,6 +1818,21 @@ private object DatabaseChunk1 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "app.vegan_inspector",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "BF:27:03:E9:4A:C4:98:24:72:FF:D1:5F:23:2A:89:69:2C:87:7F:EE:7A:A7:95:A1:F9:1B:AF:C7:B2:4F:F0:90"
+                    ),
+                    false,
+                    listOf("GH-9673")
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "app.vger.voyager",
             listOf(
                 Hashes(
@@ -3309,7 +3324,12 @@ private object DatabaseChunk1 {
                     listOf("GH-7879")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk2 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "ch.rmy.android.http_shortcuts",
             listOf(
@@ -3334,12 +3354,7 @@ private object DatabaseChunk1 {
                     listOf("GH-2045")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk2 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "ch.sbb.mobile.android.b2c",
             listOf(
@@ -4934,7 +4949,12 @@ private object DatabaseChunk2 {
                     listOf("GH-7381", "GH-7381")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk3 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.alibaba.aliexpresshd",
             listOf(
@@ -4949,12 +4969,7 @@ private object DatabaseChunk2 {
                     listOf("GH-713")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk3 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.alibaba.mnnllm.android.release",
             listOf(
@@ -6567,7 +6582,12 @@ private object DatabaseChunk3 {
                     listOf("GH-8967")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk4 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.awagam.android",
             listOf(
@@ -6583,12 +6603,7 @@ private object DatabaseChunk3 {
                     listOf("GH-6550", "GH-6550")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk4 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.axiel7.anihyou",
             listOf(
@@ -7433,6 +7448,21 @@ private object DatabaseChunk4 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.bKash.customerapp",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "A9:6D:62:F6:22:96:EA:00:D8:F1:7B:4C:9F:F8:95:D7:3C:BA:6F:AB:F2:85:B3:C2:59:95:DF:33:C2:A4:6A:BF"
+                    ),
+                    false,
+                    listOf("GH-9660")
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.blackbox.app",
             listOf(
                 Hashes(
@@ -8159,7 +8189,12 @@ private object DatabaseChunk4 {
                     listOf("GH-7994", "GH-7994")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk5 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.brunoschalch.timeuntil",
             listOf(
@@ -8189,12 +8224,7 @@ private object DatabaseChunk4 {
                     listOf("GH-8807")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk5 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.bsteadyqnew.brica",
             listOf(
@@ -9758,7 +9788,12 @@ private object DatabaseChunk5 {
                     listOf("CB-2")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk6 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.craigd.lmsmaterial.app",
             listOf(
@@ -9791,12 +9826,7 @@ private object DatabaseChunk5 {
                     listOf("CB-192", "CB-192", "CB-192")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk6 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.credly.android",
             listOf(
@@ -9809,6 +9839,21 @@ private object DatabaseChunk6 {
                     ),
                     false,
                     listOf("GH-7653")
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.crewmeister.timetrackCM",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "BD:B7:1E:6E:3D:E9:0C:FC:16:1A:FF:6B:6A:7C:07:2F:6B:FE:CD:E5:05:DE:75:59:32:D4:6A:EE:91:0B:5B:F0"
+                    ),
+                    false,
+                    listOf("GH-9682")
                 )
             )
         ),
@@ -10151,6 +10196,21 @@ private object DatabaseChunk6 {
                     ),
                     false,
                     listOf("GH-6621", "GH-6621")
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.daraz.android",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "2A:DE:D5:A5:5A:70:48:39:4E:17:EC:5C:DC:97:24:B5:64:03:20:58:18:CE:89:E8:A7:B9:89:9C:FA:A3:97:40"
+                    ),
+                    false,
+                    listOf("GH-9656")
                 )
             )
         ),
@@ -10887,6 +10947,21 @@ private object DatabaseChunk6 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.devolverdigital.poinpy",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "02:1C:68:8A:D9:31:16:87:6A:A5:87:D1:52:48:91:31:32:3A:7B:F2:15:01:76:10:F5:1D:4F:38:A9:24:C4:EF"
+                    ),
+                    false,
+                    listOf("GH-9654")
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.devwithzachary.completelinuxinstaller",
             listOf(
                 Hashes(
@@ -11311,7 +11386,12 @@ private object DatabaseChunk6 {
                     listOf("GH-8779")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk7 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.doapps.android.mln.MLN_dba9d977d835f194cef46def062fb44d",
             listOf(
@@ -11386,12 +11466,7 @@ private object DatabaseChunk6 {
                     listOf("GH-8733")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk7 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.dobby.vpn",
             listOf(
@@ -12920,7 +12995,12 @@ private object DatabaseChunk7 {
                     listOf("GH-2020")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk8 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.farcaster.mobile",
             listOf(
@@ -12997,12 +13077,7 @@ private object DatabaseChunk7 {
                     listOf("GH-6480")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk8 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.fearmikey.garage",
             listOf(
@@ -14521,7 +14596,12 @@ private object DatabaseChunk8 {
                     listOf("GH-8768")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk9 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.gannett.local.library.news.wgrz",
             listOf(
@@ -14596,12 +14676,7 @@ private object DatabaseChunk8 {
                     listOf("GH-8742")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk9 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.gannett.local.library.news.wtsp",
             listOf(
@@ -16211,7 +16286,12 @@ private object DatabaseChunk9 {
                     listOf("GH-716")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk10 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.google.android.apps.dynamite",
             listOf(
@@ -16241,6 +16321,21 @@ private object DatabaseChunk9 {
                     ),
                     false,
                     listOf("GH-8446")
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.google.android.apps.googleassistant",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "7F:7A:E2:92:E8:7D:10:3D:DE:32:74:52:09:BD:E4:7B:A8:F9:B2:F6:32:D4:E8:C9:5B:63:E3:24:3B:31:20:3E"
+                    ),
+                    false,
+                    listOf("GH-9665")
                 )
             )
         ),
@@ -16314,12 +16409,7 @@ private object DatabaseChunk9 {
                     listOf("GH-1429")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk10 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.google.android.apps.labs.language.tailwind",
             listOf(
@@ -17883,7 +17973,12 @@ private object DatabaseChunk10 {
                     listOf("GH-661")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk11 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.heise.ct",
             listOf(
@@ -17974,12 +18069,7 @@ private object DatabaseChunk10 {
                     listOf("GH-7598", "GH-7598")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk11 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.heytap.browser",
             listOf(
@@ -19492,7 +19582,12 @@ private object DatabaseChunk11 {
                     listOf("GH-1923")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk12 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.jucktion.healthlog",
             listOf(
@@ -19595,12 +19690,7 @@ private object DatabaseChunk11 {
                     listOf("GH-1378", "GH-1378", "GH-1378")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk12 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.kagi.search",
             listOf(
@@ -20365,6 +20455,22 @@ private object DatabaseChunk12 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.kwasow.musekit",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.FDROID,
+                        Source.FDROID_IZZYONDROID
+                    ),
+                    listOf(
+                        "E9:82:34:AB:49:42:2F:A3:32:6C:AD:C2:D9:39:C5:CD:EA:1A:56:E7:59:CA:30:AF:01:A9:EB:71:21:F6:3A:60"
+                    ),
+                    false,
+                    listOf("GH-9685", "GH-9685")
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.kxan.android.weather",
             listOf(
                 Hashes(
@@ -21123,7 +21229,12 @@ private object DatabaseChunk12 {
                     listOf("GH-9438")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk13 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.linmedia.newstouch.wood",
             listOf(
@@ -21228,12 +21339,7 @@ private object DatabaseChunk12 {
                     listOf("GH-4776")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk13 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.llamalab.automate",
             listOf(
@@ -22742,7 +22848,12 @@ private object DatabaseChunk13 {
                     listOf("GH-8010")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk14 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.mixplorer.addon.archive",
             listOf(
@@ -22848,12 +22959,7 @@ private object DatabaseChunk13 {
                     listOf("GH-8753")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk14 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.mobdub.channel.KXNET",
             listOf(
@@ -23449,6 +23555,22 @@ private object DatabaseChunk14 {
                     ),
                     false,
                     listOf("GH-6402")
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.natfirst.truthin",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "1D:8C:B1:AC:22:A0:CE:2F:80:CD:43:10:D6:44:39:BA:3F:71:E2:96:24:BF:94:10:9C:02:2A:05:BE:B3:EC:0A",
+                        "2D:08:A4:FF:1F:53:80:A5:4E:E0:28:16:81:E2:A5:11:83:AC:99:9F:98:C9:AF:1C:B8:17:1E:45:10:50:9F:43"
+                    ),
+                    false,
+                    listOf("GH-9637")
                 )
             )
         ),
@@ -24299,7 +24421,12 @@ private object DatabaseChunk14 {
                     listOf("GH-8794")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk15 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.newssynergy.wearecentralpa",
             listOf(
@@ -24419,12 +24546,7 @@ private object DatabaseChunk14 {
                     listOf("GH-9390")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk15 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.nexstar.id3543",
             listOf(
@@ -25896,7 +26018,12 @@ private object DatabaseChunk15 {
                     listOf("GH-5708", "GH-5708")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk16 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.openrecorder.app",
             listOf(
@@ -25960,6 +26087,21 @@ private object DatabaseChunk15 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.organum.playscore",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "25:12:DA:71:0C:42:ED:AA:AD:84:D4:5B:50:2D:28:B6:A3:16:EA:B0:2E:82:F5:0D:42:0E:C8:CD:27:F5:3D:6C"
+                    ),
+                    false,
+                    listOf("GH-9687")
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.orgzlyrevived",
             listOf(
                 Hashes(
@@ -26019,12 +26161,7 @@ private object DatabaseChunk15 {
                     listOf("GH-4887")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk16 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.ost.ecowitt",
             listOf(
@@ -26484,6 +26621,21 @@ private object DatabaseChunk16 {
                     ),
                     false,
                     listOf("GH-2773", "GH-2773", "GH-2773")
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.pathao.user",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "E9:8E:D2:EA:7B:18:99:C8:55:CB:50:2F:36:5A:45:8E:6A:73:D8:D1:8D:04:1D:05:E4:A0:32:2D:5E:DE:B9:C0"
+                    ),
+                    false,
+                    listOf("GH-9658")
                 )
             )
         ),
@@ -27246,6 +27398,21 @@ private object DatabaseChunk16 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.podcast.transcript",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "C6:F7:57:4B:91:A9:9A:D2:11:F1:05:A6:39:39:D5:C4:2E:72:68:07:65:94:12:63:DB:CF:A7:29:49:A9:B6:38"
+                    ),
+                    false,
+                    listOf("GH-9633")
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.podverse.fdroid",
             listOf(
                 Hashes(
@@ -27418,7 +27585,12 @@ private object DatabaseChunk16 {
                     listOf("CB-12", "GH-2172")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk17 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.presley.fit_book",
             listOf(
@@ -27589,12 +27761,7 @@ private object DatabaseChunk16 {
                     listOf("GH-7794", "GH-7794")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk17 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.prosegur.smart20",
             listOf(
@@ -28153,6 +28320,21 @@ private object DatabaseChunk17 {
                     ),
                     false,
                     listOf("GH-7089")
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.remarkable.mobile",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "5E:49:36:43:FA:91:1C:64:9C:81:6B:ED:A4:32:81:85:63:E9:8D:78:8F:BB:78:02:DD:0D:DD:10:3A:B4:A6:4A"
+                    ),
+                    false,
+                    listOf("GH-9627")
                 )
             )
         ),
@@ -29006,7 +29188,12 @@ private object DatabaseChunk17 {
                     listOf("GH-8627")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk18 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.sagiadinos.garlic.player",
             listOf(
@@ -29190,12 +29377,7 @@ private object DatabaseChunk17 {
                     listOf("GH-938")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk18 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.samsung.android.app.spage",
             listOf(
@@ -29488,6 +29670,36 @@ private object DatabaseChunk18 {
                     ),
                     false,
                     listOf("GH-1586")
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.sbi.authenticator",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "67:DC:94:51:A9:8A:BA:34:21:D8:0A:7D:DD:60:12:D9:E8:87:6A:7A:87:74:C8:12:56:31:0B:D4:48:86:7E:CE"
+                    ),
+                    false,
+                    listOf("GH-9630")
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
+            "com.sbi.lotusintouch",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "43:57:76:89:1F:2C:A2:14:E3:ED:16:7C:42:F6:0E:47:D9:6F:A4:9E:0C:9E:A7:6D:BD:99:36:FA:54:F1:5F:42"
+                    ),
+                    false,
+                    listOf("GH-9631")
                 )
             )
         ),
@@ -30551,7 +30763,12 @@ private object DatabaseChunk18 {
                     listOf("GH-2633", "GH-2633")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk19 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.slavabarkov.tidy",
             listOf(
@@ -30770,12 +30987,7 @@ private object DatabaseChunk18 {
                     listOf("CB-8", "CB-8", "CB-8")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk19 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.sosauce.cutemusic",
             listOf(
@@ -32211,7 +32423,12 @@ private object DatabaseChunk19 {
                     listOf("GH-1856")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk20 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.teslamotors.tesla",
             listOf(
@@ -32424,12 +32641,7 @@ private object DatabaseChunk19 {
                     listOf("GH-1481", "GH-2282")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk20 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.thomaskuenneth.mintime",
             listOf(
@@ -33814,7 +34026,12 @@ private object DatabaseChunk20 {
                     listOf("GH-5447")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk21 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.urbandroid.dontkillmyapp",
             listOf(
@@ -34028,12 +34245,7 @@ private object DatabaseChunk20 {
                     listOf("GH-1247")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk21 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.valhalla.thor",
             listOf(
@@ -34680,6 +34892,21 @@ private object DatabaseChunk21 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.vivint.vivintsky",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "F6:4C:44:37:9B:42:67:38:D5:F6:44:5E:1A:66:17:EE:6D:5C:0B:74:6D:CE:B4:E8:93:E4:6C:F2:0F:F7:0B:4F"
+                    ),
+                    false,
+                    listOf("GH-9626")
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.vladpen.cams",
             listOf(
                 Hashes(
@@ -35042,6 +35269,23 @@ private object DatabaseChunk21 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.wave.studio.editor",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "78:46:C3:DE:71:0A:E7:E4:C4:BC:3D:E0:2B:21:23:2D:64:CE:3F:B3:91:6C:AC:8E:F4:A6:F6:D0:F3:82:05:C0",
+                        "C0:03:37:61:58:D8:1D:F1:F8:D9:F6:44:46:C4:19:16:E3:BA:79:75:86:46:ED:C9:86:CA:E9:A7:C0:77:3D:33",
+                        "E7:2D:E2:30:9C:97:B7:09:99:E5:60:46:20:96:24:5E:CA:F7:59:92:6F:52:16:2F:04:4D:D6:B9:94:89:1A:B0"
+                    ),
+                    false,
+                    listOf("GH-9678")
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.waymo.carapp",
             listOf(
                 Hashes(
@@ -35345,7 +35589,12 @@ private object DatabaseChunk21 {
                     listOf("GH-9429")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk22 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "com.wgrz.android.weather",
             listOf(
@@ -35606,12 +35855,7 @@ private object DatabaseChunk21 {
                     listOf("GH-5409", "GH-5409")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk22 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "com.wirelessalien.zipxtract",
             listOf(
@@ -36328,6 +36572,21 @@ private object DatabaseChunk22 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "com.ytheekshana.apkextractor",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "03:8F:0B:30:D3:16:A5:C9:14:2D:4F:8A:16:10:C7:47:74:61:E7:E6:ED:FB:2D:1E:D3:CF:A3:94:9B:EB:65:8C"
+                    ),
+                    false,
+                    listOf("GH-9636")
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "com.yubico.yubioath",
             listOf(
                 Hashes(
@@ -36915,7 +37174,12 @@ private object DatabaseChunk22 {
                     listOf("GH-8891")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk23 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "cx.vmx.sdcontacts",
             listOf(
@@ -37184,12 +37448,7 @@ private object DatabaseChunk22 {
                     listOf("GH-9601")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk23 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "de.bahn.callabike",
             listOf(
@@ -37967,6 +38226,21 @@ private object DatabaseChunk23 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "de.hochbahn.hvvswitch",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "F8:1C:0B:BF:23:3B:74:36:BA:51:2F:96:F1:FB:5A:81:A8:86:8A:33:A9:9E:C7:0D:8D:26:A9:A1:B5:06:3D:C6"
+                    ),
+                    false,
+                    listOf("GH-9684")
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "de.hohnepeople.keepadb",
             listOf(
                 Hashes(
@@ -38523,7 +38797,12 @@ private object DatabaseChunk23 {
                     listOf("GH-6243", "GH-6243")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk24 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "de.noisruker.openPasskeyAuth",
             listOf(
@@ -38836,12 +39115,7 @@ private object DatabaseChunk23 {
                     listOf("GH-4781")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk24 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "de.rwth_aachen.phyphox",
             listOf(
@@ -39658,6 +39932,21 @@ private object DatabaseChunk24 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "de.zeit.online",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "5F:01:AF:61:CB:E5:6E:AE:94:73:4B:BA:FF:A4:19:50:FD:D5:FB:4A:3A:8B:26:E1:1B:51:56:45:E6:62:21:0D"
+                    ),
+                    false,
+                    listOf("GH-9683")
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "deckers.thibault.aves",
             listOf(
                 Hashes(
@@ -40225,7 +40514,12 @@ private object DatabaseChunk24 {
                     listOf("GH-4726", "GH-4726", "GH-4726", "GH-4726")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk25 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "dev.dimension.flare",
             listOf(
@@ -40534,12 +40828,7 @@ private object DatabaseChunk24 {
                     listOf("GH-6477", "GH-6477")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk25 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "dev.lbeernaert.youhavemail",
             listOf(
@@ -41896,7 +42185,12 @@ private object DatabaseChunk25 {
                     listOf("GH-6463", "GH-6463", "GH-6463")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk26 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "eu.hydrologis.smash",
             listOf(
@@ -42222,12 +42516,7 @@ private object DatabaseChunk25 {
                     listOf("GH-8695")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk26 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "fi.fmi.mobileweather",
             listOf(
@@ -43484,6 +43773,21 @@ private object DatabaseChunk26 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "in.tickertape",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "29:0B:C5:D6:A6:48:65:C8:A7:C9:2D:3A:B1:28:B6:5D:5B:BE:82:F1:B4:96:62:EA:ED:33:20:F0:99:7A:CA:BE"
+                    ),
+                    false,
+                    listOf("GH-9635")
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "InfinityLoop1309.NewPipeEnhanced",
             listOf(
                 Hashes(
@@ -43539,7 +43843,12 @@ private object DatabaseChunk26 {
                     listOf("GH-5817")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk27 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "io.anuke.mindustry",
             listOf(
@@ -43900,12 +44209,7 @@ private object DatabaseChunk26 {
                     listOf("GH-6648", "GH-6648")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk27 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "io.github.aedev.flow",
             listOf(
@@ -45214,7 +45518,12 @@ private object DatabaseChunk27 {
                     listOf("GH-7783", "GH-7783")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk28 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "io.github.nyxar77.pulse",
             listOf(
@@ -45546,12 +45855,7 @@ private object DatabaseChunk27 {
                     listOf("GH-5501", "GH-7859", "GH-7859")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk28 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "io.github.samolego.canta",
             listOf(
@@ -46894,7 +47198,12 @@ private object DatabaseChunk28 {
                     listOf("GH-8926")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk29 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "it.rfmariano.denaro",
             listOf(
@@ -47198,12 +47507,7 @@ private object DatabaseChunk28 {
                     listOf("GH-9510")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk29 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "jp.naver.line.android",
             listOf(
@@ -48563,7 +48867,12 @@ private object DatabaseChunk29 {
                     listOf("GH-7550", "GH-7550")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk30 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "net.bible.android.activity",
             listOf(
@@ -48815,6 +49124,21 @@ private object DatabaseChunk29 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "net.hilson.qrieux",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.FDROID
+                    ),
+                    listOf(
+                        "12:F4:FC:AE:46:CC:18:34:AE:A9:E9:7E:72:63:0D:D1:0A:33:1D:B7:FC:4F:CA:36:C2:18:2C:36:0D:5D:7D:EB"
+                    ),
+                    false,
+                    listOf("GH-9686")
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "net.i2p.android",
             listOf(
                 Hashes(
@@ -48870,6 +49194,21 @@ private object DatabaseChunk29 {
             )
         ),
         InternalDatabaseVerificationInfo(
+            "net.koalapunch.pikubo",
+            listOf(
+                Hashes(
+                    listOf(
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "D8:40:3C:C2:FF:1A:33:5E:CE:F7:7F:94:55:3F:23:4B:0A:8D:D7:8E:07:6B:3F:58:0C:BF:E2:8F:51:5A:0C:AD"
+                    ),
+                    false,
+                    listOf("GH-9671")
+                )
+            )
+        ),
+        InternalDatabaseVerificationInfo(
             "net.kollnig.greasemilkyway",
             listOf(
                 Hashes(
@@ -48916,12 +49255,7 @@ private object DatabaseChunk29 {
                     listOf("GH-1959")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk30 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "net.koofr.app",
             listOf(
@@ -50187,7 +50521,12 @@ private object DatabaseChunk30 {
                     listOf("GH-8506")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk31 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "no.sparebank1.mobilbank",
             listOf(
@@ -50540,12 +50879,7 @@ private object DatabaseChunk30 {
                     listOf("GH-6976", "GH-6976")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk31 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "org.application.shikiapp",
             listOf(
@@ -51924,7 +52258,12 @@ private object DatabaseChunk31 {
                     listOf("GH-201", "GH-618")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk32 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "org.futo.inputmethod.latin.playstore",
             listOf(
@@ -52319,12 +52658,7 @@ private object DatabaseChunk31 {
                     listOf("GH-6827")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk32 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "org.joinmastodon.android",
             listOf(
@@ -53710,7 +54044,12 @@ private object DatabaseChunk32 {
                     listOf("CB-96")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk33 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "org.secuso.privacyfriendlynotes",
             listOf(
@@ -54102,12 +54441,7 @@ private object DatabaseChunk32 {
                     listOf("GH-9351", "GH-9351", "GH-9351")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk33 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "org.ttrssreader",
             listOf(
@@ -55393,7 +55727,12 @@ private object DatabaseChunk33 {
                     listOf("GH-8886")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk34 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "rs.in.dbase.downloader",
             listOf(
@@ -55754,12 +56093,7 @@ private object DatabaseChunk33 {
                     listOf("GH-899", "GH-2509", "GH-899")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk34 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "s1m.savertuner",
             listOf(
@@ -56737,6 +57071,16 @@ private object DatabaseChunk34 {
                     ),
                     false,
                     listOf("GH-8236")
+                ),
+                Hashes(
+                    listOf(
+                        Source.GOOGLE_PLAY_STORE
+                    ),
+                    listOf(
+                        "20:C6:E4:EC:E8:D9:33:ED:41:25:EF:9A:FD:98:FC:25:72:CC:FB:EC:AA:56:58:88:D5:45:CC:21:39:D6:91:60"
+                    ),
+                    false,
+                    listOf("GH-9670")
                 )
             )
         ),
@@ -57027,7 +57371,12 @@ private object DatabaseChunk34 {
                     listOf("GH-9440")
                 )
             )
-        ),
+        )
+    )
+}
+
+private object DatabaseChunk35 {
+    val entries = listOf(
         InternalDatabaseVerificationInfo(
             "tv.nexstar.id3557",
             listOf(
@@ -57362,12 +57711,7 @@ private object DatabaseChunk34 {
                     listOf("GH-5628", "GH-5628")
                 )
             )
-        )
-    )
-}
-
-private object DatabaseChunk35 {
-    val entries = listOf(
+        ),
         InternalDatabaseVerificationInfo(
             "universe.constellation.orion.viewer",
             listOf(
