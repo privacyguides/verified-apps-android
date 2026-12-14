@@ -10639,13 +10639,14 @@ private object DatabaseChunk6 {
                 Hashes(
                     listOf(
                         Source.DIRECT_APK_LINK,
-                        Source.FDROID_IZZYONDROID
+                        Source.FDROID_IZZYONDROID,
+                        Source.HTTPS_VERIFIED_DOMAIN
                     ),
                     listOf(
                         "BC:40:9D:AC:FB:EC:35:69:9B:8C:E9:37:51:DA:85:92:34:19:A2:A1:E7:1B:3C:50:09:B6:79:AE:FD:FA:56:F9"
                     ),
                     false,
-                    listOf("CB-212", "CB-212")
+                    listOf("CB-212", "CB-212", "GH-9765")
                 )
             )
         ),
