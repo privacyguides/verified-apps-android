@@ -18768,13 +18768,14 @@ private object DatabaseChunk11 {
                 Hashes(
                     listOf(
                         Source.DIRECT_APK_LINK,
-                        Source.FDROID
+                        Source.FDROID,
+                        Source.HTTPS_VERIFIED_DOMAIN
                     ),
                     listOf(
                         "E2:04:02:A2:A1:33:23:4E:29:1F:BF:7D:96:2E:3A:9A:09:2C:68:A6:7B:DB:AF:DC:E6:51:0C:AA:01:4F:C2:FA"
                     ),
                     false,
-                    listOf("GH-7174", "GH-7174")
+                    listOf("GH-7174", "GH-7174", "GH-10713")
                 )
             )
         ),
