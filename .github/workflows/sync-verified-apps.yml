@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
 
       - name: Download and verify verified-apps database
-        uses: privacyguides/verified-apps@07e8c098700d30cda21d01a661215134cf9a0e88
+        uses: privacyguides/verified-apps@6eb59a988b8434f53263aa91a2ccfb35c36345f3
         with:
           source: main
           fallback: commit
@@ -84,7 +84,7 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
           validate-wrappers: true
 
